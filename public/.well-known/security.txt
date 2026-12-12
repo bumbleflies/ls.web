@@ -1,0 +1,4 @@
+Contact: mailto:leaguesphere@bumbleflies.de
+Canonical: https://leaguesphere.eu/.well-known/security.txt
+Preferred-Languages: de, en, nl
+Policy: https://leaguesphere.eu/de/security/

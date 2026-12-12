@@ -1,0 +1,147 @@
+{
+  "locale": "nl",
+  "label": "Nederlands",
+  "title": "LeagueSphere — De wedstrijddag hoort op het veld.",
+  "description": "LeagueSphere is de wedstrijddag- en competitielaag voor flag football. Wij hosten het platform in de EU bij Hetzner.",
+  "nav": {
+    "leagues": "Voor competities",
+    "clubs": "Voor clubs",
+    "live": "Live",
+    "hosting": "Prijzen",
+    "cta": "Start jullie competitie."
+  },
+  "footer": {
+    "tagline": "Competitie en publicatie voor flag football-wedstrijddagen.",
+    "product": "Product",
+    "company": "Organisatie",
+    "legal": "Juridisch",
+    "imprint": "Colofon",
+    "privacy": "Privacy",
+    "security": "Beveiliging",
+    "copyright": "© LeagueSphere · Code onder AGPL-3.0",
+    "rights": "Website-inhoud: alle rechten voorbehouden."
+  },
+  "common": {
+    "skip": "Naar de inhoud",
+    "menu": "Menu",
+    "close": "Sluiten",
+    "language": "Taal kiezen",
+    "home": "Startpagina",
+    "draft": "Concept – vóór publicatie door de eigenaar laten controleren.",
+    "email": "leaguesphere@bumbleflies.de",
+    "ctaPrivacy": "Klikken op de e-maillink opent jullie mailprogramma. We gebruiken jullie gegevens alleen om te reageren. Zie de privacyverklaring.",
+    "reply": "We reageren meestal binnen twee werkdagen.",
+    "call": "Gesprek van 20 minuten"
+  },
+  "home": {
+    "sections": ["hero", "proof", "moments", "roles", "live", "beforeAfter", "managed", "pricing", "faq", "cta", "openSource"],
+    "hero": {
+      "eyebrow": "FLAG FOOTBALL · WEDSTRIJDBEHEER",
+      "title": "De wedstrijddag hoort op het veld.",
+      "subhead": "Wij hosten het platform. Jullie richten je op het spel. Op EU-servers bij Hetzner — geen data buiten de EU.",
+      "cta": "Start jullie competitie.",
+      "secondary": "Zo verloopt een wedstrijddag",
+      "photoAlt": "Flag football-wedstrijd met zichtbare vlaggen aan de riem",
+      "score": "Voorbeeldstand · niet live"
+    },
+    "proof": ["DFFL", "Live", "EU-hosting"],
+    "moments": {
+      "eyebrow": "DE WEDSTRIJDDAG",
+      "title": "Van seizoensplanning tot het laatste fluitsignaal.",
+      "intro": "Competitie, wedstrijddag en publicatie sluiten op elkaar aan — voor iedereen die de competitie mogelijk maakt.",
+      "items": [
+        {"tag":"VOOR HET SEIZOEN","title":"Plan de competitie.","body":"Gameday Designer ondersteunt het aanmaken en publiceren van speelschema's en toernooivormen.","artifact":"GAMEDAY DESIGNER","type":"bracket"},
+        {"tag":"VOOR DE AFTRAP","title":"Passen in beeld.","body":"Passcheck toont informatie over selecties, passen en transfers die relevant is voor de wedstrijddag.","artifact":"PASSCHECK","type":"checks"},
+        {"tag":"OP HET VELD","title":"Leg de uitslag vast.","body":"Scorecard v2 ondersteunt officials bij het vastleggen van de uitslag. De functie bevindt zich in bèta.","artifact":"SCORECARD V2 · BÈTA","type":"score"},
+        {"tag":"NA DE WEDSTRIJD","title":"Maak de stand zichtbaar.","body":"Liveticker, standen en informatie over officials brengen de competitie en wedstrijddag naar buiten.","artifact":"LIVETICKER · VOORBEELD","type":"table"}
+      ]
+    },
+    "roles": {
+      "eyebrow": "VOOR WIE",
+      "title": "Voor iedereen die de wedstrijddag draagt.",
+      "intro": "Rollen per competitie helpen verantwoordelijkheden voor competitie en wedstrijddag weer te geven.",
+      "items": [
+        {"title":"Competities & bonden","body":"Competities organiseren en uitslagen zichtbaar maken.","link":"Voor competities","href":"for-leagues"},
+        {"title":"Clubs & teams","body":"Selecties, passen en transfers voor de wedstrijddag in beeld houden.","link":"Voor clubs","href":"for-clubs"},
+        {"title":"Wedstrijdleiding","body":"Wedstrijden begeleiden, uitslagen vastleggen en informatie over officials gebruiken.","link":"Meer informatie","href":"live"},
+        {"title":"Fans & media","body":"Liveticker zonder account, deelbare links en insluiten op clubsites.","link":"Bekijk live","href":"live"}
+      ]
+    },
+    "live": {
+      "eyebrow": "LIVE · WIDGET · API",
+      "title": "Wat er op het veld gebeurt, wordt zichtbaar.",
+      "body": "Liveticker, standen, insluiten en publieke snapshot-API geven jullie uitslagen een publiek.",
+      "items": ["Liveticker zonder account","Widget als iframe","Publieke snapshot-API"],
+      "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
+      "codeNote": "Voorbeeld van iframe-code uit de widget-generator."
+    },
+    "beforeAfter": {
+      "eyebrow": "VOORAF · MET LEAGUESPHERE",
+      "title": "Minder bijwerken. Meer wedstrijddag.",
+      "beforeTitle": "Nu",
+      "before": ["Speelschema en wijzigingen op meerdere plekken","Passenlijsten en transfers bij elkaar zoeken","Uitslag en stand los van elkaar bijwerken"],
+      "afterTitle": "Met LeagueSphere",
+      "after": ["Competitie en wedstrijddag op één plek organiseren","Passcheck gebruiken vóór de aftrap","De stand delen via liveticker en ranglijst"]
+    },
+    "managed": {
+      "eyebrow": "BEHEER · EU",
+      "title": "Wij hosten. In de EU. Bij Hetzner.",
+      "body": "Jullie hoeven geen server te beheren. Wij verzorgen hosting, updates, back-ups en monitoring. Jullie data blijft in de EU.",
+      "facts": ["EU-servers bij Hetzner","AVV & data-export","Updates, back-ups, monitoring","Geen extra subverwerkers","Geen doorgifte aan derden"],
+      "link": "Meer over beveiliging en hosting"
+    },
+    "pricing": {
+      "eyebrow": "PRIJZEN · OMVANG",
+      "title": "Een model dat past bij de competitie.",
+      "intro": "We bepalen de omvang samen. Het model is gebaseerd op teams en wedstrijddagen — zonder vaste bedragen op deze pagina.",
+      "package": "Competitiepakket",
+      "model": ["per team / seizoen","wedstrijddag per team"],
+      "body": "Wij hosten, beheren en updaten. Jullie spelen.",
+      "cta": "Start jullie competitie.",
+      "pilot": "Bond of pilot",
+      "pilotBody": "Een pilot kan naast bestaande systemen worden besproken. We bepalen samen de omvang en samenwerking.",
+      "pilotCta": "Pilot bespreken",
+      "selfHost": "Liever zelf hosten? AGPL-3.0, gratis.",
+      "selfHostLink": "Meer over open source"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Vragen voordat jullie beginnen.",
+      "items": [
+        {"q":"Wat doet LeagueSphere?","a":"LeagueSphere is de wedstrijddag- en competitielaag voor flag football: competitie, wedstrijddag en publicatie."},
+        {"q":"Wie beheert het platform?","a":"Wij hosten LeagueSphere op EU-servers bij Hetzner. Er wordt geen data buiten de EU verwerkt."},
+        {"q":"Moeten we bestaande systemen vervangen?","a":"Een pilot kan naast bestaande systemen draaien. We bespreken de details vooraf."},
+        {"q":"Is de scorecard af?","a":"Scorecard v2 bevindt zich in bèta."},
+        {"q":"Kunnen we de code zelf hosten?","a":"Ja. LeagueSphere valt onder AGPL-3.0 en kan zelf worden gehost."}
+      ]
+    },
+    "cta": {
+      "eyebrow": "VOLGENDE STAP",
+      "title": "Start jullie competitie.",
+      "body": "Vertel ons kort over jullie competitie. We reageren met een concreet startplan — meestal binnen twee werkdagen.",
+      "cta": "Start jullie competitie.",
+      "secondary": "Gesprek van 20 minuten"
+    },
+    "openSource": {
+      "eyebrow": "OPEN SOURCE · UITSTAP",
+      "title": "Jullie code. Jullie data. Ons beheer.",
+      "body": "Wij hosten LeagueSphere in de EU bij Hetzner. De code valt onder AGPL-3.0 en de data blijft van jullie. Als jullie willen, kunnen jullie het beheer op elk moment overnemen.",
+      "license": "AGPL-3.0",
+      "link": "Meer over open source"
+    }
+  },
+  "pages": {
+    "for-leagues": {"eyebrow":"COMPETITIES · BONDEN","title":"Competitie die de wedstrijddag draagt.","intro":"LeagueSphere verbindt competitie, wedstrijddag en publicatie — voor jullie gehost in de EU bij Hetzner.","sections":[{"title":"Competities organiseren","body":"Gameday Designer ondersteunt speelschema's en wedstrijdvormen. Standen en wedstrijddagen maken deel uit van de competitie."},{"title":"Rollen per competitie","body":"Verantwoordelijkheden zijn per competitie in te richten, van organisatie tot wedstrijdleiding."},{"title":"Begin met een pilot","body":"Een pilot kan naast bestaande systemen draaien. We bepalen samen wat de pilot omvat."}],"cta":"Start jullie competitie."},
+    "for-clubs": {"eyebrow":"CLUBS · TEAMS","title":"Selecties en wedstrijddag in beeld.","intro":"Passcheck, speelschema's en insluiten helpen clubs wedstrijddaginformatie toegankelijk te maken.","sections":[{"title":"Passcheck vóór de wedstrijd","body":"Informatie over selecties, passen en transfers voor de wedstrijddag op één plek."},{"title":"Uitslagen delen","body":"Liveticker en widget zijn op clubsites in te sluiten. De widget wordt als iframe aangeboden."},{"title":"De competitie staat centraal","body":"LeagueSphere is een competitielaag voor flag football — geen clubadministratiepakket."}],"cta":"Start jullie competitie."},
+    "pilot": {"eyebrow":"NEDERLAND · PILOT","title":"Klein beginnen. Naast bestaande systemen.","intro":"Een flag-football-pilot kan naast AllUnited draaien. De omvang bepalen we samen; een volledige vervanging is niet nodig.","sections":[{"title":"Eerst flag football","body":"We bespreken een duidelijk afgebakende competitie en maken de uitslagen publiek zichtbaar."},{"title":"Bestaande systemen kunnen blijven","body":"De pilot is bedoeld als aanvulling. De details bespreken we vooraf."},{"title":"Nederlandstalige app","body":"De website is beschikbaar in het Nederlands. Nederlandstalige app-ondersteuning is niet toegezegd en moet apart worden gepland."}],"cta":"Pilot bespreken"},
+    "live": {"eyebrow":"LIVE · WIDGET · API","title":"De stand hoort naar buiten.","intro":"Liveticker, standen, widget en publieke snapshot-API maken wedstrijdinformatie deelbaar.","sections":[{"title":"Liveticker","body":"Publieke wedstrijdinformatie is zonder account te volgen."},{"title":"Insluiten","body":"De widget wordt als iframe uit de generator ingesloten — niet met een script-tag."},{"title":"Snapshot-API","body":"De publieke snapshot-API biedt wedstrijdinformatie om te lezen."}],"cta":"Start jullie competitie."},
+    "open-source": {"eyebrow":"AGPL-3.0 · DATA · UITSTAP","title":"Open code. Jullie data. Een duidelijke uitweg.","intro":"LeagueSphere valt onder AGPL-3.0 en kan zelf worden gehost. Managed hosting houdt het beheer bij ons; de code biedt een uitstapoptie.","sections":[{"title":"AGPL-3.0","body":"De broncode mag onder de voorwaarden van AGPL-3.0 worden gebruikt en zelf gehost."},{"title":"Jullie data blijft van jullie","body":"Bij managed beheer blijft jullie data in de EU. Data-export maakt deel uit van het aanbod."},{"title":"Beheer zelf overnemen","body":"Als jullie het beheer zelf willen overnemen, kunnen jullie LeagueSphere zelf hosten."}],"cta":"Bekijk het hostingmodel","link":"hosting"},
+    "hosting": {"eyebrow":"HOSTING · PRIJZEN","title":"Wij hosten. Jullie organiseren de wedstrijddag.","intro":"Managed hosting op EU-servers bij Hetzner. Het prijsmodel is gebaseerd op teams en wedstrijddagen.","sections":[{"title":"Competitiepakket","body":"Prijsmodel: per team / seizoen plus wedstrijddag per team. Wij hosten, beheren en updaten."},{"title":"Bond en pilot","body":"We bepalen samen de omvang van een pilot. Deze kan naast bestaande systemen draaien."},{"title":"Liever zelf hosten?","body":"LeagueSphere valt onder AGPL-3.0 en kan zelf worden gehost.","link":"Bekijk open source","href":"open-source"}],"cta":"Start jullie competitie."},
+    "security": {"eyebrow":"BEVEILIGING · PRIVACY","title":"Beheer in de EU. Duidelijk benoemd.","intro":"Managed hosting van LeagueSphere draait op EU-servers bij Hetzner. Er wordt geen data buiten de EU verwerkt.","sections":[{"title":"Verwerker","body":"Hetzner is de hostingverwerker. Er zijn geen extra subverwerkers die tenantdata verwerken."},{"title":"AVV","body":"Voor de gegevensverwerking is een AVV voorzien. De definitieve AVV-tekst moet vóór publicatie en gebruik worden gecontroleerd."},{"title":"Back-ups","body":"Back-ups worden bij Hetzner in de EU opgeslagen."},{"title":"Contact","body":"De contactmailbox wordt gehost in de EU. Voor beveiligingsvragen: leaguesphere@bumbleflies.de."}],"cta":"Stel een beveiligingsvraag"},
+    "contact": {"eyebrow":"CONTACT","title":"Start jullie competitie.","intro":"Stuur ons de belangrijkste gegevens over jullie competitie. Er is geen formulier — de link opent jullie mailprogramma met ingevulde velden.","sections":[{"title":"Een goed begin","body":"Competitie/bond, land, aantal teams, huidige tools en jullie e-mailadres."},{"title":"Wat gebeurt er daarna","body":"We reageren met een concreet startplan — meestal binnen twee werkdagen."}],"cta":"Start jullie competitie."}
+  },
+  "legal": {
+    "imprint": {"eyebrow":"JURIDISCH · CONCEPT","title":"Colofon","sections":[{"title":"Aanbieder","body":"bumbleflies UG (haftungsbeschränkt), Reitmorstr. 54, 80538 München, Duitsland."},{"title":"Contact","body":"E-mail: leaguesphere@bumbleflies.de"},{"title":"Status","body":"Concept. De eigenaar moet deze tekst vóór publicatie controleren en aanvullen."}]},
+    "privacy": {"eyebrow":"JURIDISCH · CONCEPT","title":"Privacyverklaring","sections":[{"title":"Verantwoordelijke","body":"bumbleflies UG (haftungsbeschränkt), Reitmorstr. 54, 80538 München, Duitsland. Contact: leaguesphere@bumbleflies.de."},{"title":"Deze website","body":"Deze website is statisch. Er worden geen analysediensten, advertentiecookies of embeds van derden gebruikt. Bij het openen verwerkt de hostingprovider technisch noodzakelijke verbindingsgegevens volgens de eigen configuratie."},{"title":"Contact per e-mail","body":"Als jullie ons mailen, gebruiken we jullie gegevens om op de aanvraag te reageren. Stuur geen gevoelige persoonsgegevens."},{"title":"Managed platform","body":"Hetzner is benoemd als hostingverwerker in de EU voor managed hosting. Details worden geregeld in een AVV; de AVV-tekst moet nog worden gecontroleerd."},{"title":"Conceptstatus","body":"Concept – vóór publicatie door de eigenaar en juridisch laten controleren."}]}
+  }
+}

@@ -1,0 +1,108 @@
+---
+import { locales, mailto, pathFor, type Locale } from '../i18n';
+import { legalPath } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = locales[locale];
+const home = copy.home;
+const action = mailto(locale);
+---
+<BaseLayout locale={locale} pathname={locale === 'de' ? '/' : `/${locale}/`} schema image={`/images/og-${locale}.png`}>
+  <main id="main">
+    <section class="hero section-field">
+      <div class="field-lines" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{home.hero.eyebrow}</p>
+          <h1>{home.hero.title}</h1>
+          <p class="hero-lede">{home.hero.subhead}</p>
+          <div class="hero-actions">
+            <a class="button" href={action}>{home.hero.cta}<span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#moments">{home.hero.secondary}<span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <figure class="hero-photo">
+            <picture><source srcset="/images/hero.avif" type="image/avif" /><img src="/images/hero.webp" alt={home.hero.photoAlt} fetchpriority="high" width="1600" height="1067" /></picture>
+            <figcaption><span>{locale === 'de' ? 'Konzeptbild · Foto: U.S. Air Force / Dennis Rogers · Public Domain' : locale === 'nl' ? 'Conceptbeeld · Foto: U.S. Air Force / Dennis Rogers · Public Domain' : 'Concept image · Photo: U.S. Air Force / Dennis Rogers · Public Domain'}</span><span>01 / FIELD</span></figcaption>
+          </figure>
+          <div class="score-art" aria-label={home.hero.score}>
+            <div class="artifact-top"><span class="live-tag">{locale === 'de' ? 'BEISPIEL' : locale === 'nl' ? 'VOORBEELD' : 'SAMPLE'}</span><span>· · ·</span></div>
+            <div class="score-line"><span>HOM</span><strong>12</strong></div>
+            <div class="score-line"><span>AWY</span><strong>06</strong></div>
+            <p>{home.hero.score}</p>
+          </div>
+          <div class="pass-art"><span class="artifact-kicker">PASSCHECK</span><span class="pass-check"><b aria-hidden="true">✓</b>{locale === 'de' ? 'Kader' : locale === 'nl' ? 'Selectie' : 'Roster'}</span><span class="pass-check"><b aria-hidden="true">✓</b>{locale === 'de' ? 'Pässe' : locale === 'nl' ? 'Passen' : 'Passes'}</span><span class="pass-check"><b aria-hidden="true">✓</b>{locale === 'de' ? 'Transfers' : locale === 'nl' ? 'Transfers' : 'Transfers'}</span></div>
+          <div class="round-stamp" aria-hidden="true">EU<br />HOSTED</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label={locale === 'de' ? 'Auf einen Blick' : locale === 'nl' ? 'In het kort' : 'At a glance'}>
+      <div class="container proof-inner"><span class="proof-label">LEAGUESPHERE /</span>{home.proof.map((item, index) => <span class="proof-item">{index > 0 && <span aria-hidden="true">·</span>}{item}</span>)}</div>
+    </section>
+
+    <section class="section moments" id="moments">
+      <div class="container">
+        <header class="section-heading reveal"><div><p class="eyebrow">{home.moments.eyebrow}</p><h2>{home.moments.title}</h2></div><p>{home.moments.intro}</p></header>
+        <div class="moments-list">
+          {home.moments.items.map((item, index) => <article class="moment-row reveal">
+            <span class="moment-index" aria-hidden="true">0{index + 1}</span>
+            <div class="moment-copy"><span class="eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.body}</p></div>
+            <div class={`moment-artifact artifact-${item.type}`} aria-label={item.artifact}>
+              <div class="artifact-title"><span>{item.artifact}</span><span>LS / {String(index + 1).padStart(2, '0')}</span></div>
+              {item.type === 'bracket' && <div class="bracket" aria-hidden="true"><div></div><div></div><div></div><i></i><i></i><b></b></div>}
+              {item.type === 'checks' && <ul class="mini-checks"><li><b>✓</b>{locale === 'de' ? 'Passstatus' : locale === 'nl' ? 'Passtatus' : 'Pass status'}</li><li><b>✓</b>{locale === 'de' ? 'Spielberechtigung' : locale === 'nl' ? 'Speelgerechtigd' : 'Eligibility'}</li><li><b>·</b>{locale === 'de' ? 'Transferstatus' : locale === 'nl' ? 'Transferstatus' : 'Transfer status'}</li></ul>}
+              {item.type === 'score' && <div class="artifact-score"><span>HOM <b>12</b></span><span>AWY <b>06</b></span><small>{locale === 'de' ? 'MUSTER · KEIN LIVE-SPIEL' : locale === 'nl' ? 'VOORBEELD · NIET LIVE' : 'SAMPLE · NOT LIVE'}</small></div>}
+              {item.type === 'table' && <div class="mini-table"><div><span>01</span><b>{locale === 'de' ? 'Tabelle' : locale === 'nl' ? 'Stand' : 'Standings'}</b><i>···</i></div><div><span>02</span><b>{locale === 'de' ? 'Ticker' : 'Ticker'}</b><i>···</i></div><div><span>03</span><b>API</b><i>···</i></div></div>}
+            </div>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section roles-section">
+      <div class="container">
+        <header class="section-heading heading-light reveal"><div><p class="eyebrow">{home.roles.eyebrow}</p><h2>{home.roles.title}</h2></div><p>{home.roles.intro}</p></header>
+        <div class="role-grid">{home.roles.items.map((role, index) => <article class="role-card reveal"><span class="role-no">0{index + 1}</span><h3>{role.title}</h3><p>{role.body}</p><a class="dark-link" href={pathFor(locale, role.href)}>{role.link}<span aria-hidden="true">↗</span></a></article>)}</div>
+        <div class="role-foot"><span>RBAC /</span><p>{locale === 'de' ? 'Rollen und Zuständigkeiten pro Liga.' : locale === 'nl' ? 'Rollen en verantwoordelijkheden per competitie.' : 'Roles and responsibilities per league.'}</p></div>
+      </div>
+    </section>
+
+    <section class="section live-section">
+      <div class="container live-grid">
+        <div class="reveal"><p class="eyebrow">{home.live.eyebrow}</p><h2>{home.live.title}</h2><p class="section-intro">{home.live.body}</p><ul class="feature-list">{home.live.items.map((item) => <li><span aria-hidden="true">↗</span>{item}</li>)}</ul><a class="text-link" href={pathFor(locale, 'live')}>{locale === 'de' ? 'Live & API entdecken' : locale === 'nl' ? 'Ontdek live & API' : 'Explore live & API'}<span aria-hidden="true">↗</span></a></div>
+        <div class="live-visual reveal">
+          <div class="live-screen"><div class="artifact-title"><span>LIVE TICKER</span><span>PUBLIC / SAMPLE</span></div><div class="ticker-score"><span>HOM <b>12</b></span><span>AWY <b>06</b></span></div><div class="ticker-event"><time>·</time><span>{locale === 'de' ? 'Spielstand als Beispiel' : locale === 'nl' ? 'Voorbeeldstand' : 'Sample score only'}</span></div><div class="ticker-event"><time>·</time><span>{locale === 'de' ? 'Keine Echtzeitdaten' : locale === 'nl' ? 'Geen live gegevens' : 'No live match data'}</span></div></div>
+          <div class="widget-code"><span class="artifact-kicker">IFRAME / GENERATOR</span><pre><code>{home.live.code}</code></pre><p>{home.live.codeNote}</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compare-section">
+      <div class="container">
+        <header class="section-heading reveal"><div><p class="eyebrow">{home.beforeAfter.eyebrow}</p><h2>{home.beforeAfter.title}</h2></div></header>
+        <figure class="photo-band reveal"><picture><source srcset="/images/quote-band.avif" type="image/avif" /><img src="/images/quote-band.webp" alt={locale === 'de' ? 'Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel' : locale === 'nl' ? 'Flag football-wedstrijd met zichtbare vlaggen aan de riem' : 'Flag football game with visible flag belts'} loading="lazy" width="1600" height="1067" /></picture><figcaption>{locale === 'de' ? 'Foto: U.S. Air Force / Airman 1st Class Gerald Ligeralde · Public Domain · Konzeptbild, Rechte vor Launch klären' : locale === 'nl' ? 'Foto: U.S. Air Force / Airman 1st Class Gerald Ligeralde · Public Domain · conceptbeeld, rechten vóór lancering controleren' : 'Photo: U.S. Air Force / Airman 1st Class Gerald Ligeralde · Public Domain · concept image; clear rights before launch'}</figcaption></figure>
+        <div class="compare-grid"><article class="compare-card compare-before reveal"><p class="eyebrow">01 / {home.beforeAfter.beforeTitle}</p><ul>{home.beforeAfter.before.map((item) => <li>{item}</li>)}</ul></article><div class="compare-arrow" aria-hidden="true">→</div><article class="compare-card compare-after reveal"><p class="eyebrow">02 / {home.beforeAfter.afterTitle}</p><ul>{home.beforeAfter.after.map((item) => <li>{item}</li>)}</ul></article></div>
+      </div>
+    </section>
+
+    <section class="section managed-section">
+      <div class="container managed-grid reveal"><div><p class="eyebrow">{home.managed.eyebrow}</p><h2>{home.managed.title}</h2><p class="section-intro">{home.managed.body}</p></div><div class="managed-panel"><span class="managed-mark">LS / EU</span><ul>{home.managed.facts.map((fact) => <li><span aria-hidden="true">✓</span>{fact}</li>)}</ul><a class="dark-link" href={pathFor(locale, 'security')}>{home.managed.link}<span aria-hidden="true">↗</span></a></div></div>
+    </section>
+
+    <section class="section pricing-section">
+      <div class="container"><header class="section-heading reveal"><div><p class="eyebrow">{home.pricing.eyebrow}</p><h2>{home.pricing.title}</h2></div><p>{home.pricing.intro}</p></header>
+        <div class="pricing-layout"><article class="pricing-card reveal"><div class="pricing-card-top"><span class="eyebrow">{home.pricing.package}</span><span class="pricing-mark">LS / 01</span></div><div class="price-model">{home.pricing.model.map((unit, index) => <span>{index > 0 && <b aria-hidden="true">+</b>}{unit}</span>)}</div><p>{home.pricing.body}</p><a class="button" href={action}>{home.pricing.cta}<span aria-hidden="true">↗</span></a></article><article class="pilot-card reveal"><span class="eyebrow">{home.pricing.pilot}</span><p>{home.pricing.pilotBody}</p><a class="text-link" href={pathFor(locale, 'pilot')}>{home.pricing.pilotCta}<span aria-hidden="true">↗</span></a></article></div>
+        <p class="self-host-note"><a href={pathFor(locale, 'open-source')}>{home.pricing.selfHost}<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </section>
+
+    <section class="section faq-section"><div class="container faq-grid"><header class="reveal"><p class="eyebrow">{home.faq.eyebrow}</p><h2>{home.faq.title}</h2></header><div class="faq-list reveal">{home.faq.items.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></div></section>
+
+    <section class="section cta-section" id="contact"><div class="container cta-grid"><div class="reveal"><p class="eyebrow">{home.cta.eyebrow}</p><h2>{home.cta.title}</h2><p class="section-intro">{home.cta.body}</p><p class="cta-secondary"><a href={action}>{home.cta.secondary}<span aria-hidden="true">↗</span></a></p></div><div class="cta-mail reveal"><span class="mail-kicker">MAILTO / LEAGUESPHERE</span><p>{locale === 'de' ? 'Liga/Verband · Land · Anzahl Teams · aktuelle Tools · E-Mail' : locale === 'nl' ? 'Competitie/bond · land · aantal teams · huidige tools · e-mail' : 'League/federation · country · number of teams · current tools · email'}</p><a class="button button-lime" href={action}>{home.cta.cta}<span aria-hidden="true">↗</span></a><small>{copy.common.ctaPrivacy} <a href={legalPath(locale, 'privacy')}>{copy.footer.privacy}</a></small></div></div></section>
+
+    <section class="section open-section"><div class="container open-grid reveal"><div><p class="eyebrow">{home.openSource.eyebrow}</p><h2>{home.openSource.title}</h2><p class="section-intro">{home.openSource.body}</p><a class="text-link" href={pathFor(locale, 'open-source')}>{home.openSource.link}<span aria-hidden="true">↗</span></a></div><div class="open-stamp"><span>{home.openSource.license}</span><strong>OPEN</strong><span>{locale === 'de' ? 'Datenexport' : locale === 'nl' ? 'Data-export' : 'Data export'}</span></div></div></section>
+  </main>
+</BaseLayout>

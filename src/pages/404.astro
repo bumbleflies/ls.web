@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { locales } from '../i18n';
+const copy = locales.de;
+---
+<BaseLayout locale="de" pathname="/404.html" title="404 — LeagueSphere">
+  <main id="main" class="content-page"><section class="page-hero section-field"><div class="field-lines" aria-hidden="true"></div><div class="container page-hero-inner"><p class="eyebrow">404 · NOT FOUND</p><h1>{copy.common.home}?</h1><p class="hero-lede">Diese Seite gibt es hier nicht.</p><a class="button" href="/">Zur Startseite <span aria-hidden="true">↗</span></a></div></section></main>
+</BaseLayout>

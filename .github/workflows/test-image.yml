@@ -1,0 +1,37 @@
+name: Test Docker Image
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download image artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ls-web-docker-image
+          path: /tmp
+      - name: Load image
+        run: docker load --input /tmp/ls-web-image.tar
+      - name: Run and health-check image
+        run: |
+          set -euo pipefail
+          docker run --rm --detach --name ls-web-test -p 8080:80 docker.io/bumblecode/ls.web:latest
+          trap 'docker stop ls-web-test >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..10}; do
+            status=$(docker inspect --format='{{.State.Health.Status}}' ls-web-test 2>/dev/null || echo none)
+            echo "Health attempt $attempt: $status"
+            [ "$status" = healthy ] && break
+            [ "$attempt" -lt 10 ] && sleep 6
+          done
+          test "$(docker inspect --format='{{.State.Health.Status}}' ls-web-test)" = healthy
+          for path in / /en/ /nl/ /de/for-leagues/ /sitemap.xml /llms.txt /facts.json /.well-known/security.txt; do
+            curl --fail --silent "http://localhost:8080$path" >/dev/null
+            echo "OK $path"
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/no-such-page/)" = 404

@@ -1,0 +1,147 @@
+{
+  "locale": "en",
+  "label": "English",
+  "title": "LeagueSphere — The matchday belongs on the field.",
+  "description": "LeagueSphere is the matchday and competition layer for flag football. We host the platform in the EU at Hetzner.",
+  "nav": {
+    "leagues": "For leagues",
+    "clubs": "For clubs",
+    "live": "Live",
+    "hosting": "Pricing",
+    "cta": "Start your league."
+  },
+  "footer": {
+    "tagline": "Flag football competition and matchday publishing.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "security": "Security",
+    "copyright": "© LeagueSphere · Code under AGPL-3.0",
+    "rights": "Site content: all rights reserved."
+  },
+  "common": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Choose language",
+    "home": "Home",
+    "draft": "Draft – owner review required before publication.",
+    "email": "leaguesphere@bumbleflies.de",
+    "ctaPrivacy": "Clicking the email link opens your mail app. We use your details only to reply. See the privacy notice.",
+    "reply": "We usually reply within two working days.",
+    "call": "20-minute conversation"
+  },
+  "home": {
+    "sections": ["hero", "proof", "moments", "roles", "live", "beforeAfter", "managed", "pricing", "faq", "cta", "openSource"],
+    "hero": {
+      "eyebrow": "FLAG FOOTBALL · MATCHDAY OPERATIONS",
+      "title": "The matchday belongs on the field.",
+      "subhead": "We host the platform. You focus on the game. On EU servers at Hetzner — no data outside the EU.",
+      "cta": "Start your league.",
+      "secondary": "How a matchday works",
+      "photoAlt": "Flag football game with visible flag belts",
+      "score": "Sample score · not live"
+    },
+    "proof": ["DFFL", "Live", "EU hosting"],
+    "moments": {
+      "eyebrow": "THE MATCHDAY",
+      "title": "From season planning to the final whistle.",
+      "intro": "Competition, matchday and publishing work together for the people who make league play happen.",
+      "items": [
+        {"tag":"BEFORE THE SEASON","title":"Plan the competition.","body":"Gameday Designer supports creating and publishing schedules and tournament formats.","artifact":"GAMEDAY DESIGNER","type":"bracket"},
+        {"tag":"BEFORE KICKOFF","title":"Keep passes in view.","body":"Passcheck shows matchday-relevant information about rosters, passes and transfers.","artifact":"PASSCHECK","type":"checks"},
+        {"tag":"AT THE FIELD","title":"Record the result.","body":"Scorecard v2 supports officials as they record a result. It is in beta.","artifact":"SCORECARD V2 · BETA","type":"score"},
+        {"tag":"AFTER THE GAME","title":"Make the score visible.","body":"Live ticker, standings and officials bring competition and matchday information to the public.","artifact":"LIVE TICKER · SAMPLE","type":"table"}
+      ]
+    },
+    "roles": {
+      "eyebrow": "WHO IT'S FOR",
+      "title": "For everyone who carries the matchday.",
+      "intro": "Roles per league help represent responsibilities across competition and matchday operations.",
+      "items": [
+        {"title":"Leagues & federations","body":"Organise competitions and make results visible.","link":"For leagues","href":"for-leagues"},
+        {"title":"Clubs & teams","body":"Keep rosters, passes and transfers in view for matchday.","link":"For clubs","href":"for-clubs"},
+        {"title":"Officials","body":"Run games, record results and use officials information.","link":"Learn more","href":"live"},
+        {"title":"Fans & media","body":"Live ticker without an account, shareable links and embeds for club sites.","link":"See live","href":"live"}
+      ]
+    },
+    "live": {
+      "eyebrow": "LIVE · WIDGET · API",
+      "title": "What happens at the field can be seen.",
+      "body": "Live ticker, standings, embeds and a public snapshot API give your results an audience.",
+      "items": ["Live ticker without an account","Widget as an iframe","Public snapshot API"],
+      "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
+      "codeNote": "Example iframe code produced by the widget generator."
+    },
+    "beforeAfter": {
+      "eyebrow": "BEFORE · WITH LEAGUESPHERE",
+      "title": "Less catch-up. More matchday.",
+      "beforeTitle": "Today",
+      "before": ["Schedules and changes in several places","Gather pass lists and transfers","Update result and standings separately"],
+      "afterTitle": "With LeagueSphere",
+      "after": ["Organise competition and matchday in one place","Use Passcheck before kickoff","Share the score through live ticker and standings"]
+    },
+    "managed": {
+      "eyebrow": "OPERATIONS · EU",
+      "title": "We host it. In the EU. At Hetzner.",
+      "body": "You do not need to run a server. We handle hosting, updates, backups and monitoring. Your data stays in the EU.",
+      "facts": ["EU servers at Hetzner","AVV & data export","Updates, backups, monitoring","No additional subprocessors","No sharing with third parties"],
+      "link": "Hosting and security details"
+    },
+    "pricing": {
+      "eyebrow": "PRICING · SCOPE",
+      "title": "A model that fits league play.",
+      "intro": "We agree the scope together. The model is based on teams and matchdays — no fixed figures on this page.",
+      "package": "League package",
+      "model": ["per team / season","matchday per team"],
+      "body": "We host, operate and update. You play.",
+      "cta": "Start your league.",
+      "pilot": "Federation or pilot",
+      "pilotBody": "A pilot can be discussed alongside existing systems. We agree its scope and how to work together.",
+      "pilotCta": "Discuss a pilot",
+      "selfHost": "Prefer to self-host? AGPL-3.0, free.",
+      "selfHostLink": "Learn about open source"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions before getting started.",
+      "items": [
+        {"q":"What does LeagueSphere do?","a":"LeagueSphere is the matchday and competition layer for flag football: competition, matchday and publishing."},
+        {"q":"Who operates the platform?","a":"We host LeagueSphere on EU servers at Hetzner. No data is processed outside the EU."},
+        {"q":"Do we need to replace existing systems?","a":"A pilot can run alongside existing systems. We discuss the details before starting."},
+        {"q":"Is the scorecard finished?","a":"Scorecard v2 is in beta."},
+        {"q":"Can we run the code ourselves?","a":"Yes. LeagueSphere is licensed under AGPL-3.0 and can be self-hosted."}
+      ]
+    },
+    "cta": {
+      "eyebrow": "NEXT STEP",
+      "title": "Start your league.",
+      "body": "Tell us briefly about your league operations. We will reply with a concrete starting plan — usually within two working days.",
+      "cta": "Start your league.",
+      "secondary": "20-minute conversation"
+    },
+    "openSource": {
+      "eyebrow": "OPEN SOURCE · EXIT",
+      "title": "Your code. Your data. Our operations.",
+      "body": "We host LeagueSphere in the EU at Hetzner. The code is AGPL-3.0, and the data remains yours. If you choose, you can take over hosting at any time.",
+      "license": "AGPL-3.0",
+      "link": "Open-source details"
+    }
+  },
+  "pages": {
+    "for-leagues": {"eyebrow":"LEAGUES · FEDERATIONS","title":"Competition that supports matchday.","intro":"LeagueSphere connects competition, matchday and publishing — hosted for you in the EU at Hetzner.","sections":[{"title":"Organise competitions","body":"Gameday Designer supports schedules and formats. Standings and matchdays are part of the competition."},{"title":"Roles per league","body":"Responsibilities can be represented per league, from organisation to officials."},{"title":"Start with a pilot","body":"A pilot can run alongside existing systems. We agree what is included and the pilot scope together."}],"cta":"Start your league."},
+    "for-clubs": {"eyebrow":"CLUBS · TEAMS","title":"Keep rosters and matchday in view.","intro":"Passcheck, schedules and embeds help clubs make matchday information accessible.","sections":[{"title":"Passcheck before the game","body":"Relevant information about rosters, passes and transfers for matchday in one place."},{"title":"Share results","body":"Live ticker and widget can be embedded on club sites. The widget is provided as an iframe."},{"title":"Your league stays in focus","body":"LeagueSphere is a flag football competition layer — not a club administration suite."}],"cta":"Start your league."},
+    "pilot": {"eyebrow":"NETHERLANDS · PILOT","title":"Start small. Alongside existing systems.","intro":"A flag-football pilot can run alongside AllUnited. Scope is agreed together; a complete replacement is not required.","sections":[{"title":"Flag football first","body":"We discuss a clearly scoped competition and make results publicly visible."},{"title":"Existing systems can remain","body":"The pilot is intended as an addition. We discuss the details beforehand."},{"title":"Dutch app copy","body":"A Dutch website is available. Dutch-language app support is not promised and would need separate planning."}],"cta":"Discuss a pilot"},
+    "live": {"eyebrow":"LIVE · WIDGET · API","title":"The score belongs out in the open.","intro":"Live ticker, standings, widget and public snapshot API make match information shareable.","sections":[{"title":"Live ticker","body":"Public match information can be followed without an account."},{"title":"Embed","body":"The widget is embedded as an iframe from the generator — not with a script tag."},{"title":"Snapshot API","body":"The public snapshot API provides match information for reading."}],"cta":"Start your league."},
+    "open-source": {"eyebrow":"AGPL-3.0 · DATA · EXIT","title":"Open code. Your data. A clear way out.","intro":"LeagueSphere is AGPL-3.0 and self-hostable. Managed hosting keeps operations with us; the code gives you an exit option.","sections":[{"title":"AGPL-3.0","body":"The source code can be used and self-hosted under the terms of AGPL-3.0."},{"title":"Your data remains yours","body":"In managed operations, your data stays in the EU. Data export is part of the offer."},{"title":"Take over operations","body":"If you want to take over operations, you can self-host LeagueSphere."}],"cta":"See hosting model","link":"hosting"},
+    "hosting": {"eyebrow":"HOSTING · PRICING","title":"We host it. You organise matchday.","intro":"Managed hosting on EU servers at Hetzner. The pricing model is based on teams and matchdays.","sections":[{"title":"League package","body":"Pricing model: per team / season plus matchday per team. We host, operate and update."},{"title":"Federation and pilot","body":"We agree a pilot scope together. It can run alongside existing systems."},{"title":"Prefer to self-host?","body":"LeagueSphere is AGPL-3.0 and can be self-hosted.","link":"Explore open source","href":"open-source"}],"cta":"Start your league."},
+    "security": {"eyebrow":"SECURITY · PRIVACY","title":"EU operations. Clearly named.","intro":"LeagueSphere managed hosting runs on EU servers at Hetzner. No data is processed outside the EU.","sections":[{"title":"Processor","body":"Hetzner is the hosting processor. No additional subprocessors process tenant data."},{"title":"AVV","body":"An AVV (data processing agreement) is intended for processing. The final AVV text must be reviewed before publication and use."},{"title":"Backups","body":"Backups are held at Hetzner in the EU."},{"title":"Contact","body":"The contact mailbox is hosted in the EU. For security questions: leaguesphere@bumbleflies.de."}],"cta":"Ask a security question"},
+    "contact": {"eyebrow":"CONTACT","title":"Start your league.","intro":"Send us the key details of your league operations. There is no form — the link opens your mail app with fields prepared.","sections":[{"title":"A good starting point","body":"League/federation, country, number of teams, current tools and your email."},{"title":"What happens next","body":"We reply with a concrete starting plan — usually within two working days."}],"cta":"Start your league."}
+  },
+  "legal": {
+    "imprint": {"eyebrow":"LEGAL · DRAFT","title":"Imprint","sections":[{"title":"Provider","body":"bumbleflies UG (haftungsbeschränkt), Reitmorstr. 54, 80538 Munich, Germany."},{"title":"Contact","body":"Email: leaguesphere@bumbleflies.de"},{"title":"Status","body":"Draft. The owner must review and complete this text before publication."}]},
+    "privacy": {"eyebrow":"LEGAL · DRAFT","title":"Privacy notice","sections":[{"title":"Controller","body":"bumbleflies UG (haftungsbeschränkt), Reitmorstr. 54, 80538 Munich, Germany. Contact: leaguesphere@bumbleflies.de."},{"title":"This website","body":"This is a static website. It uses no analytics services, advertising cookies or third-party embeds. When the site is accessed, the hosting provider processes technically necessary connection data according to its configuration."},{"title":"Contact by email","body":"If you email us, we use your details to respond to your enquiry. Please do not send sensitive personal data."},{"title":"Managed platform","body":"Hetzner is named as the hosting processor in the EU for managed hosting. Details are governed by an AVV; the AVV text still needs review."},{"title":"Draft status","body":"Draft – must be reviewed by the owner and legal counsel before publication."}]}
+  }
+}

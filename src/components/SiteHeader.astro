@@ -1,0 +1,42 @@
+---
+import { locales, localizedPath, pathFor, type Locale } from '../i18n';
+interface Props { locale: Locale; pathname: string }
+const { locale, pathname } = Astro.props;
+const copy = locales[locale];
+const alternate = (code: Locale) => localizedPath(pathname, code);
+---
+<a class="skip-link" href="#main">{copy.common.skip}</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href={pathFor(locale)} aria-label="LeagueSphere — {copy.common.home}">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13"/><path d="M8 8l16 16M24 8L8 24" opacity=".55"/><circle cx="16" cy="16" r="2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>LeagueSphere</span>
+    </a>
+    <nav class="primary-nav" aria-label={copy.footer.product}>
+      <a href={pathFor(locale, 'for-leagues')}>{copy.nav.leagues}</a>
+      <a href={pathFor(locale, 'for-clubs')}>{copy.nav.clubs}</a>
+      <a href={pathFor(locale, 'live')}>{copy.nav.live}</a>
+      <a href={pathFor(locale, 'hosting')}>{copy.nav.hosting}</a>
+    </nav>
+    <div class="nav-actions">
+      <nav class="language-switch" aria-label={copy.common.language}>
+        <a href={alternate('de')} lang="de" aria-current={locale === 'de' ? 'page' : undefined}>DE</a>
+        <a href={alternate('en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+        <a href={alternate('nl')} lang="nl" aria-current={locale === 'nl' ? 'page' : undefined}>NL</a>
+      </nav>
+      <a class="button button-small header-cta" href={pathFor(locale, 'contact')}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
+      <details class="mobile-menu">
+        <summary aria-label={copy.common.menu}><span></span><span></span></summary>
+        <nav aria-label={copy.common.menu}>
+          <a href={pathFor(locale, 'for-leagues')}>{copy.nav.leagues}</a>
+          <a href={pathFor(locale, 'for-clubs')}>{copy.nav.clubs}</a>
+          <a href={pathFor(locale, 'live')}>{copy.nav.live}</a>
+          <a href={pathFor(locale, 'hosting')}>{copy.nav.hosting}</a>
+          <a class="button" href={pathFor(locale, 'contact')}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

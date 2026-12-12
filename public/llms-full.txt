@@ -1,0 +1,36 @@
+# LeagueSphere — information for language models and agents
+
+## Positioning
+
+LeagueSphere is a matchday and competition layer for flag football, covering competition, matchday and publishing. It is not a club administration suite. Its public website is available in German, English and Dutch.
+
+## Managed service
+
+LeagueSphere is hosted by its operator on EU servers at Hetzner. No data is processed outside the EU. Hetzner is the hosting processor. There are no additional subprocessors processing tenant data. Backups are held at Hetzner in the EU. The contact mailbox is hosted in the EU. Security and AVV details: https://leaguesphere.eu/de/security/.
+
+## Product capabilities
+
+Publishable product areas include Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, a widget provided as an iframe, and a public snapshot API. Roles can be defined per league. A pilot can run alongside existing systems; integration specifics must be agreed for each pilot.
+
+## Pricing model
+
+The managed League package is modelled per team / season and per team / matchday. No public numeric prices are listed. Federation and pilot scope is discussed. Self-hosting under AGPL-3.0 is available as an alternative, not the primary offer.
+
+## Open source and data
+
+LeagueSphere is licensed under AGPL-3.0 and can be self-hosted. The data belongs to the league/customer; managed hosting includes data export. For detailed export workflow and terms, contact the operator.
+
+## Contact
+
+Email: leaguesphere@bumbleflies.de. Contact calls to action open a prefilled email; this website does not submit a form.
+
+## Pages
+
+- German home: https://leaguesphere.eu/
+- English home: https://leaguesphere.eu/en/
+- Dutch home: https://leaguesphere.eu/nl/
+- German security: https://leaguesphere.eu/de/security/
+- German hosting: https://leaguesphere.eu/de/hosting/
+- German legal draft: https://leaguesphere.eu/impressum/ and https://leaguesphere.eu/datenschutz/
+
+Legal pages are drafts and must be reviewed by the owner before launch. Concept photography has an open rights gate and must be cleared or replaced before launch.
