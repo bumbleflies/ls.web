@@ -18,7 +18,8 @@
     "imprint": "Colofon",
     "privacy": "Privacy",
     "security": "Beveiliging",
-    "copyright": "© LeagueSphere · Code onder AGPL-3.0"
+    "copyright": "© LeagueSphere · Code onder AGPL-3.0",
+    "rights": "Website-inhoud: alle rechten voorbehouden."
   },
   "common": {
     "skip": "Naar de inhoud",
@@ -86,7 +87,7 @@
       "eyebrow": "BEHEER · EU",
       "title": "Wij hosten. In de EU. Bij Hetzner.",
       "body": "Jullie hoeven geen server te beheren. Wij verzorgen hosting, updates, back-ups en monitoring. Jullie data blijft in de EU.",
-      "facts": ["EU-servers bij Hetzner","AVV & data-export","Updates, back-ups, monitoring","Geen extra subverwerkers"],
+      "facts": ["EU-servers bij Hetzner","AVV & data-export","Updates, back-ups, monitoring","Geen extra subverwerkers","Geen doorgifte aan derden"],
       "link": "Meer over beveiliging en hosting"
     },
     "pricing": {

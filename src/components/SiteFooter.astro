@@ -28,5 +28,5 @@ const links = [pageSlugs[0], pageSlugs[1], pageSlugs[3], pageSlugs[6], pageSlugs
     <div><h2>{copy.footer.company}</h2><ul><li><a href={pathFor(locale, 'security')}>{labels[4]}</a></li><li><a href={pathFor(locale, 'open-source')}>{labels[5]}</a></li><li><a href={pathFor(locale, 'contact')}>{copy.nav.cta}</a></li></ul></div>
     <div><h2>{copy.footer.legal}</h2><ul><li><a href={legalPath(locale, 'imprint')}>{copy.footer.imprint}</a></li><li><a href={legalPath(locale, 'privacy')}>{copy.footer.privacy}</a></li></ul></div>
   </div>
-  <div class="container footer-bottom"><span>{copy.footer.copyright}</span><span>© {new Date().getFullYear()} LeagueSphere</span></div>
+  <div class="container footer-bottom"><span>{copy.footer.copyright}</span><span>{copy.footer.rights}</span><span>© {new Date().getFullYear()} LeagueSphere</span></div>
 </footer>

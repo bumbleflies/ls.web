@@ -18,7 +18,8 @@
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "security": "Sicherheit",
-    "copyright": "© LeagueSphere · Code unter AGPL-3.0"
+    "copyright": "© LeagueSphere · Code unter AGPL-3.0",
+    "rights": "Website-Inhalte: alle Rechte vorbehalten."
   },
   "common": {
     "skip": "Zum Inhalt springen",
@@ -86,7 +87,7 @@
       "eyebrow": "BETRIEB · EU",
       "title": "Wir hosten. In der EU. Bei Hetzner.",
       "body": "Ihr müsst keinen Server betreiben. Wir übernehmen Hosting, Updates, Backups und Monitoring. Eure Daten bleiben in der EU.",
-      "facts": ["EU-Server bei Hetzner","AVV & Datenexport","Updates, Backups, Monitoring","Keine zusätzlichen Subunternehmer"],
+      "facts": ["EU-Server bei Hetzner","AVV & Datenexport","Updates, Backups, Monitoring","Keine zusätzlichen Subunternehmer","Keine Weitergabe an Dritte"],
       "link": "Mehr zu Sicherheit & Hosting"
     },
     "pricing": {
