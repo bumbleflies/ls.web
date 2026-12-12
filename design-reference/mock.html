@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EEE2;
+  --paper-2:#FBF8EF;
+  --ink:#101A14;
+  --ink-soft:#4E5A50;
+  --line:#D5CCB8;
+  --green:#123B2A;
+  --green-deep:#0A2118;
+  --lime:#D9F45F;
+  --orange:#E4572E;
+  --orange-text:#9C2F12;
+  --white:#FFFDF7;
+  --display:'Archivo',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'IBM Plex Mono',monospace;
+  --body:'Inter',system-ui,sans-serif;
+  --shadow:8px 10px 0 rgba(16,26,20,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.wrap{width:min(1240px,calc(100% - 64px));margin:0 auto}
+.mono{font-family:var(--mono)}
+.skip{position:fixed;top:12px;left:12px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transform:translateY(-160%);transition:transform .15s}
+.skip:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid transparent;transition:background .2s,border-color .2s,backdrop-filter .2s}
+.site-header.is-scrolled{background:rgba(243,238,226,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.045em;line-height:1}
+.brand-mark{width:30px;height:30px;flex:0 0 30px;color:var(--green)}
+.brand-mark svg{width:100%;height:100%;display:block}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{position:relative;padding:5px 0;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);transition:color .15s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:width .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px;background:rgba(255,255,255,.35)}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:8px 10px;min-height:34px;border-radius:999px;transition:background .15s,color .15s}
+.lang button.is-active{background:var(--ink);color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn::after{content:"→";font-size:13px;transition:transform .2s}
+.btn:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-1px)}
+.btn:hover::after{transform:translateX(3px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+.btn-sm{padding:9px 14px;font-size:9.5px}
+.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);background:rgba(255,255,255,.35);border-radius:999px;align-items:center;justify-content:center;color:var(--ink)}
+.menu-toggle span{display:block;width:16px;height:1.5px;background:currentColor;position:relative}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor}
+.menu-toggle span::before{top:-5px}
+.menu-toggle span::after{top:5px}
+.mobile-nav{display:none;position:fixed;top:76px;left:0;right:0;z-index:59;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 32px 26px;box-shadow:0 18px 30px rgba(16,26,20,.08)}
+.mobile-nav.is-open{display:block}
+.mobile-nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.mobile-nav .mobile-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.hero{position:relative;padding:152px 0 92px;overflow:hidden}
+.field-lines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,transparent 0 89px,rgba(16,26,20,.055) 89px 90px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.hero::before{content:"";position:absolute;top:-26%;right:-14%;width:64vw;height:64vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(217,244,95,.42),rgba(217,244,95,0) 66%);filter:blur(8px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-copy{max-width:650px}
+.eyebrow{display:flex;align-items:center;gap:9px;margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(228,87,46,.13);flex:0 0 8px}
+h1{margin:22px 0 24px;font-family:var(--display);font-size:clamp(52px,7.2vw,104px);line-height:.94;letter-spacing:-.048em;font-weight:800}
+html[lang="nl"] h1{font-size:clamp(44px,6.4vw,92px)}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--green)}
+h1 em.mark{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-size:100% .24em;background-position:0 92%;padding:0 .04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{margin:0;max-width:560px;font-size:clamp(17px,1.55vw,20px);line-height:1.55;color:var(--ink-soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 38px}
+.hero-proof{display:flex;gap:34px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-proof div{display:flex;flex-direction:column;gap:3px}
+.hero-proof strong{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:-.04em}
+.hero-proof span{max-width:135px;font-family:var(--mono);font-size:9px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.hero-art{position:relative;min-height:590px}
+.photo-card{position:absolute;top:0;right:0;width:72%;margin:0;background:var(--paper-2);border:1px solid var(--ink);padding:9px;transform:rotate(2.2deg);box-shadow:var(--shadow);z-index:1}
+.photo-frame{position:relative;overflow:hidden}
+.photo-frame img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:62% 50%;filter:saturate(.92) contrast(1.06)}
+.photo-frame::after{content:"";position:absolute;inset:0;background:var(--green);mix-blend-mode:multiply;opacity:.12;pointer-events:none}
+.photo-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 3px 2px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.score-card{position:absolute;left:0;bottom:64px;width:62%;background:var(--green-deep);color:var(--paper);border:1px solid var(--ink);padding:16px 18px;transform:rotate(-2deg);box-shadow:8px 10px 0 rgba(16,26,20,.16);z-index:3}
+.score-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,226,.6)}
+.live-pill{display:inline-flex;align-items:center;gap:5px;background:var(--orange);color:#fff;padding:3px 6px;border-radius:999px;font-family:var(--mono);font-size:7.5px;letter-spacing:.08em}
+.live-pill::before{content:"";width:4px;height:4px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+.score-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(243,238,226,.12);font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.score-row strong{font-size:34px;line-height:.9;letter-spacing:-.04em;color:var(--lime)}
+.score-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,238,226,.58)}
+.check-card{position:absolute;top:36px;left:-4%;width:48%;background:var(--paper-2);border:1px solid var(--ink);padding:14px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 rgba(16,26,20,.10);z-index:4}
+.card-kicker{margin-bottom:9px;font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--orange-text)}
+.check-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check-card li{display:flex;align-items:center;gap:8px;font-size:11.5px;line-height:1.3}
+.check-card .ok{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--lime);color:var(--green-deep);font-family:var(--mono);font-size:8px;flex:0 0 15px}
+.check-card .warn{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#F4D8CB;color:var(--orange-text);font-family:var(--mono);font-size:9px;flex:0 0 15px}
+.check-foot{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.stamp{position:absolute;right:1%;bottom:0;border:2px solid var(--orange);color:var(--orange-text);padding:10px 12px;font-family:var(--mono);font-size:8.5px;line-height:1.35;letter-spacing:.12em;text-align:center;text-transform:uppercase;transform:rotate(-7deg);opacity:.9;background:rgba(243,238,226,.4)}
+.ticker{background:var(--green-deep);color:var(--lime);overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ticker-inner{display:flex;align-items:center;gap:20px;height:46px;overflow:hidden}
+.ticker-label{display:flex;align-items:center;gap:8px;flex:0 0 auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ticker-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+.ticker-track{display:flex;gap:30px;white-space:nowrap;animation:marquee 34s linear infinite;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.ticker-track span{display:flex;align-items:center;gap:30px}
+.ticker-track i{font-style:normal;color:rgba(217,244,95,.4)}
+.section{position:relative;padding:100px 0}
+.section-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:end;margin-bottom:54px}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-text)}
+.kicker::before{content:"";width:24px;height:1px;background:var(--orange);flex:0 0 24px}
+h2{margin:0;font-family:var(--display);font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.045em;font-weight:800}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--green)}
+.section-lede{margin:0;max-width:520px;font-size:17px;line-height:1.55;color:var(--ink-soft)}
+.timeline{border-top:1px solid var(--line)}
+.act{display:grid;grid-template-columns:90px 56px minmax(0,1fr) 380px;gap:24px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.act:hover{background:rgba(251,248,239,.55)}
+.act-time{padding-top:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.act-marker{position:relative;display:flex;justify-content:center}
+.act-marker span{position:relative;z-index:2;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);font-family:var(--mono);font-size:9.5px}
+.act-marker::before{content:"";position:absolute;top:-30px;bottom:-30px;width:1px;background:var(--line)}
+.act:first-child .act-marker::before{top:50%}
+.act:last-child .act-marker::before{bottom:50%}
+.act-time-mobile{display:none;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.who-chip{display:inline-block;margin-bottom:10px;padding:4px 7px;border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase}
+.act-body h3{margin:0 0 10px;font-family:var(--display);font-size:clamp(24px,2.4vw,34px);line-height:1.08;letter-spacing:-.03em}
+.act-body p{margin:0 0 14px;max-width:570px;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+.outcome{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.outcome::before{content:"→";color:var(--orange);font-size:13px}
+.artifact{position:relative;min-height:190px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);box-shadow:5px 6px 0 rgba(16,26,20,.06)}
+.artifact-dark{background:var(--green-deep);border-color:var(--green-deep);color:var(--paper);box-shadow:5px 6px 0 rgba(16,26,20,.14)}
+.artifact-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.artifact-dark .artifact-label{color:rgba(243,238,226,.55)}
+.bracket-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:var(--ink-soft)}
+.bracket-svg{width:100%;height:auto;display:block;color:var(--ink)}
+.bracket-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:var(--ink-soft)}
+.status-dot{display:inline-flex;align-items:center;gap:5px;color:var(--green)}
+.status-dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.checklist li{display:flex;align-items:center;gap:9px;font-size:12px;line-height:1.3}
+.ck{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;font-family:var(--mono);font-size:8px;flex:0 0 17px}
+.ck.ok{background:var(--lime);color:var(--green-deep)}
+.ck.warn{background:#F4D8CB;color:var(--orange-text)}
+.artifact-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.artifact-dark .artifact-foot{border-top-color:rgba(243,238,226,.14);color:rgba(243,238,226,.55)}
+.chip-lime{padding:3px 6px;border-radius:999px;background:var(--lime);color:var(--green-deep);font-size:7.5px}
+.mini-score{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:9px;border-bottom:1px solid rgba(243,238,226,.14)}
+.mini-team{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.02em}
+.mini-team strong{font-size:28px;line-height:.9;color:var(--lime)}
+.mini-meta{display:flex;justify-content:space-between;gap:8px;margin:9px 0 11px;font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:rgba(243,238,226,.6)}
+.mini-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini-keys span{display:grid;place-items:center;padding:8px 4px;border:1px solid rgba(243,238,226,.18);border-radius:7px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:rgba(243,238,226,.8)}
+.standings-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.standings-row{display:grid;grid-template-columns:20px 1fr 40px 36px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:11.5px}
+.standings-row span:first-child{font-family:var(--mono);font-size:9px;color:var(--ink-soft)}
+.standings-row span:nth-child(3){font-family:var(--mono);font-size:9px;color:var(--ink-soft)}
+.standings-row strong{font-family:var(--mono);font-size:10px;text-align:right;color:var(--green)}
+.standings-row.is-first{background:linear-gradient(90deg,rgba(217,244,95,.55),rgba(217,244,95,0));border-left:3px solid var(--green);padding-left:7px;margin-left:-7px}
+.standing-name{font-weight:600}
+.widget-preview{padding:2px 0}
+.wp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(243,238,226,.14);font-family:var(--mono);font-size:8px;letter-spacing:.05em}
+.wp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(243,238,226,.09);font-size:11px}
+.wp-row span:last-child{color:var(--lime);font-family:var(--mono)}
+.section-dark{background:var(--green-deep);color:var(--paper)}
+.section-dark .kicker{color:var(--lime)}
+.section-dark .kicker::before{background:var(--lime)}
+.section-dark h2 em{color:var(--lime)}
+.section-dark .section-lede{color:rgba(243,238,226,.7)}
+.persona-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+.persona{padding:26px;border:1px solid rgba(243,238,226,.16);border-radius:var(--radius);background:rgba(255,255,255,.025);transition:border-color .2s,transform .2s,background .2s}
+.persona:hover{border-color:var(--lime);background:rgba(255,255,255,.05);transform:translateY(-3px)}
+.persona-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.persona-index{font-family:var(--display);font-size:42px;line-height:.8;letter-spacing:-.06em;color:rgba(217,244,95,.22);font-weight:800}
+.persona-role{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);text-align:right}
+.persona h3{margin:0 0 10px;font-family:var(--display);font-size:27px;line-height:1.1;letter-spacing:-.03em}
+.persona p{margin:0 0 16px;font-size:14.5px;line-height:1.55;color:rgba(243,238,226,.72)}
+.persona ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:7px}
+.persona li{display:flex;gap:8px;font-size:13.5px;line-height:1.4;color:rgba(243,238,226,.86)}
+.persona li::before{content:"✓";color:var(--lime);font-family:var(--mono)}
+.persona a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0 2px;border-bottom:1px solid rgba(217,244,95,.35);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.persona-foot{margin:28px 0 0;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,226,.45);text-align:center}
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.live-copy{max-width:560px}
+.live-list{list-style:none;margin:30px 0;padding:0;display:grid;gap:12px}
+.live-list li{display:flex;align-items:flex-start;gap:11px;font-size:15px;line-height:1.45}
+.live-list li > span:first-child{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--lime);color:var(--green-deep);font-family:var(--mono);font-size:8px;flex:0 0 18px;margin-top:2px}
+.live-list li > span:last-child{flex:1}
+.text-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--green);padding-bottom:3px}
+.text-link::after{content:"→";color:var(--orange)}
+.live-art{position:relative;min-height:530px}
+.phone{position:absolute;left:0;top:8px;width:270px;padding:14px;border:1px solid var(--ink);border-radius:30px;background:var(--green-deep);box-shadow:14px 16px 0 rgba(16,26,20,.12);z-index:2;color:var(--paper)}
+.phone-notch{width:60px;height:5px;margin:0 auto 12px;border-radius:999px;background:rgba(255,255,255,.18)}
+.phone-screen{padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:#081810}
+.phone-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,226,.55)}
+.phone-score{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.phone-team{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.phone-team strong{font-size:30px;line-height:.9;letter-spacing:-.04em;color:var(--lime)}
+.phone-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px;font-family:var(--mono);font-size:7.5px;color:rgba(243,238,226,.55)}
+.phone-event{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:9.5px;line-height:1.35}
+.phone-event time{font-family:var(--mono);font-size:7.5px;color:rgba(243,238,226,.38)}
+.phone-event b{color:var(--lime);font-weight:600}
+.embed-card{position:absolute;right:0;bottom:22px;width:58%;padding:16px;border:1px solid var(--ink);border-radius:14px;background:var(--paper-2);transform:none;box-shadow:8px 8px 0 rgba(16,26,20,.10);z-index:3}
+.embed-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.embed-dots{display:flex;gap:4px}
+.embed-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.embed-dots i:first-child{background:var(--orange)}
+.embed-dots i:nth-child(2){background:#E9B949}
+.embed-dots i:nth-child(3){background:#7DBB7A}
+.code{overflow:hidden;white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;border-radius:10px;background:var(--ink);color:var(--lime);font-family:var(--mono);font-size:8.5px;line-height:1.55}
+.code .comment{color:rgba(243,238,226,.42)}
+.copy-btn{margin-top:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);padding:7px 9px;border-radius:7px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.copy-btn:hover{border-color:var(--ink);color:var(--ink)}
+.embed-note{margin:9px 0 0;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--ink-soft)}
+.api-card{position:absolute;right:0;top:0;width:46%;padding:12px;border:1px solid var(--ink);border-radius:12px;background:var(--paper-2);transform:none;box-shadow:6px 7px 0 rgba(16,26,20,.08);z-index:4;font-family:var(--mono);font-size:8.5px;line-height:1.5}
+.api-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.api-ok{padding:2px 5px;border-radius:4px;background:var(--lime);color:var(--green-deep);font-size:7.5px}
+.api-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--green)}
+.api-note{margin:7px 0 0;font-size:7.5px;letter-spacing:.04em;color:var(--ink-soft)}
+.band{position:relative;display:grid;place-items:center;min-height:520px;overflow:hidden;background:var(--green-deep)}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:saturate(.85) contrast(1.05) brightness(.8);opacity:.62}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,33,24,.5),rgba(10,33,24,.86))}
+.band-copy{position:relative;z-index:2;max-width:920px;padding:92px 0;text-align:center;color:var(--paper)}
+.band .kicker{justify-content:center;color:var(--lime)}
+.band .kicker::before{background:var(--lime)}
+.band blockquote{margin:20px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(32px,4.6vw,56px);line-height:1.08;letter-spacing:-.02em}
+.band blockquote em{color:var(--lime)}
+.band-credit{position:absolute;right:20px;bottom:14px;z-index:3;font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;color:rgba(255,255,255,.45)}
+.compare{display:grid;grid-template-columns:1fr 64px 1fr;gap:18px;align-items:stretch;margin-top:44px}
+.compare-card{padding:28px;border:1px solid var(--line);border-radius:var(--radius)}
+.compare-before{background:var(--paper-2);border-left:4px solid var(--orange)}
+.compare-after{background:var(--green-deep);border-color:var(--green-deep);color:var(--paper)}
+.compare-card h3{margin:0 0 20px;font-family:var(--display);font-size:26px;line-height:1.1;letter-spacing:-.03em}
+.compare-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.compare-card li{display:flex;gap:12px;font-size:14.5px;line-height:1.45}
+.compare-before li{color:var(--ink-soft)}
+.compare-before li::before{content:"×";color:var(--orange-text);font-family:var(--mono);font-weight:600}
+.compare-after li::before{content:"✓";color:var(--lime);font-family:var(--mono)}
+.compare-arrow{display:grid;place-items:center;font-family:var(--serif);font-size:34px;color:var(--orange-text)}
+.compare-note{margin:26px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.15;text-align:center;color:var(--green)}
+.open-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.open-copy{max-width:540px}
+.open-stamp{display:inline-flex;flex-direction:column;gap:2px;margin:18px 0 24px;padding:12px 14px;border:2px solid var(--ink);transform:rotate(-3deg);font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.open-stamp strong{font-family:var(--display);font-size:30px;line-height:.9;letter-spacing:-.04em}
+.open-cards{display:grid;gap:14px}
+.open-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;padding:18px 0 0;border-top:2px solid var(--ink)}
+.open-card .tag{padding-top:3px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-text)}
+.open-card h3{margin:0 0 4px;font-family:var(--display);font-size:20px;letter-spacing:-.02em}
+.open-card p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.proof-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.proof-copy{max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
+.proof-note{margin:16px 0 0;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{padding-top:12px;border-top:4px solid var(--ink)}
+.stat strong{display:block;font-family:var(--display);font-size:clamp(40px,5vw,64px);line-height:.9;letter-spacing:-.05em}
+.stat span{display:block;margin-top:8px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;align-items:stretch}
+.price-card{display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.price-card.featured{transform:translateY(-8px);background:var(--green-deep);border-color:var(--green-deep);color:var(--paper)}
+.price-badge{align-self:flex-start;margin-bottom:14px;padding:5px 8px;border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.price-card h3{margin:0 0 6px;font-family:var(--display);font-size:24px;letter-spacing:-.02em}
+.price{margin:10px 0 4px;font-family:var(--display);font-size:42px;line-height:1;letter-spacing:-.04em}
+.price small{display:block;margin-top:6px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.price-card.featured .price small{color:rgba(243,238,226,.55)}
+.price-card p{margin:12px 0 20px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.price-card.featured p{color:rgba(243,238,226,.7)}
+.price-card ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;font-size:13.5px}
+.price-card li::before{content:"·";margin-right:8px;color:var(--orange);font-weight:700}
+.price-card.featured li::before{color:var(--lime)}
+.price-card .btn{margin-top:auto;width:100%}
+.price-card.featured .btn{background:var(--lime);border-color:var(--lime);color:var(--green-deep)}
+.price-card.featured .btn:hover{background:var(--paper);border-color:var(--paper);color:var(--green-deep)}
+.price-note{margin:22px 0 0;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--ink-soft);text-align:center}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.faq-copy{position:sticky;top:100px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq-list summary{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;list-style:none;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";flex:0 0 auto;font-family:var(--mono);font-size:18px;line-height:1;color:var(--orange-text);transition:transform .2s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list p{margin:12px 0 0;max-width:640px;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
+.section-cta{position:relative;overflow:hidden;background:var(--green-deep);color:var(--paper)}
+.section-cta::before{content:"";position:absolute;top:-34%;right:-12%;width:64vw;height:64vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(217,244,95,.24),rgba(217,244,95,0) 66%)}
+.cta-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.section-cta .kicker{color:var(--lime)}
+.section-cta .kicker::before{background:var(--lime)}
+.section-cta h2 em{color:var(--lime)}
+.section-cta .section-lede{color:rgba(243,238,226,.72)}
+.cta-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,238,226,.65)}
+.cta-list li::before{content:"✓";margin-right:8px;color:var(--lime)}
+.cta-form{padding:28px;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:12px 14px 0 rgba(0,0,0,.18)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);color:var(--ink);padding:11px 12px;font-size:14px;line-height:1.4}
+.field textarea{resize:vertical;min-height:86px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cta-form .btn{width:100%;margin-top:2px}
+.form-note{margin:12px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--ink-soft);text-align:center}
+.form-status{min-height:18px;margin:9px 0 0;font-size:12.5px;line-height:1.4;text-align:center}
+.form-status.ok{color:var(--green)}
+.form-status.err{color:var(--orange-text)}
+.footer{padding:60px 0 24px;background:var(--ink);color:var(--paper)}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,.7fr);gap:40px}
+.footer .brand{color:var(--paper)}
+.footer .brand-mark{color:var(--lime)}
+.footer-tagline{margin:16px 0 0;max-width:260px;font-size:13.5px;line-height:1.5;color:rgba(243,238,226,.6)}
+.footer h4{margin:0 0 14px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.footer a{font-size:13.5px;color:rgba(243,238,226,.7);transition:color .15s}
+.footer a:hover{color:var(--lime)}
+.footer .lang{border-color:rgba(243,238,226,.2);background:transparent;margin-top:18px}
+.footer .lang button{color:rgba(243,238,226,.6);min-height:34px}
+.footer .lang button.is-active{background:var(--lime);color:var(--ink)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid rgba(243,238,226,.12);font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:rgba(243,238,226,.42)}
+.proc-band{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:16px;padding:24px 26px;border:1px solid rgba(217,244,95,.35);border-radius:var(--radius);background:rgba(217,244,95,.06)}
+.proc-band h3{margin:0 0 6px;font-family:var(--display);font-size:24px;line-height:1.1;letter-spacing:-.03em}
+.proc-band p{margin:0;max-width:720px;font-size:14px;line-height:1.5;color:rgba(243,238,226,.72)}
+.proc-band .btn{border-color:var(--lime);background:transparent;color:var(--lime);flex:0 0 auto}
+.proc-band .btn:hover{background:var(--lime);color:var(--green-deep)}
+.section-pilot{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pilot-band{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.pilot-band .section-lede{max-width:520px}
+.pilot-band .btn{margin-top:20px}
+.demo-note{margin:10px 0 0;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (max-width:1080px){
+  .nav-links{display:none}
+  .menu-toggle{display:flex}
+  .nav-actions .btn{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .hero-copy{max-width:720px}
+  .hero-art{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .photo-card{position:relative;top:auto;right:auto;width:100%;grid-column:1/-1;transform:rotate(0)}
+  .score-card,.check-card{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;transform:none}
+  .stamp{display:none}
+  .section-head{grid-template-columns:1fr;gap:18px}
+  .act{grid-template-columns:64px 44px minmax(0,1fr) 320px;gap:18px}
+  .live-grid,.open-grid,.proof-grid,.cta-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
+  .faq-copy{position:static}
+  .live-art{min-height:500px}
+  .price-grid{grid-template-columns:1fr}
+  .price-card.featured{transform:none}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+}
+@media (max-width:820px){
+  .wrap{width:min(1240px,calc(100% - 40px))}
+  .hero{padding:126px 0 70px}
+  .section{padding:76px 0}
+  .act{grid-template-columns:36px minmax(0,1fr);gap:14px;padding:24px 0}
+  .act-time{display:none}
+  .act-time-mobile{display:block;margin-bottom:6px}
+  .act-marker{grid-row:1 / span 2;grid-column:1;justify-content:flex-start}
+  .act-body{grid-column:2}
+  .artifact{grid-column:2;margin-top:4px;min-height:0}
+  .act-marker::before{top:16px;bottom:-10px}
+  .persona-grid{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr;gap:12px}
+  .compare-arrow{transform:rotate(90deg);padding:2px 0}
+  .compare-card{padding:22px}
+  .stats{gap:12px}
+  .live-art{min-height:0;display:grid;gap:14px}
+  .phone,.embed-card,.api-card{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;transform:none}
+  .phone{max-width:320px;margin:0 auto}
+  .embed-card{order:2}
+  .api-card{order:3}
+  .proc-band{flex-direction:column;align-items:flex-start}
+  .pilot-band{grid-template-columns:1fr;gap:24px}
+  .cta-form{padding:22px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .nav-inner{height:68px}
+  .site-header .brand{font-size:18px}
+  .brand-mark{width:26px;height:26px;flex-basis:26px}
+  .mobile-nav{top:68px;padding:14px 20px 22px}
+  .hero{padding-top:112px}
+  h1{font-size:clamp(44px,13vw,66px)}
+  .hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .hero-proof div{min-width:0}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .hero-actions .btn-ghost{width:auto;border:0;background:transparent;padding:8px 0;justify-content:flex-start}
+  .hero-art{display:flex;flex-direction:column;grid-template-columns:1fr}
+  .score-card{order:-1;margin-bottom:14px}
+  .photo-card{order:0}
+  .check-card{order:1}
+  .lang button{min-height:44px}
+  .photo-card{grid-column:1}
+  .score-card,.check-card{grid-column:1}
+  .ticker-track{animation-duration:26s}
+  .section-head{margin-bottom:34px}
+  .act-body h3{font-size:25px}
+  .artifact{padding:12px}
+  .compare-note{font-size:21px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat:last-child{grid-column:1/-1}
+  .field-row{grid-template-columns:1fr}
+  .cta-form{padding:18px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{align-items:flex-start;flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+.stat strong{font-size:clamp(28px,3.2vw,44px)}
+.form-note a{color:inherit;text-decoration:underline}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Zum Inhalt springen</a>
+<header class="site-header" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="LeagueSphere">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="16" cy="16" r="13.2"/>
+          <path d="M8.2 8.2l15.6 15.6M23.8 8.2L8.2 23.8" opacity=".55"/>
+          <path d="M12.4 5.2c1.9 3.1 1.9 7.3 0 10.4M19.6 16.4c1.9 3.1 1.9 7.3 0 10.4" opacity=".55"/>
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span>LeagueSphere</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#matchday" data-i18n="nav.matchday">Der Spieltag</a>
+      <a href="#who" data-i18n="nav.who">Für wen</a>
+      <a href="#live" data-i18n="nav.live">Live &amp; Widget</a>
+      <a href="#open" data-i18n="nav.open">Open Source</a>
+      <a href="#pricing" data-i18n="nav.pricing">Hosting</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Sprache wählen" data-i18n-aria="a11y.lang">
+        <button type="button" data-lang="de" class="is-active" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+      </div>
+      <a class="btn btn-sm" href="#contact" data-i18n="nav.cta">Gespräch</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen" data-i18n-aria="a11y.menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#matchday" data-i18n="nav.matchday">Der Spieltag</a>
+  <a href="#who" data-i18n="nav.who">Für wen</a>
+  <a href="#live" data-i18n="nav.live">Live &amp; Widget</a>
+  <a href="#open" data-i18n="nav.open">Open Source</a>
+  <a href="#pricing" data-i18n="nav.pricing">Hosting</a>
+  <div class="mobile-actions">
+    <div class="lang" role="group" aria-label="Sprache wählen" data-i18n-aria="a11y.lang">
+      <button type="button" data-lang="de" class="is-active" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+    <a class="btn btn-sm" href="#contact" data-i18n="nav.cta">Gespräch</a>
+  </div>
+</div>
+<main id="main">
+<section class="hero">
+  <div class="field-lines" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">FLAG FOOTBALL · SPIELBETRIEB</span></p>
+      <h1 data-i18n-html="hero.title">Der Spieltag<br>gehört <em class="mark">aufs Feld.</em></h1>
+      <p class="lede" data-i18n="hero.lede">Für Flag-Football-Ligen: Ergebnis einmal am Feld eintragen — Tabelle, Liveticker und Vereinsseite sind sofort aktuell. Kader und Pässe sind vor dem Anpfiff geprüft.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact" data-i18n="hero.cta1">20-Minuten-Gespräch</a>
+        <a class="btn btn-ghost" href="#matchday" data-i18n="hero.cta2">So läuft ein Spieltag</a>
+      </div>
+      <div class="hero-proof">
+        <div><strong>DFFL</strong><span data-i18n="hero.proof1">Im Ligabetrieb erprobt</span></div>
+        <div><strong>Live</strong><span data-i18n="hero.proof2">Tabelle, Ticker, Widget, API</span></div>
+        <div><strong>AGPL</strong><span data-i18n="hero.proof3">Offen und selbst hostbar</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Beispiel eines Spieltags">
+      <figure class="photo-card">
+        <div class="photo-frame"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/50th_OSS_earns_flag_football_champion_title_%284864167%29.jpg/1920px-50th_OSS_earns_flag_football_champion_title_%284864167%29.jpg" alt="Ein Verteidiger hechtet und zieht dem Ballträger die rote Flagge vom Gürtel" loading="eager"></div>
+        <figcaption><span data-i18n="hero.photoCap">Spieltag · Flag-Pull · Flag Football</span><span>DOSSIER 01</span></figcaption>
+      </figure>
+      <div class="score-card">
+        <div class="score-top"><span class="live-pill">LIVE</span><span>Q3 · 04:12</span></div>
+        <div class="score-row"><span>HOM</span><strong>12</strong></div>
+        <div class="score-row"><span>AWY</span><strong>06</strong></div>
+        <div class="score-meta"><span data-i18n="hero.scoreMeta">Beispiel · 3. &amp; 7 · Ballbesitz HOM</span><span data-i18n="x.field">FELD 2</span></div>
+      </div>
+      <div class="check-card">
+        <div class="card-kicker" data-i18n="hero.checkKicker">KADERPRÜFUNG</div>
+        <ul>
+          <li><span class="ok">✓</span><span data-i18n="hero.check1">12 Spieler:innen aktiv</span></li>
+          <li><span class="ok">✓</span><span data-i18n="hero.check2">Pässe gültig</span></li>
+          <li><span class="warn">!</span><span data-i18n="hero.check3">1 Transfer offen</span></li>
+        </ul>
+        <div class="check-foot" data-i18n="hero.checkFoot">Bereit für den Anpfiff</div>
+      </div>
+      <div class="stamp" data-i18n-html="hero.stamp">SPIELBEREIT<br>GEPRÜFT</div>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-label="Produktbegriffe">
+  <div class="wrap ticker-inner">
+    <span class="ticker-label"><span>LIVE</span></span>
+    <div class="ticker-track">
+      <span data-i18n-html="ticker.flow">EIN ERGEBNIS <i>→</i> TABELLE <i>→</i> LIVETICKER <i>→</i> WIDGET <i>→</i> API <i>→</i> VEREINSSEITE <i>→</i></span>
+      <span aria-hidden="true" data-i18n-html="ticker.flow">EIN ERGEBNIS <i>→</i> TABELLE <i>→</i> LIVETICKER <i>→</i> WIDGET <i>→</i> API <i>→</i> VEREINSSEITE <i>→</i></span>
+    </div>
+  </div>
+</div>
+<section class="section" id="matchday">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker" data-i18n="matchday.kicker">DER SPIELTAG</p>
+        <h2 data-i18n-html="matchday.title">Vom Saisonstart<br><em>bis zum Abpfiff.</em></h2>
+      </div>
+      <p class="section-lede" data-i18n="matchday.lede">Keine Funktionsliste, sondern ein Ablauf, den jede Liga kennt — von der Saisonplanung bis zum Montag danach.</p>
+    </header>
+    <div class="timeline">
+      <article class="act reveal">
+        <div class="act-time" data-i18n="act1.time">VOR DER SAISON</div>
+        <div class="act-marker"><span>01</span></div>
+        <div class="act-body">
+          <span class="act-time-mobile" data-i18n="act1.time">VOR DER SAISON</span>
+          <span class="who-chip" data-i18n="act1.who">Liga-Admin</span>
+          <h3 data-i18n="act1.title">Die Saison steht.</h3>
+          <p data-i18n="act1.body">Ligen, Teams, Spieltage: einmal anlegen, aus der Vorsaison übernehmen, als Vorlage speichern. Pokal, Schweizer System, Turnier — ohne Excel.</p>
+          <div class="outcome" data-i18n="act1.outcome">Weniger Einrichtung. Mehr Saison.</div>
+        </div>
+        <div class="artifact">
+          <div class="artifact-label"><span data-i18n="act1.art">SPIELPLAN</span><span>01</span></div>
+          <div class="bracket-meta"><span data-i18n="act1.art1">Liga · 2027</span><span data-i18n="act1.art2">4 Teams · 2 Felder</span></div>
+          <svg class="bracket-svg" viewBox="0 0 300 126" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="2" y="8" width="64" height="22" rx="4"/>
+            <rect x="2" y="38" width="64" height="22" rx="4"/>
+            <rect x="2" y="68" width="64" height="22" rx="4"/>
+            <rect x="2" y="98" width="64" height="22" rx="4"/>
+            <rect x="118" y="23" width="64" height="22" rx="4"/>
+            <rect x="118" y="83" width="64" height="22" rx="4"/>
+            <rect x="234" y="53" width="64" height="22" rx="4"/>
+            <path d="M66 19h26v15h26M66 49h26V34M66 79h26v15h26M66 109h26V94M182 34h26v30h26M182 94h26V64" opacity=".65"/>
+            <text x="10" y="23" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">A</text>
+            <text x="10" y="53" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">B</text>
+            <text x="10" y="83" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">C</text>
+            <text x="10" y="113" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">D</text>
+            <text x="126" y="38" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">HF 1</text>
+            <text x="126" y="98" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">HF 2</text>
+            <text x="242" y="68" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="7">FINAL</text>
+          </svg>
+          <div class="bracket-foot"><span data-i18n="act1.art3">Vorlage: 4-Team-Pokal</span><span class="status-dot" data-i18n="act1.art4">Veröffentlicht</span></div>
+        </div>
+      </article>
+      <article class="act reveal">
+        <div class="act-time" data-i18n="act2.time">08:00</div>
+        <div class="act-marker"><span>02</span></div>
+        <div class="act-body">
+          <span class="act-time-mobile" data-i18n="act2.time">08:00</span>
+          <span class="who-chip" data-i18n="act2.who">Teammanager</span>
+          <h3 data-i18n="act2.title">Der Kader ist bereit.</h3>
+          <p data-i18n="act2.body">Passcheck zeigt, wer spielen darf. Fehlende Pässe, offene Transfers und Trikotnummern stehen dort, wo ihr sie vor dem Anpfiff braucht.</p>
+          <div class="outcome" data-i18n="act2.outcome">Keine Diskussion am Feld.</div>
+        </div>
+        <div class="artifact">
+          <div class="artifact-label"><span data-i18n="act2.art">KADER</span><span>02</span></div>
+          <ul class="checklist">
+            <li><span class="ck ok">✓</span><span data-i18n="act2.art1">12 aktive Spieler:innen</span></li>
+            <li><span class="ck ok">✓</span><span data-i18n="act2.art2">Pässe gültig</span></li>
+            <li><span class="ck warn">!</span><span data-i18n="act2.art3">1 Transfer offen</span></li>
+            <li><span class="ck ok">✓</span><span data-i18n="act2.art4">Trikotnummern vollständig</span></li>
+          </ul>
+          <div class="artifact-foot"><span>PASSCHECK</span><span class="chip-lime" data-i18n="act2.ready">BEREIT</span></div>
+        </div>
+      </article>
+      <article class="act reveal">
+        <div class="act-time" data-i18n="act3.time">10:00</div>
+        <div class="act-marker"><span>03</span></div>
+        <div class="act-body">
+          <span class="act-time-mobile" data-i18n="act3.time">10:00</span>
+          <span class="who-chip" data-i18n="act3.who">Offizielle</span>
+          <h3 data-i18n="act3.title">Ein Fingertipp. Der Spielzug steht.</h3>
+          <p data-i18n="act3.body">Die Scorecard führt durch Pass, Run, Sack, Interception und Feldposition. Am Handy, am Feld, mit Rückgängig — auch wenn das Netz wackelt.</p>
+          <div class="outcome" data-i18n="act3.outcome">Live erfassen, ohne Zettel.</div>
+        </div>
+        <div class="artifact artifact-dark">
+          <div class="artifact-label"><span data-i18n="act3.art">SCORECARD</span><span>03</span></div>
+          <div class="mini-score">
+            <div class="mini-team"><span>HOM</span><strong>12</strong></div>
+            <div class="mini-team"><span>AWY</span><strong>06</strong></div>
+          </div>
+          <div class="mini-meta"><span data-i18n="act3.art3">Q3 · 04:12</span><span data-i18n="act3.art4">3. &amp; 7 · A32</span></div>
+          <div class="mini-keys"><span>PASS</span><span>RUN</span><span>SACK</span></div>
+        </div>
+      </article>
+      <article class="act reveal">
+        <div class="act-time" data-i18n="act4.time">13:30</div>
+        <div class="act-marker"><span>04</span></div>
+        <div class="act-body">
+          <span class="act-time-mobile" data-i18n="act4.time">13:30</span>
+          <span class="who-chip" data-i18n="act4.who">Spielleitung</span>
+          <h3 data-i18n="act4.title">Die Tabelle rechnet sich selbst.</h3>
+          <p data-i18n="act4.body">Jedes Ergebnis aktualisiert Tabelle, Tie-Breaker und Offiziellen-Statistik. Kein Abtippen, keine zweite Wahrheit.</p>
+          <div class="outcome" data-i18n="act4.outcome">Was am Feld steht, steht in der Tabelle.</div>
+        </div>
+        <div class="artifact">
+          <div class="artifact-label"><span data-i18n="act4.art">TABELLE</span><span>04</span></div>
+          <div class="standings-top"><span data-i18n="act4.art1">DFFL · 2027</span><span>W–L · PTS</span></div>
+          <div class="standings-row is-first"><span>1</span><span class="standing-name" data-i18n="act4.team1">Nord</span><span>4–0</span><strong>12</strong></div>
+          <div class="standings-row"><span>2</span><span class="standing-name" data-i18n="act4.team2">Süd</span><span>3–1</span><strong>9</strong></div>
+          <div class="standings-row"><span>3</span><span class="standing-name" data-i18n="act4.team3">Ost</span><span>2–2</span><strong>6</strong></div>
+          <div class="standings-row"><span>4</span><span class="standing-name" data-i18n="act4.team4">West</span><span>1–3</span><strong>3</strong></div>
+        </div>
+      </article>
+      <article class="act reveal">
+        <div class="act-time" data-i18n="act5.time">16:00</div>
+        <div class="act-marker"><span>05</span></div>
+        <div class="act-body">
+          <span class="act-time-mobile" data-i18n="act5.time">16:00</span>
+          <span class="who-chip" data-i18n="act5.who">Fans &amp; Medien</span>
+          <h3 data-i18n="act5.title">Der Spieltag ist schon online.</h3>
+          <p data-i18n="act5.body">Liveticker, Spielplan, Ergebnisse und Tabellen als Widget auf der Vereinsseite oder über die offene API. Ohne Login, ohne Reload.</p>
+          <div class="outcome" data-i18n="act5.outcome">Sichtbar, bevor der Bus fährt.</div>
+        </div>
+        <div class="artifact artifact-dark">
+          <div class="artifact-label"><span data-i18n="act5.art">WIDGET</span><span>05</span></div>
+          <div class="widget-preview">
+            <div class="wp-top"><span class="live-pill">LIVE</span><span>AMS 12 – 06 FLE</span></div>
+            <div class="wp-row"><span data-i18n="act5.art1">Live-Ticker</span><span>→</span></div>
+            <div class="wp-row"><span data-i18n="act5.art2">Tabelle</span><span>→</span></div>
+            <div class="wp-row"><span data-i18n="act5.art3">Spielplan</span><span>→</span></div>
+          </div>
+          <div class="artifact-foot"><span data-i18n="act5.art4">Per iframe auf eurer Seite</span><span class="chip-lime">IFRAME</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section section-dark" id="who">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker" data-i18n="who.kicker">FÜR WEN</p>
+        <h2 data-i18n-html="who.title">Für alle, <em>die den Spieltag tragen.</em></h2>
+      </div>
+      <p class="section-lede" data-i18n="who.lede">Die Plattform denkt vom Spieltag her — nicht von der Datenbank.</p>
+    </header>
+    <div class="persona-grid">
+      <article class="persona reveal">
+        <div class="persona-top"><span class="persona-index">01</span><span class="persona-role" data-i18n="who.role1">LIGEN &amp; VERBÄNDE</span></div>
+        <h3 data-i18n="who.c1t">Wettbewerb, der verlässlich läuft.</h3>
+        <p data-i18n="who.c1b">Ihr wollt Spiele, Tabellen und Öffentlichkeit — ohne drei Systeme und eine Excel-Datei.</p>
+        <ul>
+          <li data-i18n="who.c1l1">Spielpläne, Tabellen, Tie-Breaker</li>
+          <li data-i18n="who.c1l2">Rollen pro Liga</li>
+          <li data-i18n="who.c1l3">Pilot neben bestehenden Systemen</li>
+        </ul>
+        <a href="#contact" data-i18n="who.c1cta">Für Ligen</a>
+      </article>
+      <article class="persona reveal">
+        <div class="persona-top"><span class="persona-index">02</span><span class="persona-role" data-i18n="who.role2">VEREINE &amp; TEAMS</span></div>
+        <h3 data-i18n="who.c2t">Sonntag spielen. Nicht Montag nachtragen.</h3>
+        <p data-i18n="who.c2b">Kader, Pässe und Transfers laufen mit. Das Widget zeigt eure Spiele auf der Vereinsseite.</p>
+        <ul>
+          <li data-i18n="who.c2l1">Kader &amp; Pässe</li>
+          <li data-i18n="who.c2l2">Transfers im Fluss</li>
+          <li data-i18n="who.c2l3">Widget für die Vereinsseite</li>
+        </ul>
+        <a href="#contact" data-i18n="who.c2cta">Für Vereine</a>
+      </article>
+      <article class="persona reveal">
+        <div class="persona-top"><span class="persona-index">03</span><span class="persona-role" data-i18n="who.role3">OFFIZIELLE</span></div>
+        <h3 data-i18n="who.c3t">Am Feld eine ruhige Hand.</h3>
+        <p data-i18n="who.c3b">Einsätze selbst verwalten, Lizenzen prüfen, Ergebnisse erfassen — und am Ende eine Statistik, die zählt.</p>
+        <ul>
+          <li data-i18n="who.c3l1">Einsätze selbst verwalten</li>
+          <li data-i18n="who.c3l2">Lizenzprüfung</li>
+          <li data-i18n="who.c3l3">Scorecard am Handy</li>
+        </ul>
+        <a href="#contact" data-i18n="who.c3cta">Für Offizielle</a>
+      </article>
+      <article class="persona reveal">
+        <div class="persona-top"><span class="persona-index">04</span><span class="persona-role" data-i18n="who.role4">FANS &amp; MEDIEN</span></div>
+        <h3 data-i18n="who.c4t">Wissen, wo es steht.</h3>
+        <p data-i18n="who.c4b">Liveticker ohne Konto, teilbare Links und eine offene API für eigene Layouts.</p>
+        <ul>
+          <li data-i18n="who.c4l1">Liveticker ohne Konto</li>
+          <li data-i18n="who.c4l2">Links zum Teilen</li>
+          <li data-i18n="who.c4l3">API &amp; Einbettung</li>
+        </ul>
+        <a href="#contact" data-i18n="who.c4cta">Für Fans</a>
+      </article>
+    </div>
+    <div class="proc-band reveal">
+      <div>
+        <span class="persona-role" data-i18n="who.procRole">VERBAND &amp; IT</span>
+        <h3 data-i18n="who.procTitle">Einkauf und IT, die nicht raten müssen.</h3>
+        <p data-i18n="who.procBody">EU-Hosting, AVV, Export und ein klar begrenzter Pilot — prüfbar, bevor ihr unterschreibt.</p>
+      </div>
+      <a class="btn btn-ghost" href="#contact" data-i18n="who.procCta">Pilot besprechen</a>
+    </div>
+    <p class="persona-foot" data-i18n="who.foot">Alle arbeiten mit denselben Daten. Niemand pflegt eine zweite Liste.</p>
+  </div>
+</section>
+<section class="section" id="live">
+  <div class="wrap live-grid">
+    <div class="live-copy reveal">
+      <p class="kicker" data-i18n="live.kicker">LIVE &amp; WIDGET</p>
+      <h2 data-i18n-html="live.title">Was am Feld passiert, ist online, <em>bevor die Mannschaften duschen.</em></h2>
+      <p class="section-lede" data-i18n="live.body">Der Liveticker braucht kein Konto. Das Widget passt sich an Logo und Farben an. Die API liefert dieselben Daten für eigene Layouts.</p>
+      <ul class="live-list">
+        <li><span>✓</span><span data-i18n="live.b1">Live-Ergebnisse &amp; Spielverlauf</span></li>
+        <li><span>✓</span><span data-i18n="live.b2">Einbettung für Vereinsseiten</span></li>
+        <li><span>✓</span><span data-i18n="live.b3">Öffentliche Snapshot-API</span></li>
+      </ul>
+      <a class="text-link" href="#contact" data-i18n="live.cta">API-Dokumentation</a>
+    </div>
+    <div class="live-art reveal">
+      <div class="phone" aria-label="Liveticker-Beispiel">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-screen">
+          <div class="phone-top"><span class="live-pill">LIVE</span><span data-i18n="live.phoneLabel">LIVETICKER · BEISPIEL</span></div>
+          <div class="phone-score">
+            <div class="phone-team"><span>HOM</span><strong>12</strong></div>
+            <div class="phone-team"><span>AWY</span><strong>06</strong></div>
+          </div>
+          <div class="phone-meta"><span>Q3 · 04:12</span><span data-i18n="x.field">FELD 2</span></div>
+          <div class="phone-event"><time>13:42</time><span><b data-i18n="live.event1">Touchdown · HOM · #7</b></span></div>
+          <div class="phone-event"><time>13:43</time><span data-i18n="live.event2">Conversion · HOM</span></div>
+          <div class="phone-event"><time>13:44</time><span data-i18n="live.event3">3. &amp; 7 · A32</span></div>
+          <div class="phone-event"><time>13:45</time><span data-i18n="live.event4">Timeout · AWY</span></div>
+        </div>
+      </div>
+      <p class="demo-note" data-i18n="live.demoNote">Dasselbe Spiel: Scorecard → Tabelle → Ticker.</p>
+      <div class="api-card">
+        <div class="api-top"><span data-i18n="live.apiLabel">API</span><span class="api-ok">200 OK</span></div>
+        <div class="api-line">GET /api/snapshot/?include=live,standings</div>
+        <p class="api-note" data-i18n="live.apiNote">Anonym. Schreibgeschützt.</p>
+      </div>
+      <div class="embed-card">
+        <div class="embed-top"><span data-i18n="live.embedLabel">EINBETTEN</span><span class="embed-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <pre class="code" id="embed-code"><code><span class="comment" data-i18n="live.embedComment">&lt;!-- aus dem Widget-Generator --&gt;</span>
+&lt;iframe src="https://leaguesphere.app/share/widget/?t=42"
+  width="100%" height="400" title="LeagueSphere"&gt;&lt;/iframe&gt;</code></pre>
+        <button type="button" class="copy-btn" data-copy="#embed-code" data-i18n="live.copy">Code kopieren</button>
+        <p class="embed-note" data-i18n="live.embedNote">Im Generator zusammenklicken, kopieren, fertig.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/U_S_Soldiers_and_Airmen_compete_during_flag_football_game_%289999413%29.jpg/1920px-U_S_Soldiers_and_Airmen_compete_during_flag_football_game_%289999413%29.jpg" alt="Quarterback mit Flaggengürtel wirft bei Flutlicht über einen springenden Verteidiger" loading="lazy">
+  <div class="wrap band-copy reveal">
+    <p class="kicker" data-i18n="band.kicker">UNSER LEITSATZ</p>
+    <blockquote data-i18n-html="band.quote">Am Ende zählt nicht, wie viele Tools ihr habt. Sondern ob am Sonntag <em>jemand den Spielstand findet.</em></blockquote>
+  </div>
+  <span class="band-credit" data-i18n="band.credit">Foto: U.S. Air Force / Public Domain</span>
+</section>
+<section class="section" id="compare">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker" data-i18n="compare.kicker">VORHER / NACHHER</p>
+        <h2 data-i18n-html="compare.title">Weniger Zettel. <em>Mehr Spiel.</em></h2>
+      </div>
+      <p class="section-lede" data-i18n="compare.note">Der Unterschied ist nicht ein Feature. Es ist ein Sonntag.</p>
+    </header>
+    <div class="compare reveal">
+      <div class="compare-card compare-before">
+        <h3 data-i18n="compare.before">Der Sonntag vorher</h3>
+        <ul>
+          <li data-i18n="compare.b1">Spielplan in Excel, letzte Änderung per WhatsApp</li>
+          <li data-i18n="compare.b2">Passliste als PDF, Transfer per E-Mail</li>
+          <li data-i18n="compare.b3">Ergebnis auf einem Zettel, Tabelle am Montag</li>
+          <li data-i18n="compare.b4">Website-Update, wenn jemand Zeit hat</li>
+          <li data-i18n="compare.b5">Viele Tools, keine gemeinsame Wahrheit</li>
+        </ul>
+      </div>
+      <div class="compare-arrow" aria-hidden="true">→</div>
+      <div class="compare-card compare-after">
+        <h3 data-i18n="compare.after">Der Sonntag mit LeagueSphere</h3>
+        <ul>
+          <li data-i18n="compare.a1">Spielplan im Designer, Vorlage für die nächste Saison</li>
+          <li data-i18n="compare.a2">Passcheck am Feld, Transfers im Fluss</li>
+          <li data-i18n="compare.a3">Scorecard tippt, Tabelle rechnet</li>
+          <li data-i18n="compare.a4">Liveticker und Widget automatisch</li>
+          <li data-i18n="compare.a5">Am Feld eingetragen, überall aktuell</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="open" style="background:var(--paper-2)">
+  <div class="wrap open-grid">
+    <div class="open-copy reveal">
+      <p class="kicker" data-i18n="open.kicker">OPEN SOURCE</p>
+      <h2 data-i18n-html="open.title">Eure Liga. Eure Daten. <em>Euer Server.</em></h2>
+      <div class="open-stamp"><span>AGPL-3.0</span><strong>OPEN</strong><span>Selbst hosten</span></div>
+      <p class="section-lede" data-i18n="open.body">LeagueSphere ist AGPL-3.0. Selbst hosten ist kostenlos. Wer Hosting, Support oder Anpassung braucht, kauft sie — ohne Bindung. Datenexport und Ausstiegsregeln werden im Pilot festgelegt.</p>
+      <p style="margin-top:24px"><a class="text-link" href="#contact" data-i18n="open.cta">Zum Repository</a></p>
+    </div>
+    <div class="open-cards reveal">
+      <div class="open-card"><span class="tag" data-i18n="open.tag1">LIZENZ</span><div><h3 data-i18n="open.c1t">AGPL-3.0</h3><p data-i18n="open.c1b">Selbst hosten, prüfen, verändern. Der Code bleibt offen.</p></div></div>
+      <div class="open-card"><span class="tag" data-i18n="open.tag2">VERTRAUEN</span><div><h3 data-i18n="open.c2t">EU-Hosting &amp; AVV</h3><p data-i18n="open.c2b">Datenresidenz, Auftragsverarbeitung und Rechte nur so weit wie nötig.</p></div></div>
+      <div class="open-card"><span class="tag" data-i18n="open.tag3">DATEN</span><div><h3 data-i18n="open.c3t">Offene API</h3><p data-i18n="open.c3b">Dokumentierter Snapshot-Endpunkt statt Insellösung.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="proof">
+  <div class="wrap proof-grid">
+    <div class="proof-copy reveal">
+      <p class="kicker" data-i18n="proof.kicker">REFERENZ</p>
+      <h2 data-i18n-html="proof.title">Mit Liga-Admins gebaut. <em>Nicht am Schreibtisch.</em></h2>
+      <p class="section-lede" data-i18n="proof.body">LeagueSphere ist im Spielbetrieb der DFFL entstanden. Neue Funktionen müssen sich dort am Spieltag bewähren.</p>
+      <div class="chips">
+        <span class="chip" data-i18n="proof.chip1">Liga mit Tie-Breakern</span>
+        <span class="chip" data-i18n="proof.chip2">Pokal</span>
+        <span class="chip" data-i18n="proof.chip3">Schweizer System</span>
+        <span class="chip" data-i18n="proof.chip4">Turnier</span>
+      </div>
+      <p class="proof-note" data-i18n="proof.note">Spielformate, Stand 2026</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><strong>DFFL</strong><span data-i18n="proof.stat1">Erste Liga</span></div>
+      <div class="stat"><strong>DFFL2</strong><span data-i18n="proof.stat2">Zweite Liga</span></div>
+      <div class="stat"><strong data-i18n="proof.stat3v">Jugend</strong><span data-i18n="proof.stat3">U13 &amp; U15</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-pilot" id="pilot" style="padding:70px 0">
+  <div class="wrap pilot-band">
+    <div>
+      <p class="kicker" data-i18n="pilot.kicker">NL-PILOT 2027/28</p>
+      <h2 data-i18n-html="pilot.title">Klein anfangen. <em>Neben AllUnited.</em></h2>
+    </div>
+    <div>
+      <p class="section-lede" data-i18n="pilot.body">Flag Football zuerst, mit messbarem Umfang und öffentlichem Spielstand; DWF bleibt. Wir starten mit einem Pilot, nicht mit einem kompletten Austausch.</p>
+      <a class="btn" href="#contact" data-i18n="pilot.cta">Pilot besprechen</a>
+    </div>
+  </div>
+</section>
+<section class="section" id="pricing" style="background:var(--paper-2)">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker" data-i18n="pricing.kicker">HOSTING</p>
+        <h2 data-i18n-html="pricing.title">Selbst hosten. Oder <em>hosten lassen.</em></h2>
+      </div>
+      <p class="section-lede" data-i18n="pricing.lede">Die Software ist frei. Bezahlt wird Betrieb, Support und Verantwortung — nicht die Lizenz.</p>
+    </header>
+    <div class="price-grid">
+      <article class="price-card reveal">
+        <h3 data-i18n="pricing.c1t">Selbst betrieben</h3>
+        <div class="price" data-i18n="pricing.c1p">0 €</div>
+        <small data-i18n="pricing.c1s">Lizenzkosten</small>
+        <p data-i18n="pricing.c1b">AGPL-3.0. Ihr betreibt LeagueSphere auf eurer Infrastruktur; Betrieb und Support kommen dazu.</p>
+        <ul>
+          <li data-i18n="pricing.c1l1">Code &amp; Docs</li>
+          <li data-i18n="pricing.c1l2">Community-Support</li>
+          <li data-i18n="pricing.c1l3">Keine Lizenzkosten</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-i18n="pricing.c1cta">Code ansehen</a>
+      </article>
+      <article class="price-card featured reveal">
+        <span class="price-badge" data-i18n="pricing.badge">Empfohlen für Ligen</span>
+        <h3 data-i18n="pricing.c2t">Managed</h3>
+        <div class="price" data-i18n="pricing.c2p">auf Anfrage</div>
+        <small data-i18n="pricing.c2s">pro Liga / Saison</small>
+        <p data-i18n="pricing.c2b">Wir betreiben, aktualisieren und überwachen. Ihr konzentriert euch auf den Spieltag.</p>
+        <ul>
+          <li data-i18n="pricing.c2l1">EU-Hosting</li>
+          <li data-i18n="pricing.c2l2">Updates &amp; Monitoring</li>
+          <li data-i18n="pricing.c2l3">Support-Fenster</li>
+        </ul>
+        <a class="btn" href="#contact" data-i18n="pricing.c2cta">Angebot anfragen</a>
+      </article>
+      <article class="price-card reveal">
+        <h3 data-i18n="pricing.c3t">Verband &amp; Pilot</h3>
+        <div class="price" data-i18n="pricing.c3p">auf Anfrage</div>
+        <small data-i18n="pricing.c3s">Umfang definiert</small>
+        <p data-i18n="pricing.c3b">Ein Liga-Pilot mit klarem Umfang, Datenmapping und Erfolgskriterien.</p>
+        <ul>
+          <li data-i18n="pricing.c3l1">Pilot-Umfang</li>
+          <li data-i18n="pricing.c3l2">AVV &amp; Sicherheitsprüfung</li>
+          <li data-i18n="pricing.c3l3">Referenzbericht</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-i18n="pricing.c3cta">Pilot besprechen</a>
+      </article>
+    </div>
+    <p class="price-note" data-i18n="pricing.note">Preise hängen von Umfang, Hosting und Support ab. Keine Bindung, voller Export.</p>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-copy reveal">
+      <p class="kicker" data-i18n="faq.kicker">FAQ</p>
+      <h2 data-i18n="faq.title">Die Fragen, die vor dem Pilot kommen.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary data-i18n="faq.q1">Ersetzt LeagueSphere AllUnited oder Sportlink?</summary>
+        <p data-i18n="faq.a1">Nein. LeagueSphere ist die Spieltags- und Wettbewerbsschicht. Mitglieder, Finanzen und DWF bleiben, wo sie sind. Im Pilot klären wir Export, Import und Datenhoheit — bevor ihr unterschreibt.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Welche Sprachen spricht die Plattform?</summary>
+        <p data-i18n="faq.a2">Die Website ist auf Deutsch, Englisch und Niederländisch. Die App ist heute deutsch; Englisch ist der erste Schritt. Für den NL-Pilot muss Niederländisch als eigener, terminierter Umfang beschlossen werden.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Funktioniert die Scorecard ohne Netz?</summary>
+        <p data-i18n="faq.a3">Die Scorecard v2 ist Beta und offline-fähig angelegt; Ergebnisse werden synchronisiert, sobald die Verbindung zurück ist. Im Pilot prüfen wir das mit euren Geräten.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Wem gehören die Daten?</summary>
+        <p data-i18n="faq.a4">Euch. Selbst gehostet liegen sie auf eurer Infrastruktur; im Managed Hosting mit AVV und Export. Keine Bindung.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Wie lange dauert ein Pilot?</summary>
+        <p data-i18n="faq.a5">Wir peilen acht bis zwölf Wochen bis zum ersten Live-Spieltag an; eine Saison für den vollen Beweis. Wir starten mit einem Pool und einem messbaren Ziel.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Was kostet der Einstieg?</summary>
+        <p data-i18n="faq.a6">Selbst hosten ist kostenlos. Managed Hosting und Pilot werden nach Umfang angeboten. Wir starten klein und messbar.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">Mehrere Ligen in einem System?</summary>
+        <p data-i18n="faq.a7">Ja. Mehrere Ligen laufen in einer Instanz, jede mit eigenen Rollen und Rechten. Genau dafür ist die Plattform gebaut.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="section section-cta" id="contact">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <p class="kicker" data-i18n="cta.kicker">NÄCHSTER SCHRITT</p>
+      <h2 data-i18n-html="cta.title">Zeigt uns <em>euren Spieltag.</em></h2>
+      <p class="section-lede" data-i18n="cta.body">20 Minuten, keine Folien. Wir hören zu, wo der Schuh drückt, und sagen ehrlich, ob LeagueSphere passt.</p>
+      <ul class="cta-list">
+        <li data-i18n="cta.p1">20 Minuten</li>
+        <li data-i18n="cta.p2">konkrete nächste Schritte</li>
+        <li data-i18n="cta.p3">kein Verkaufsdruck</li>
+      </ul>
+    </div>
+    <form class="cta-form reveal" id="contact-form" novalidate>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field"><label for="name" data-i18n="cta.name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+      <div class="field"><label for="email" data-i18n="cta.email">E-Mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field-row">
+        <div class="field"><label for="country" data-i18n="cta.country">Land</label><select id="country" name="country"><option value="de" selected data-i18n="cta.country1">Deutschland</option><option value="nl" data-i18n="cta.country2">Niederlande</option><option value="at" data-i18n="cta.country3">Österreich</option><option value="ch" data-i18n="cta.country4">Schweiz</option><option value="fr" data-i18n="cta.country5">Frankreich</option><option value="es" data-i18n="cta.country6">Spanien</option><option value="other" data-i18n="cta.country7">Anderes Land</option></select></div>
+        <div class="field"><label for="role" data-i18n="cta.role">Rolle</label><select id="role" name="role"><option value="league" selected data-i18n="cta.role1">Liga / Verband</option><option value="club" data-i18n="cta.role2">Verein / Team</option><option value="officials" data-i18n="cta.role3">Offizielle</option><option value="media" data-i18n="cta.role4">Fan / Medien</option><option value="other" data-i18n="cta.role5">Sonstiges</option></select></div>
+      </div>
+      <div class="field"><label for="message" data-i18n="cta.message">Was läuft heute bei euch?</label><textarea id="message" name="message" rows="3" placeholder="z. B. 12 Teams, Excel, WhatsApp, eine Tabelle für die Website …" data-i18n-placeholder="cta.messagePh"></textarea></div>
+      <button class="btn" type="submit" data-i18n="cta.button">Gespräch anfragen</button>
+      <p class="form-note" data-i18n="cta.note">Wir melden uns in der Regel innerhalb von zwei Werktagen.</p>
+      <p class="form-note" data-i18n-html="cta.privacy">Wir nutzen eure Angaben nur, um auf die Anfrage zu antworten. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="LeagueSphere">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="16" cy="16" r="13.2"/>
+              <path d="M8.2 8.2l15.6 15.6M23.8 8.2L8.2 23.8" opacity=".55"/>
+              <path d="M12.4 5.2c1.9 3.1 1.9 7.3 0 10.4M19.6 16.4c1.9 3.1 1.9 7.3 0 10.4" opacity=".55"/>
+              <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span>LeagueSphere</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">Die Plattform für Spielbetrieb im Flag Football.</p>
+        <div class="lang" role="group" aria-label="Sprache wählen" data-i18n-aria="a11y.lang" style="display:inline-flex">
+          <button type="button" data-lang="de" class="is-active" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        </div>
+      </div>
+      <div><h4 data-i18n="footer.product">Produkt</h4><ul><li><a href="#matchday" data-i18n="footer.matchday">Der Spieltag</a></li><li><a href="#who" data-i18n="footer.who">Für wen</a></li><li><a href="#live" data-i18n="footer.live">Live &amp; Widget</a></li><li><a href="#pricing" data-i18n="footer.hosting">Hosting</a></li></ul></div>
+      <div><h4 data-i18n="footer.resources">Ressourcen</h4><ul><li><a href="#faq" data-i18n="footer.help">Hilfe</a></li><li><a href="#live" data-i18n="footer.api">API</a></li><li><a href="#open" data-i18n="footer.github">GitHub</a></li><li><a href="#proof" data-i18n="footer.status">Status</a></li></ul></div>
+      <div><h4 data-i18n="footer.legal">Rechtliches</h4><ul><li><a href="/impressum/" data-i18n="footer.imprint">Impressum</a></li><li><a href="/datenschutz/" data-i18n="footer.privacy">Datenschutz</a></li><li><a href="#open" data-i18n="footer.license">Lizenz</a></li><li><a href="#contact" data-i18n="footer.contactCta">Gespräch anfragen</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 LeagueSphere. Code unter AGPL-3.0, Website-Inhalte: alle Rechte vorbehalten.</span>
+      <span data-i18n="footer.credit">Fotos: U.S. Air Force / Public Domain.</span>
+    </div>
+  </div>
+</footer>
+<script>
+window.docstashReady = false;
+setTimeout(function(){ window.docstashReady = true; }, 3000);
+(function(){
+  "use strict";
+  var I18N = {
+    de: {
+      "a11y.skip": "Zum Inhalt springen",
+      "a11y.lang": "Sprache wählen",
+      "a11y.menu": "Menü öffnen",
+      "a11y.close": "Menü schließen",
+      "live.copy": "Code kopieren",
+      "live.copied": "Kopiert",
+      "cta.success": "Danke! Wir melden uns in der Regel innerhalb von zwei Werktagen.",
+      "cta.error": "Das hat nicht geklappt. Bitte später erneut versuchen."
+    },
+    en: {
+      "a11y.skip": "Skip to content",
+      "a11y.lang": "Choose language",
+      "a11y.menu": "Open menu",
+      "a11y.close": "Close menu",
+      "nav.matchday": "The matchday",
+      "nav.who": "Who it's for",
+      "nav.live": "Live & widget",
+      "nav.open": "Open source",
+      "nav.pricing": "Hosting",
+      "nav.cta": "Talk to us",
+      "hero.eyebrow": "FLAG FOOTBALL · MATCHDAY OPERATIONS",
+      "hero.title": "The matchday<br>belongs<br><em class='mark'>on the field.</em>",
+      "hero.lede": "For flag-football leagues: enter the result once at the field — standings, live ticker and club site are instantly up to date. Rosters and passes are checked before kickoff.",
+      "hero.cta1": "20-min call",
+      "hero.cta2": "How a matchday runs",
+      "hero.proof1": "Proven in league play",
+      "hero.proof2": "Standings, ticker, widget, API",
+      "hero.proof3": "Open and self-hostable",
+      "hero.photoCap": "Matchday · flag pull · flag football",
+      "hero.scoreMeta": "Sample · 3rd & 7 · HOM possession",
+      "x.field": "FIELD 2",
+      "act2.ready": "READY",
+      "live.embedComment": "<!-- from the widget generator -->",
+      "open.tag1": "LICENSE",
+      "open.tag2": "TRUST",
+      "open.tag3": "DATA",
+      "proof.stat3v": "Youth",
+      "cta.privacy": "We only use your details to answer your request. See our <a href='/datenschutz/'>privacy policy</a>.",
+      "hero.checkKicker": "ROSTER CHECK",
+      "hero.check1": "12 players active",
+      "hero.check2": "Passes valid",
+      "hero.check3": "1 transfer pending",
+      "hero.checkFoot": "Ready for kickoff",
+      "hero.stamp": "MATCH READY<br>APPROVED",
+      "ticker.flow": "ONE RESULT <i>→</i> TABLE <i>→</i> TICKER <i>→</i> WIDGET <i>→</i> API <i>→</i> CLUB SITE <i>→</i>",
+      "matchday.kicker": "THE MATCHDAY",
+      "matchday.title": "From season start<br><em>to the final whistle.</em>",
+      "matchday.lede": "Not a feature list — a day every league knows, from season planning to the Monday after.",
+      "act1.time": "BEFORE THE SEASON",
+      "act1.who": "League admin",
+      "act1.title": "The season is set.",
+      "act1.body": "Leagues, teams, gamedays: create once, carry over from last season, save as a template. Cup, Swiss system, tournament — without Excel.",
+      "act1.outcome": "Less setup. More season.",
+      "act1.art": "SCHEDULE",
+      "act1.art1": "League · 2027",
+      "act1.art2": "4 teams · 2 fields",
+      "act1.art3": "Template: 4-team cup",
+      "act1.art4": "Published",
+      "act2.time": "08:00",
+      "act2.who": "Team manager",
+      "act2.title": "The roster is ready.",
+      "act2.body": "Passcheck shows who can play. Missing passes, pending transfers and jersey numbers are exactly where you need them before kickoff.",
+      "act2.outcome": "No debate at the field.",
+      "act2.art": "ROSTER",
+      "act2.art1": "12 active players",
+      "act2.art2": "Passes valid",
+      "act2.art3": "1 transfer pending",
+      "act2.art4": "Jersey numbers complete",
+      "act3.time": "10:00",
+      "act3.who": "Officials",
+      "act3.title": "One tap. The play is recorded.",
+      "act3.body": "The scorecard guides you through pass, run, sack, interception and field position. On your phone, at the field, with undo — even when the signal drops.",
+      "act3.outcome": "Go live without paper.",
+      "act3.art": "SCORECARD",
+      "act3.art3": "Q3 · 04:12",
+      "act3.art4": "3rd & 7 · A32",
+      "act4.time": "13:30",
+      "act4.who": "Staff",
+      "act4.title": "The table does the math.",
+      "act4.body": "Every result updates standings, tie-breakers and official stats. No copy-paste, no second truth.",
+      "act4.outcome": "What happens on the field is in the table.",
+      "act4.art": "STANDINGS",
+      "act4.art1": "League · 2027",
+      "act4.team1": "North",
+      "act4.team2": "South",
+      "act4.team3": "East",
+      "act4.team4": "West",
+      "act5.time": "16:00",
+      "act5.who": "Fans & media",
+      "act5.title": "The matchday is already online.",
+      "act5.body": "Live ticker, schedule, results and standings as a widget on your club site or through the open API. No login, no reload.",
+      "act5.outcome": "Visible before the bus leaves.",
+      "act5.art": "WIDGET",
+      "act5.art1": "Live ticker",
+      "act5.art2": "Standings",
+      "act5.art3": "Schedule",
+      "act5.art4": "An iframe on your site",
+      "who.kicker": "WHO IT'S FOR",
+      "who.title": "For everyone <em>who carries the matchday.</em>",
+      "who.lede": "The platform starts from the matchday — not from the database.",
+      "who.role1": "LEAGUES & FEDERATIONS",
+      "who.c1t": "Competition that runs reliably.",
+      "who.c1b": "You want games, tables and public visibility — without three systems and a spreadsheet.",
+      "who.c1l1": "Schedules, standings, tie-breakers",
+      "who.c1l2": "Roles per league",
+      "who.c1l3": "Pilot alongside existing systems",
+      "who.c1cta": "For leagues",
+      "who.role2": "CLUBS & TEAMS",
+      "who.c2t": "Play on Sunday. Not data entry on Monday.",
+      "who.c2b": "Rosters, passes and transfers travel with you. The widget puts your games on your club site.",
+      "who.c2l1": "Rosters & passes",
+      "who.c2l2": "Transfers in flow",
+      "who.c2l3": "Widget for your club site",
+      "who.c2cta": "For clubs",
+      "who.role3": "OFFICIALS",
+      "who.c3t": "A steady hand at the field.",
+      "who.c3b": "Manage your assignments, check licences, record results — and end up with stats that count.",
+      "who.c3l1": "Manage your assignments",
+      "who.c3l2": "Licence checks",
+      "who.c3l3": "Scorecard on your phone",
+      "who.c3cta": "For officials",
+      "who.role4": "FANS & MEDIA",
+      "who.c4t": "Know where it stands.",
+      "who.c4b": "Live ticker without an account, shareable links, and an open API for your own layouts.",
+      "who.c4l1": "Live ticker without an account",
+      "who.c4l2": "Shareable links",
+      "who.c4l3": "API & embed",
+      "who.c4cta": "For fans",
+      "who.foot": "Everyone works from the same data. Nobody keeps a second list.",
+      "who.procRole": "FEDERATION & IT",
+      "who.procTitle": "Procurement and IT that don't have to guess.",
+      "who.procBody": "EU hosting, DPA, export and a tightly scoped pilot — verifiable before you sign.",
+      "who.procCta": "Discuss a pilot",
+      "live.kicker": "LIVE & WIDGET",
+      "live.title": "What happens on the field is online <em>before the teams shower.</em>",
+      "live.body": "The live ticker needs no account. The widget adapts to your logo and colours. The API delivers the same data for your own layouts.",
+      "live.b1": "Live scores & play-by-play",
+      "live.b2": "Embed for club sites",
+      "live.b3": "Public snapshot API",
+      "live.cta": "API documentation",
+      "live.phoneLabel": "LIVE TICKER · SAMPLE",
+      "live.apiLabel": "API",
+      "live.apiNote": "Anonymous. Read-only.",
+      "live.embedLabel": "EMBED",
+      "live.copy": "Copy code",
+      "live.copied": "Copied",
+      "live.embedNote": "Click it together in the generator, copy, done.",
+      "live.event1": "Touchdown · HOM · #7",
+      "live.event2": "Conversion · HOM",
+      "live.event3": "3rd & 7 · A32",
+      "live.event4": "Timeout · AWY",
+      "live.demoNote": "The same game: scorecard → table → ticker.",
+      "band.kicker": "OUR PRINCIPLE",
+      "band.quote": "In the end it doesn't matter how many tools you have. It matters whether <em>someone can find the score on Sunday.</em>",
+      "band.credit": "Photo: U.S. Air Force / Public Domain",
+      "compare.kicker": "BEFORE / AFTER",
+      "compare.title": "Less paperwork. <em>More game.</em>",
+      "compare.note": "The difference isn't a feature. It's a Sunday.",
+      "compare.before": "The Sunday before",
+      "compare.after": "The Sunday with LeagueSphere",
+      "compare.b1": "Schedule in Excel, last change via WhatsApp",
+      "compare.b2": "Pass list as a PDF, transfer by email",
+      "compare.b3": "Result on a piece of paper, table on Monday",
+      "compare.b4": "Website update when someone has time",
+      "compare.b5": "Many tools, no shared truth",
+      "compare.a1": "Schedule in the designer, template for next season",
+      "compare.a2": "Passcheck at the field, transfers in flow",
+      "compare.a3": "Scorecard taps, table calculates",
+      "compare.a4": "Live ticker and widget automatically",
+      "compare.a5": "Entered at the field, current everywhere",
+      "open.kicker": "OPEN SOURCE",
+      "open.title": "Your league. Your data. <em>Your server.</em>",
+      "open.body": "LeagueSphere is AGPL-3.0. Self-hosting is free. If you need hosting, support or customisation, you buy it — without lock-in. Data export and exit rules are agreed in the pilot.",
+      "open.cta": "View the repository",
+      "open.c1t": "AGPL-3.0",
+      "open.c1b": "Self-host, inspect, change. The code stays open.",
+      "open.c2t": "EU hosting & DPA",
+      "open.c2b": "Data residency, processing agreements and least privilege for federations.",
+      "open.c3t": "Open API",
+      "open.c3b": "A documented snapshot endpoint, not an island.",
+      "proof.kicker": "REFERENCE",
+      "proof.title": "Built with league admins. <em>Not at a desk.</em>",
+      "proof.body": "LeagueSphere grew out of DFFL league play in Germany. New features have to prove themselves there on matchday.",
+      "proof.stat1": "First league",
+      "proof.stat2": "Second league",
+      "proof.stat3": "U13 & U15",
+      "proof.chip1": "League with tie-breakers",
+      "proof.chip2": "Cup",
+      "proof.chip3": "Swiss system",
+      "proof.chip4": "Tournament",
+      "proof.chip5": "Cup",
+      "proof.chip6": "Swiss system",
+      "proof.note": "Match formats, as of 2026",
+      "pricing.kicker": "HOSTING",
+      "pricing.title": "Self-host. Or <em>let us host it.</em>",
+      "pricing.lede": "The software is free. You pay for operations, support and responsibility — not for the licence.",
+      "pricing.c1t": "Self-hosted",
+      "pricing.c1p": "€0",
+      "pricing.c1s": "licence fee",
+      "pricing.c1b": "AGPL-3.0. You run LeagueSphere on your own infrastructure; operations and support are additional.",
+      "pricing.c1l1": "Code & docs",
+      "pricing.c1l2": "Community support",
+      "pricing.c1l3": "No licence fees",
+      "pricing.c1cta": "View the code",
+      "pricing.c2t": "Managed",
+      "pricing.c2p": "on request",
+      "pricing.c2s": "per league / season",
+      "pricing.c2b": "We run, update and monitor it. You focus on the matchday.",
+      "pricing.c2l1": "EU hosting",
+      "pricing.c2l2": "Updates & monitoring",
+      "pricing.c2l3": "Support window",
+      "pricing.c2cta": "Request an offer",
+      "pricing.badge": "Recommended for leagues",
+      "pricing.c3t": "Federation & pilot",
+      "pricing.c3p": "on request",
+      "pricing.c3s": "scope defined",
+      "pricing.c3b": "A league pilot with clear scope, data mapping and success criteria.",
+      "pricing.c3l1": "Pilot scope",
+      "pricing.c3l2": "DPA & security review",
+      "pricing.c3l3": "Reference case",
+      "pricing.c3cta": "Discuss a pilot",
+      "pricing.note": "Prices depend on scope, hosting and support. No lock-in, full export.",
+      "pilot.kicker": "NL PILOT 2027/28",
+      "pilot.title": "Start small. <em>Alongside AllUnited.</em>",
+      "pilot.body": "Flag first, with a measurable scope and a public scoreboard; DWF stays. We start with a pilot, not a full replacement.",
+      "pilot.cta": "Discuss a pilot",
+      "faq.kicker": "FAQ",
+      "faq.title": "The questions that come before the pilot.",
+      "faq.q1": "Does LeagueSphere replace AllUnited or Sportlink?",
+      "faq.a1": "No. LeagueSphere is the matchday and competition layer. Membership, finance and DWF stay where they are. In the pilot we agree export, import and data ownership — before you sign.",
+      "faq.q2": "Which languages does the platform speak?",
+      "faq.a2": "The website is in German, English and Dutch. The app is German today; English is the first step. For the NL pilot, Dutch must be agreed as a separate, dated scope.",
+      "faq.q3": "Does the scorecard work offline?",
+      "faq.a3": "Scorecard v2 is beta and designed to work offline; results sync when the connection returns. In the pilot we test this on your devices.",
+      "faq.q4": "Who owns the data?",
+      "faq.a4": "You do. Self-hosted, it sits on your infrastructure; managed hosting comes with a DPA and export. No lock-in.",
+      "faq.q5": "How long does a pilot take?",
+      "faq.a5": "We aim for eight to twelve weeks to the first live matchday; a season for the full proof. We start with one pool and a measurable goal.",
+      "faq.q6": "What does it cost to start?",
+      "faq.a6": "Self-hosting is free. Managed hosting and pilots are quoted by scope. We start small and measurable.",
+      "faq.q7": "Several leagues in one system?",
+      "faq.a7": "Yes. Several leagues run in one instance, each with its own roles and permissions. That is exactly what the platform is built for.",
+      "cta.kicker": "NEXT STEP",
+      "cta.title": "Show us <em>your matchday.</em>",
+      "cta.body": "20 minutes, no slides. We listen to where it hurts and tell you honestly whether LeagueSphere fits.",
+      "cta.p1": "20 minutes",
+      "cta.p2": "concrete next steps",
+      "cta.p3": "no sales pressure",
+      "cta.name": "Name",
+      "cta.email": "Email",
+      "cta.country": "Country",
+      "cta.role": "Role",
+      "cta.message": "What does your Sunday look like today?",
+      "cta.messagePh": "e.g. 12 teams, Excel, WhatsApp, a table for the website …",
+      "cta.button": "Request a conversation",
+      "cta.note": "We usually reply within two working days.",
+      "cta.success": "Thank you! We'll usually get back to you within two working days.",
+      "cta.error": "That didn't work. Please try again later.",
+      "cta.country1": "Germany",
+      "cta.country2": "Netherlands",
+      "cta.country3": "Austria",
+      "cta.country4": "Switzerland",
+      "cta.country5": "France",
+      "cta.country6": "Spain",
+      "cta.country7": "Other country",
+      "cta.role1": "League / federation",
+      "cta.role2": "Club / team",
+      "cta.role3": "Officials",
+      "cta.role4": "Fan / media",
+      "cta.role5": "Other",
+      "footer.tagline": "The platform for flag football matchday operations.",
+      "footer.product": "Product",
+      "footer.matchday": "The matchday",
+      "footer.who": "Who it's for",
+      "footer.live": "Live & widget",
+      "footer.hosting": "Hosting",
+      "footer.resources": "Resources",
+      "footer.help": "Help",
+      "footer.api": "API",
+      "footer.github": "GitHub",
+      "footer.status": "Status",
+      "footer.legal": "Legal",
+      "footer.imprint": "Imprint",
+      "footer.privacy": "Privacy",
+      "footer.license": "Licence",
+      "footer.contactCta": "Request a conversation",
+      "footer.rights": "© 2026 LeagueSphere. Code under AGPL-3.0; site content all rights reserved.",
+      "footer.credit": "Photos: U.S. Air Force / Public Domain."
+    },
+    nl: {
+      "a11y.skip": "Naar de inhoud",
+      "a11y.lang": "Kies taal",
+      "a11y.menu": "Menu openen",
+      "a11y.close": "Menu sluiten",
+      "nav.matchday": "De wedstrijddag",
+      "nav.who": "Voor wie",
+      "nav.live": "Live & widget",
+      "nav.open": "Open source",
+      "nav.pricing": "Hosting",
+      "nav.cta": "Kennismaken",
+      "hero.eyebrow": "FLAG FOOTBALL · WEDSTRIJDBEHEER",
+      "hero.title": "De wedstrijddag<br>hoort <em class='mark'>op het veld.</em>",
+      "hero.lede": "Voor flag football-competities: voer de uitslag één keer in op het veld — stand, liveticker en clubsite zijn direct actueel. Selectie en passen zijn vóór de aftrap gecontroleerd.",
+      "hero.cta1": "Gesprek van 20 min",
+      "hero.cta2": "Zo verloopt een wedstrijddag",
+      "hero.proof1": "Beproefd in de competitie",
+      "hero.proof2": "Stand, ticker, widget, API",
+      "hero.proof3": "Open en zelf te hosten",
+      "hero.photoCap": "Wedstrijddag · flag pull · flag football",
+      "hero.scoreMeta": "Voorbeeld · 3e & 7 · balbezit HOM",
+      "x.field": "VELD 2",
+      "act2.ready": "KLAAR",
+      "live.embedComment": "<!-- uit de widget-generator -->",
+      "open.tag1": "LICENTIE",
+      "open.tag2": "VERTROUWEN",
+      "open.tag3": "DATA",
+      "proof.stat3v": "Jeugd",
+      "cta.privacy": "We gebruiken jullie gegevens alleen om op de aanvraag te reageren. Meer in de <a href='/datenschutz/'>privacyverklaring</a>.",
+      "hero.checkKicker": "SELECTIECHECK",
+      "hero.check1": "12 spelers actief",
+      "hero.check2": "Passen geldig",
+      "hero.check3": "1 transfer open",
+      "hero.checkFoot": "Klaar voor de aftrap",
+      "hero.stamp": "WEDSTRIJDKLAAR<br>GEKEURD",
+      "ticker.flow": "ÉÉN UITSLAG <i>→</i> STAND <i>→</i> LIVETICKER <i>→</i> WIDGET <i>→</i> API <i>→</i> CLUBSITE <i>→</i>",
+      "matchday.kicker": "DE WEDSTRIJDDAG",
+      "matchday.title": "Van seizoensstart<br><em>tot het laatste fluitsignaal.</em>",
+      "matchday.lede": "Geen functielijst, maar een dag die elke competitie kent — van seizoensplanning tot de maandag erna.",
+      "act1.time": "VOOR HET SEIZOEN",
+      "act1.who": "Competitiebeheer",
+      "act1.title": "Het seizoen staat.",
+      "act1.body": "Competities, teams, wedstrijddagen: één keer aanmaken, overnemen uit vorig seizoen, opslaan als template. Beker, Zwitsers systeem, toernooi — zonder Excel.",
+      "act1.outcome": "Minder opzet. Meer seizoen.",
+      "act1.art": "SPEELSCHEMA",
+      "act1.art1": "Competitie · 2027",
+      "act1.art2": "4 teams · 2 velden",
+      "act1.art3": "Template: 4-team beker",
+      "act1.art4": "Gepubliceerd",
+      "act2.time": "08:00",
+      "act2.who": "Teammanager",
+      "act2.title": "De selectie is klaar.",
+      "act2.body": "Passcheck laat zien wie mag spelen. Ontbrekende passen, open transfers en rugnummers staan precies waar jullie ze voor de aftrap nodig hebben.",
+      "act2.outcome": "Geen discussie op het veld.",
+      "act2.art": "SELECTIE",
+      "act2.art1": "12 actieve spelers",
+      "act2.art2": "Passen geldig",
+      "act2.art3": "1 transfer open",
+      "act2.art4": "Rugnummers compleet",
+      "act3.time": "10:00",
+      "act3.who": "Officials",
+      "act3.title": "Eén tik. De play staat erin.",
+      "act3.body": "De scorecard leidt je door pass, run, sack, interception en veldpositie. Op je telefoon, op het veld, met undo — ook als het signaal wegvalt.",
+      "act3.outcome": "Live vastleggen zonder papier.",
+      "act3.art": "SCORECARD",
+      "act3.art3": "Q3 · 04:12",
+      "act3.art4": "3e & 7 · A32",
+      "act4.time": "13:30",
+      "act4.who": "Wedstrijdleiding",
+      "act4.title": "De stand rekent zichzelf uit.",
+      "act4.body": "Elk resultaat werkt de stand, tie-breakers en official-statistieken bij. Geen overtypen, geen tweede waarheid.",
+      "act4.outcome": "Wat op het veld gebeurt, staat in de stand.",
+      "act4.art": "STAND",
+      "act4.art1": "Competitie · 2027",
+      "act4.team1": "Noord",
+      "act4.team2": "Zuid",
+      "act4.team3": "Oost",
+      "act4.team4": "West",
+      "act5.time": "16:00",
+      "act5.who": "Fans & media",
+      "act5.title": "De wedstrijddag staat al online.",
+      "act5.body": "Liveticker, speelschema, uitslagen en standen als widget op de clubsite of via de open API. Zonder login, zonder reload.",
+      "act5.outcome": "Zichtbaar voordat de bus vertrekt.",
+      "act5.art": "WIDGET",
+      "act5.art1": "Liveticker",
+      "act5.art2": "Stand",
+      "act5.art3": "Speelschema",
+      "act5.art4": "Via iframe op jullie site",
+      "who.kicker": "VOOR WIE",
+      "who.title": "Voor iedereen <em>die de wedstrijddag draagt.</em>",
+      "who.lede": "Het platform denkt vanuit de wedstrijddag — niet vanuit de database.",
+      "who.role1": "COMPETITIES & BONDEN",
+      "who.c1t": "Competitie die betrouwbaar loopt.",
+      "who.c1b": "Jullie willen wedstrijden, standen en zichtbaarheid — zonder drie systemen en een spreadsheet.",
+      "who.c1l1": "Speelschema's, standen, tie-breakers",
+      "who.c1l2": "Rollen per competitie",
+      "who.c1l3": "Pilot naast bestaande systemen",
+      "who.c1cta": "Voor competities",
+      "who.role2": "CLUBS & TEAMS",
+      "who.c2t": "Zondag spelen. Maandag niet invoeren.",
+      "who.c2b": "Selecties, passen en transfers lopen mee. De widget zet jullie wedstrijden op de clubsite.",
+      "who.c2l1": "Selecties & passen",
+      "who.c2l2": "Transfers in beweging",
+      "who.c2l3": "Widget voor de clubsite",
+      "who.c2cta": "Voor clubs",
+      "who.role3": "OFFICIALS",
+      "who.c3t": "Een rustige hand op het veld.",
+      "who.c3b": "Beheer je eigen wedstrijden, controleer licenties, leg resultaten vast — en eindig met statistieken die tellen.",
+      "who.c3l1": "Eigen wedstrijden beheren",
+      "who.c3l2": "Licentiecontrole",
+      "who.c3l3": "Scorecard op je telefoon",
+      "who.c3cta": "Voor officials",
+      "who.role4": "FANS & MEDIA",
+      "who.c4t": "Weten waar het staat.",
+      "who.c4b": "Liveticker zonder account, deelbare links en een open API voor je eigen layouts.",
+      "who.c4l1": "Liveticker zonder account",
+      "who.c4l2": "Deelbare links",
+      "who.c4l3": "API & insluiten",
+      "who.c4cta": "Voor fans",
+      "who.foot": "Iedereen werkt met dezelfde data. Niemand houdt een tweede lijst bij.",
+      "who.procRole": "BOND & IT",
+      "who.procTitle": "Inkoop en IT die niet hoeven te gokken.",
+      "who.procBody": "EU-hosting, verwerkersovereenkomst, export en een strak afgebakende pilot — controleerbaar voordat jullie tekenen.",
+      "who.procCta": "Pilot bespreken",
+      "live.kicker": "LIVE & WIDGET",
+      "live.title": "Wat op het veld gebeurt, staat online <em>voordat de teams douchen.</em>",
+      "live.body": "De liveticker heeft geen account nodig. De widget past zich aan aan logo en kleuren. De API levert dezelfde data voor je eigen layouts.",
+      "live.b1": "Live-uitslagen & spelverloop",
+      "live.b2": "Insluiten op clubsites",
+      "live.b3": "Publieke snapshot-API",
+      "live.cta": "API-documentatie",
+      "live.phoneLabel": "LIVETICKER · VOORBEELD",
+      "live.apiLabel": "API",
+      "live.apiNote": "Anoniem. Alleen lezen.",
+      "live.embedLabel": "INSLUITEN",
+      "live.copy": "Code kopiëren",
+      "live.copied": "Gekopieerd",
+      "live.embedNote": "Klik hem samen in de generator, kopieer, klaar.",
+      "live.event1": "Touchdown · HOM · #7",
+      "live.event2": "Conversion · HOM",
+      "live.event3": "3e & 7 · A32",
+      "live.event4": "Timeout · AWY",
+      "live.demoNote": "Hetzelfde spel: scorecard → stand → liveticker.",
+      "band.kicker": "ONS PRINCIPE",
+      "band.quote": "Uiteindelijk maakt het niet uit hoeveel tools je hebt. Het maakt uit of <em>iemand zondag de stand kan vinden.</em>",
+      "band.credit": "Foto: U.S. Air Force / Public Domain",
+      "compare.kicker": "VOORHER / NACHER",
+      "compare.title": "Minder papier. <em>Meer spel.</em>",
+      "compare.note": "Het verschil is geen feature. Het is een zondag.",
+      "compare.before": "De zondag voorheen",
+      "compare.after": "De zondag met LeagueSphere",
+      "compare.b1": "Speelschema in Excel, laatste wijziging via WhatsApp",
+      "compare.b2": "Passenlijst als PDF, transfer per e-mail",
+      "compare.b3": "Uitslag op een papiertje, stand op maandag",
+      "compare.b4": "Website-update als iemand tijd heeft",
+      "compare.b5": "Veel tools, geen gedeelde waarheid",
+      "compare.a1": "Speelschema in de designer, template voor volgend seizoen",
+      "compare.a2": "Passcheck op het veld, transfers in beweging",
+      "compare.a3": "Scorecard tikt, stand rekent",
+      "compare.a4": "Liveticker en widget automatisch",
+      "compare.a5": "Aan het veld ingevoerd, overal actueel",
+      "open.kicker": "OPEN SOURCE",
+      "open.title": "Jullie competitie. Jullie data. <em>Jullie server.</em>",
+      "open.body": "LeagueSphere is AGPL-3.0. Zelf hosten is gratis. Wie hosting, support of maatwerk nodig heeft, koopt dat — zonder lock-in. Data-export en exit-regels worden in de pilot vastgelegd.",
+      "open.cta": "Naar de repository",
+      "open.c1t": "AGPL-3.0",
+      "open.c1b": "Zelf hosten, inspecteren, aanpassen. De code blijft open.",
+      "open.c2t": "EU-hosting & verwerkersovereenkomst",
+      "open.c2b": "Dataresidentie, verwerkersovereenkomsten en niet meer rechten dan nodig voor bonden.",
+      "open.c3t": "Open API",
+      "open.c3b": "Gedocumenteerd snapshot-endpoint, geen eilandoplossing.",
+      "proof.kicker": "REFERENTIE",
+      "proof.title": "Gebouwd met competitiebeheerders. <em>Niet achter een bureau.</em>",
+      "proof.body": "LeagueSphere is ontstaan in de DFFL-competitie in Duitsland. Nieuwe functies moeten zich daar op de wedstrijddag bewijzen.",
+      "proof.stat1": "Eerste divisie",
+      "proof.stat2": "Tweede divisie",
+      "proof.stat3": "U13 & U15",
+      "proof.chip1": "Competitie met tie-breakers",
+      "proof.chip2": "Beker",
+      "proof.chip3": "Zwitsers systeem",
+      "proof.chip4": "Toernooi",
+      "proof.chip5": "Beker",
+      "proof.chip6": "Zwitsers systeem",
+      "proof.note": "Speelformats, stand 2026",
+      "pricing.kicker": "HOSTING",
+      "pricing.title": "Zelf hosten. Of <em>laten hosten.</em>",
+      "pricing.lede": "De software is gratis. Je betaalt voor beheer, support en verantwoordelijkheid — niet voor de licentie.",
+      "pricing.c1t": "Self-hosted",
+      "pricing.c1p": "€ 0",
+      "pricing.c1s": "licentiekosten",
+      "pricing.c1b": "AGPL-3.0. Jullie draaien LeagueSphere op jullie eigen infrastructuur; beheer en support komen erbij.",
+      "pricing.c1l1": "Code & docs",
+      "pricing.c1l2": "Community-support",
+      "pricing.c1l3": "Geen licentiekosten",
+      "pricing.c1cta": "Code bekijken",
+      "pricing.c2t": "Managed",
+      "pricing.c2p": "op aanvraag",
+      "pricing.c2s": "per competitie / seizoen",
+      "pricing.c2b": "Wij draaien, updaten en monitoren. Jullie richten je op de wedstrijddag.",
+      "pricing.c2l1": "EU-hosting",
+      "pricing.c2l2": "Updates & monitoring",
+      "pricing.c2l3": "Supportvenster",
+      "pricing.c2cta": "Offerte aanvragen",
+      "pricing.badge": "Aanbevolen voor competities",
+      "pricing.c3t": "Bond & pilot",
+      "pricing.c3p": "op aanvraag",
+      "pricing.c3s": "scope bepaald",
+      "pricing.c3b": "Een competitiepilot met duidelijke scope, datamapping en succescriteria.",
+      "pricing.c3l1": "Pilot-scope",
+      "pricing.c3l2": "Verwerkersovereenkomst & security review",
+      "pricing.c3l3": "Referentiecase",
+      "pricing.c3cta": "Pilot bespreken",
+      "pricing.note": "Prijzen hangen af van scope, hosting en support. Geen lock-in, volledige export.",
+      "pilot.kicker": "NL-PILOT 2027/28",
+      "pilot.title": "Klein beginnen. <em>Naast AllUnited.</em>",
+      "pilot.body": "Flag eerst, met een meetbare scope en een publieke stand; DWF blijft. We starten met een pilot, geen volledige vervanging.",
+      "pilot.cta": "Pilot bespreken",
+      "faq.kicker": "FAQ",
+      "faq.title": "De vragen die vóór de pilot komen.",
+      "faq.q1": "Vervangt LeagueSphere AllUnited of Sportlink?",
+      "faq.a1": "Nee. LeagueSphere is de wedstrijddag- en competitielaag. Leden, financiën en DWF blijven waar ze zijn. In de pilot spreken we export, import en data-eigendom af — voordat jullie tekenen.",
+      "faq.q2": "Welke talen spreekt het platform?",
+      "faq.a2": "De website is in het Duits, Engels en Nederlands. De app is vandaag Duits; Engels is de eerste stap. Voor de NL-pilot moet Nederlands als aparte, gedateerde scope worden afgesproken.",
+      "faq.q3": "Werkt de scorecard zonder netwerk?",
+      "faq.a3": "Scorecard v2 is beta en ontworpen om offline te werken; resultaten synchroniseren zodra de verbinding terug is. In de pilot testen we dit op jullie devices.",
+      "faq.q4": "Van wie zijn de data?",
+      "faq.a4": "Van jullie. Zelf gehost staan ze op jullie infrastructuur; managed hosting komt met verwerkersovereenkomst en export. Geen binding.",
+      "faq.q5": "Hoe lang duurt een pilot?",
+      "faq.a5": "We mikken op acht tot twaalf weken tot de eerste live wedstrijddag; een seizoen voor het volledige bewijs. We starten met één poule en een meetbaar doel.",
+      "faq.q6": "Wat kost de start?",
+      "faq.a6": "Zelf hosten is gratis. Managed hosting en pilots worden op scope aangeboden. We starten klein en meetbaar.",
+      "faq.q7": "Meerdere competities in één systeem?",
+      "faq.a7": "Ja. Meerdere competities draaien in één instantie, elk met eigen rollen en rechten. Daar is het platform voor gebouwd.",
+      "cta.kicker": "VOLGENDE STAP",
+      "cta.title": "Laat ons <em>jullie wedstrijddag</em> zien.",
+      "cta.body": "20 minuten, geen slides. We luisteren waar het pijn doet en zeggen eerlijk of LeagueSphere past.",
+      "cta.p1": "20 minuten",
+      "cta.p2": "concrete volgende stappen",
+      "cta.p3": "geen verkoopdruk",
+      "cta.name": "Naam",
+      "cta.email": "E-mail",
+      "cta.country": "Land",
+      "cta.role": "Rol",
+      "cta.message": "Hoe ziet jullie zondag er nu uit?",
+      "cta.messagePh": "bv. 12 teams, Excel, WhatsApp, een tabel voor de website …",
+      "cta.button": "Gesprek aanvragen",
+      "cta.note": "We antwoorden meestal binnen twee werkdagen.",
+      "cta.success": "Bedankt! We nemen meestal binnen twee werkdagen contact op.",
+      "cta.error": "Dat lukte niet. Probeer het later opnieuw.",
+      "cta.country1": "Duitsland",
+      "cta.country2": "Nederland",
+      "cta.country3": "Oostenrijk",
+      "cta.country4": "Zwitserland",
+      "cta.country5": "Frankrijk",
+      "cta.country6": "Spanje",
+      "cta.country7": "Ander land",
+      "cta.role1": "Competitie / bond",
+      "cta.role2": "Club / team",
+      "cta.role3": "Officials",
+      "cta.role4": "Fan / media",
+      "cta.role5": "Anders",
+      "footer.tagline": "Het platform voor wedstrijddagen in flag football.",
+      "footer.product": "Product",
+      "footer.matchday": "De wedstrijddag",
+      "footer.who": "Voor wie",
+      "footer.live": "Live & widget",
+      "footer.hosting": "Hosting",
+      "footer.resources": "Bronnen",
+      "footer.help": "Help",
+      "footer.api": "API",
+      "footer.github": "GitHub",
+      "footer.status": "Status",
+      "footer.legal": "Juridisch",
+      "footer.imprint": "Colofon",
+      "footer.privacy": "Privacy",
+      "footer.license": "Licentie",
+      "footer.contactCta": "Gesprek aanvragen",
+      "footer.rights": "© 2026 LeagueSphere. Code onder AGPL-3.0; site-inhoud alle rechten voorbehouden.",
+      "footer.credit": "Foto's: U.S. Air Force / Public Domain."
+    }
+  };
+  var currentLang = "de";
+  var toggle = document.querySelector(".menu-toggle");
+  var mobileNav = document.getElementById("mobile-nav");
+  function t(key) {
+    var dict = I18N[currentLang] || I18N.de;
+    return (dict && dict[key]) || I18N.de[key] || "";
+  }
+  function syncMenuLabel() {
+    if (!toggle) return;
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-label", t(open ? "a11y.close" : "a11y.menu"));
+  }
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      var val = lang === "de" ? el.getAttribute("data-de") : (I18N[lang] && I18N[lang][key]);
+      if (val == null) val = el.getAttribute("data-de");
+      if (val != null) el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      var key = el.getAttribute("data-i18n-html");
+      var val = lang === "de" ? el.getAttribute("data-de-html") : (I18N[lang] && I18N[lang][key]);
+      if (val == null) val = el.getAttribute("data-de-html");
+      if (val != null) el.innerHTML = val;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){
+      var key = el.getAttribute("data-i18n-placeholder");
+      var val = lang === "de" ? el.getAttribute("data-de-placeholder") : (I18N[lang] && I18N[lang][key]);
+      if (val == null) val = el.getAttribute("data-de-placeholder");
+      if (val != null) el.placeholder = val;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var key = el.getAttribute("data-i18n-aria");
+      var val = lang === "de" ? el.getAttribute("data-de-aria") : (I18N[lang] && I18N[lang][key]);
+      if (val == null) val = el.getAttribute("data-de-aria");
+      if (val != null) el.setAttribute("aria-label", val);
+    });
+    document.querySelectorAll("[data-lang]").forEach(function(btn){
+      var active = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    syncMenuLabel();
+    try { localStorage.setItem("ls-lang", lang); } catch(e) {}
+  }
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.setAttribute("data-de", el.textContent); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.setAttribute("data-de-html", el.innerHTML); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){ el.setAttribute("data-de-placeholder", el.placeholder); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("data-de-aria", el.getAttribute("aria-label") || ""); });
+  document.querySelectorAll("[data-lang]").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
+  });
+  function setMenu(open) {
+    if (!mobileNav || !toggle) return;
+    mobileNav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    syncMenuLabel();
+  }
+  if (toggle) {
+    toggle.addEventListener("click", function(){ setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
+  }
+  if (mobileNav) {
+    mobileNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  }
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+  var header = document.querySelector(".site-header");
+  function onScroll(){ if (header) header.classList.toggle("is-scrolled", window.scrollY > 20); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = document.querySelector(btn.getAttribute("data-copy"));
+      if (!target) return;
+      var text = target.innerText;
+      function done(){ btn.textContent = t("live.copied"); setTimeout(function(){ btn.textContent = t("live.copy"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){});
+      } else { done(); }
+    });
+  });
+  var form = document.getElementById("contact-form");
+  if (form) {
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var status = form.querySelector(".form-status");
+      var btn = form.querySelector('button[type="submit"]');
+      status.textContent = "";
+      status.className = "form-status";
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      btn.disabled = true;
+      fetch("/__docstash/submit", { method: "POST", body: new FormData(form) })
+        .then(function(res){
+          return res.json().catch(function(){ return {}; }).then(function(data){ return { ok: res.ok, data: data }; });
+        })
+        .then(function(result){
+          if (result.ok) { form.reset(); status.textContent = t("cta.success"); status.classList.add("ok"); }
+          else { status.textContent = (result.data && result.data.error) || t("cta.error"); status.classList.add("err"); }
+        })
+        .catch(function(){ status.textContent = t("cta.error"); status.classList.add("err"); })
+        .then(function(){ btn.disabled = false; });
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("ls-lang"); } catch(e) {}
+  var initial = (saved === "en" || saved === "nl" || saved === "de") ? saved : "de";
+  applyLang(initial);
+  setTimeout(function(){ reveals.forEach(function(el){ el.classList.add("in"); }); }, 1200);
+  window.addEventListener("load", function(){ setTimeout(function(){ window.docstashReady = true; }, 150); });
+})();
+</script>
+</body>
+</html>
