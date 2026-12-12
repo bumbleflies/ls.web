@@ -1,0 +1,146 @@
+{
+  "locale": "de",
+  "label": "Deutsch",
+  "title": "LeagueSphere — Der Spieltag gehört aufs Feld.",
+  "description": "LeagueSphere ist die Spieltags- und Wettbewerbsschicht für Flag Football. Wir hosten die Plattform in der EU bei Hetzner.",
+  "nav": {
+    "leagues": "Für Ligen",
+    "clubs": "Für Vereine",
+    "live": "Live",
+    "hosting": "Preise",
+    "cta": "Liga starten."
+  },
+  "footer": {
+    "tagline": "Spielbetrieb und Sichtbarkeit für Flag Football.",
+    "product": "Produkt",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "security": "Sicherheit",
+    "copyright": "© LeagueSphere · Code unter AGPL-3.0"
+  },
+  "common": {
+    "skip": "Zum Inhalt springen",
+    "menu": "Menü",
+    "close": "Schließen",
+    "language": "Sprache wählen",
+    "home": "Startseite",
+    "draft": "Entwurf – vor Veröffentlichung vom Inhaber prüfen lassen.",
+    "email": "leaguesphere@bumbleflies.de",
+    "ctaPrivacy": "Mit dem E-Mail-Klick öffnet sich euer Mailprogramm. Wir nutzen eure Angaben nur zur Beantwortung. Mehr in der Datenschutzerklärung.",
+    "reply": "Wir melden uns in der Regel innerhalb von zwei Werktagen.",
+    "call": "20-Minuten-Gespräch"
+  },
+  "home": {
+    "sections": ["hero", "proof", "moments", "roles", "live", "beforeAfter", "managed", "pricing", "faq", "cta", "openSource"],
+    "hero": {
+      "eyebrow": "FLAG FOOTBALL · SPIELBETRIEB",
+      "title": "Der Spieltag gehört aufs Feld.",
+      "subhead": "Wir hosten die Plattform. Ihr kümmert euch ums Spiel. Auf EU-Servern bei Hetzner — keine Daten außerhalb der EU.",
+      "cta": "Liga starten.",
+      "secondary": "So läuft ein Spieltag",
+      "photoAlt": "Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel",
+      "score": "Beispiel-Spielstand · nicht live"
+    },
+    "proof": ["DFFL", "Live", "EU-Hosting"],
+    "moments": {
+      "eyebrow": "DER SPIELTAG",
+      "title": "Vom Saisonstart bis zum Abpfiff.",
+      "intro": "Wettbewerb, Spieltag und Veröffentlichung greifen ineinander — für die Menschen, die den Spielbetrieb möglich machen.",
+      "items": [
+        {"tag":"VOR DER SAISON","title":"Wettbewerb planen.","body":"Der Gameday Designer unterstützt die Anlage und Veröffentlichung von Spielplänen und Turnierformaten.","artifact":"GAMEDAY DESIGNER","type":"bracket"},
+        {"tag":"VOR DEM ANPFIFF","title":"Pässe im Blick.","body":"Passcheck zeigt die für den Spieltag relevanten Informationen zu Kadern, Pässen und Transfers.","artifact":"PASSCHECK","type":"checks"},
+        {"tag":"AM FELD","title":"Ergebnisse erfassen.","body":"Die Scorecard v2 begleitet die Spielleitung bei der Ergebniserfassung. Sie befindet sich in der Beta.","artifact":"SCORECARD V2 · BETA","type":"score"},
+        {"tag":"NACH DEM SPIEL","title":"Spielstand sichtbar machen.","body":"Liveticker, Tabellen und Offiziellen-Informationen bringen Wettbewerb und Spieltag nach außen.","artifact":"LIVETICKER · BEISPIEL","type":"table"}
+      ]
+    },
+    "roles": {
+      "eyebrow": "FÜR WEN",
+      "title": "Für alle, die den Spieltag tragen.",
+      "intro": "Rollen pro Liga helfen dabei, Zuständigkeiten für Wettbewerb und Spieltag abzubilden.",
+      "items": [
+        {"title":"Ligen & Verbände","body":"Wettbewerbe organisieren und Ergebnisse sichtbar machen.","link":"Für Ligen","href":"for-leagues"},
+        {"title":"Vereine & Teams","body":"Kader, Pässe und Transfers für den Spieltag im Blick behalten.","link":"Für Vereine","href":"for-clubs"},
+        {"title":"Spielleitung","body":"Spiele begleiten, Ergebnisse erfassen und Offiziellen-Informationen nutzen.","link":"Mehr erfahren","href":"live"},
+        {"title":"Fans & Medien","body":"Liveticker ohne Konto, teilbare Links und Einbettung für Vereinsseiten.","link":"Live ansehen","href":"live"}
+      ]
+    },
+    "live": {
+      "eyebrow": "LIVE · WIDGET · API",
+      "title": "Was am Feld passiert, wird sichtbar.",
+      "body": "Liveticker, Tabellen, Einbettung und öffentliche Snapshot-API geben euren Ergebnissen ein Publikum.",
+      "items": ["Liveticker ohne Konto","Widget als iframe","Öffentliche Snapshot-API"],
+      "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
+      "codeNote": "Beispiel für den iframe-Code aus dem Widget-Generator."
+    },
+    "beforeAfter": {
+      "eyebrow": "VORHER · MIT LEAGUESPHERE",
+      "title": "Weniger Nachtragen. Mehr Spieltag.",
+      "beforeTitle": "Heute",
+      "before": ["Spielplan und Änderungen an mehreren Orten","Passlisten und Transfers zusammensuchen","Ergebnis und Tabelle getrennt aktualisieren"],
+      "afterTitle": "Mit LeagueSphere",
+      "after": ["Wettbewerb und Spieltag an einem Ort organisieren","Passcheck vor dem Anpfiff nutzen","Spielstand über Liveticker und Tabelle teilen"]
+    },
+    "managed": {
+      "eyebrow": "BETRIEB · EU",
+      "title": "Wir hosten. In der EU. Bei Hetzner.",
+      "body": "Ihr müsst keinen Server betreiben. Wir übernehmen Hosting, Updates, Backups und Monitoring. Eure Daten bleiben in der EU.",
+      "facts": ["EU-Server bei Hetzner","AVV & Datenexport","Updates, Backups, Monitoring","Keine zusätzlichen Subunternehmer"],
+      "link": "Mehr zu Sicherheit & Hosting"
+    },
+    "pricing": {
+      "eyebrow": "PREISE · UMFANG",
+      "title": "Ein Modell, das zum Spielbetrieb passt.",
+      "intro": "Der Umfang wird gemeinsam geklärt. Preise richten sich nach Teams und Spieltagen — ohne pauschale Zahlen auf dieser Seite.",
+      "package": "Liga-Paket",
+      "model": ["pro Team / Saison","Spieltag pro Team"],
+      "body": "Wir hosten, betreiben und aktualisieren. Ihr spielt.",
+      "cta": "Liga starten.",
+      "pilot": "Verband oder Pilot",
+      "pilotBody": "Ein Pilot lässt sich neben bestehenden Systemen besprechen. Umfang und Zusammenarbeit klären wir gemeinsam.",
+      "pilotCta": "Pilot besprechen",
+      "selfHost": "Lieber selbst hosten? AGPL-3.0, kostenlos.",
+      "selfHostLink": "Mehr zu Open Source"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Fragen vor dem Start.",
+      "items": [
+        {"q":"Was macht LeagueSphere?","a":"LeagueSphere ist die Spieltags- und Wettbewerbsschicht für Flag Football: Wettbewerb, Spieltag und Veröffentlichung."},
+        {"q":"Wer betreibt die Plattform?","a":"Wir hosten LeagueSphere auf EU-Servern bei Hetzner. Es werden keine Daten außerhalb der EU verarbeitet."},
+        {"q":"Müssen wir bestehende Systeme ersetzen?","a":"Ein Pilot kann neben bestehenden Systemen laufen. Die Details zur Zusammenarbeit klären wir vorab."},
+        {"q":"Ist die Scorecard schon fertig?","a":"Scorecard v2 befindet sich in der Beta."},
+        {"q":"Können wir den Code selbst betreiben?","a":"Ja. LeagueSphere steht unter AGPL-3.0 und kann selbst gehostet werden."}
+      ]
+    },
+    "cta": {
+      "eyebrow": "NÄCHSTER SCHRITT",
+      "title": "Startet eure Liga.",
+      "body": "Erzählt uns kurz von eurem Spielbetrieb. Wir melden uns mit einem konkreten Startplan — in der Regel innerhalb von zwei Werktagen.",
+      "cta": "Liga starten.",
+      "secondary": "20-Minuten-Gespräch"
+    },
+    "openSource": {
+      "eyebrow": "OPEN SOURCE · AUSSTIEG",
+      "title": "Euer Code. Eure Daten. Unser Betrieb.",
+      "body": "Wir hosten LeagueSphere in der EU bei Hetzner. Der Code ist AGPL-3.0, die Daten bleiben eure. Wenn ihr wollt, könnt ihr jederzeit selbst übernehmen.",
+      "license": "AGPL-3.0",
+      "link": "Zum Open-Source-Angebot"
+    }
+  },
+  "pages": {
+    "for-leagues": {"eyebrow":"LIGEN · VERBÄNDE","title":"Wettbewerb, der den Spieltag trägt.","intro":"LeagueSphere verbindet Wettbewerb, Spieltag und Veröffentlichung — gehostet für euch in der EU bei Hetzner.","sections":[{"title":"Wettbewerbe organisieren","body":"Der Gameday Designer unterstützt Spielpläne und Formate. Tabellen und Spieltage gehören zum Wettbewerb dazu."},{"title":"Rollen pro Liga","body":"Zuständigkeiten lassen sich pro Liga abbilden — von der Organisation bis zur Spielleitung."},{"title":"Mit einem Pilot starten","body":"Ein Pilot kann neben bestehenden Systemen laufen. Was übernommen wird und welchen Umfang der Pilot hat, klären wir gemeinsam."}],"cta":"Liga starten."},
+    "for-clubs": {"eyebrow":"VEREINE · TEAMS","title":"Kader und Spieltag im Blick.","intro":"Passcheck, Spielpläne und Einbettung helfen Vereinen, die Informationen rund um den Spieltag zugänglich zu machen.","sections":[{"title":"Passcheck vor dem Spiel","body":"Relevante Informationen zu Kadern, Pässen und Transfers für den Spieltag an einem Ort."},{"title":"Ergebnisse sichtbar teilen","body":"Liveticker und Widget lassen sich auf Vereinsseiten einbinden. Das Widget wird als iframe bereitgestellt."},{"title":"Eure Liga bleibt im Mittelpunkt","body":"LeagueSphere ist eine Wettbewerbsschicht für Flag Football — kein Club-Admin-Suite."}],"cta":"Liga starten."},
+    "pilot": {"eyebrow":"NIEDERLANDE · PILOT","title":"Klein anfangen. Neben bestehenden Systemen.","intro":"Ein Flag-Football-Pilot kann neben AllUnited laufen. Der Umfang wird gemeinsam festgelegt; ein vollständiger Austausch ist nicht Voraussetzung.","sections":[{"title":"Flag Football zuerst","body":"Wir besprechen einen klar umrissenen Wettbewerb und machen Ergebnisse öffentlich sichtbar."},{"title":"Bestehendes bleibt bestehen","body":"Der Pilot ist als Ergänzung gedacht. Details zur Zusammenarbeit klären wir vorab."},{"title":"Niederländische App-Texte","body":"Eine niederländische Website ist verfügbar. Die niederländische Sprache in der App ist nicht zugesagt und wäre gesondert zu planen."}],"cta":"Pilot besprechen"},
+    "live": {"eyebrow":"LIVE · WIDGET · API","title":"Der Spielstand gehört nach draußen.","intro":"Liveticker, Tabellen, Widget und öffentliche Snapshot-API machen Spielinformationen teilbar.","sections":[{"title":"Liveticker","body":"Öffentliche Spielinformationen lassen sich ohne Konto verfolgen."},{"title":"Einbettung","body":"Das Widget wird als iframe aus dem Generator eingebunden — nicht über ein Skript-Tag."},{"title":"Snapshot-API","body":"Die öffentliche Snapshot-API stellt Spielinformationen lesbar bereit."}],"cta":"Liga starten."},
+    "open-source": {"eyebrow":"AGPL-3.0 · DATEN · AUSSTIEG","title":"Offener Code. Eure Daten. Ein klarer Weg.","intro":"LeagueSphere ist AGPL-3.0 und selbst hostbar. Das Managed Hosting hält den Betrieb bei uns; der Code gibt euch eine Ausstiegsoption.","sections":[{"title":"AGPL-3.0","body":"Der Quellcode kann unter den Bedingungen der AGPL-3.0 genutzt und selbst betrieben werden."},{"title":"Daten bleiben eure","body":"Im Managed Betrieb bleiben eure Daten in der EU. Datenexport ist Teil des Angebots."},{"title":"Selbst übernehmen","body":"Wenn ihr den Betrieb selbst übernehmen wollt, könnt ihr LeagueSphere selbst hosten."}],"cta":"Zum Hosting-Modell","link":"hosting"},
+    "hosting": {"eyebrow":"HOSTING · PREISE","title":"Wir hosten. Ihr organisiert den Spieltag.","intro":"Managed Hosting auf EU-Servern bei Hetzner. Das Preismodell orientiert sich an Teams und Spieltagen.","sections":[{"title":"Liga-Paket","body":"Preis-Modell: pro Team / Saison plus Spieltag pro Team. Wir hosten, betreiben und aktualisieren."},{"title":"Verband und Pilot","body":"Für einen Pilot stimmen wir den Umfang gemeinsam ab. Er kann neben bestehenden Systemen laufen."},{"title":"Lieber selbst hosten?","body":"LeagueSphere ist AGPL-3.0 und selbst hostbar.","link":"Open Source ansehen","href":"open-source"}],"cta":"Liga starten."},
+    "security": {"eyebrow":"SICHERHEIT · DATENSCHUTZ","title":"Betrieb in der EU. Klar benannt.","intro":"LeagueSphere wird für Managed Hosting auf EU-Servern bei Hetzner betrieben. Es werden keine Daten außerhalb der EU verarbeitet.","sections":[{"title":"Auftragsverarbeiter","body":"Hetzner ist der Hosting-Auftragsverarbeiter. Es gibt keine zusätzlichen Subunternehmer, die Tenant-Daten verarbeiten."},{"title":"AVV","body":"Für die Auftragsverarbeitung ist ein AVV vorgesehen. Die finale AVV-Fassung wird vor Veröffentlichung und Einsatz geprüft."},{"title":"Backups","body":"Backups liegen bei Hetzner in der EU."},{"title":"Kontakt","body":"Das Kontaktpostfach ist in der EU gehostet. Für Sicherheitsfragen: leaguesphere@bumbleflies.de."}],"cta":"Sicherheitsfrage stellen"},
+    "contact": {"eyebrow":"KONTAKT","title":"Startet eure Liga.","intro":"Schreibt uns die Eckdaten eures Spielbetriebs. Es gibt kein Formular — der Link öffnet euer Mailprogramm mit vorbereiteten Feldern.","sections":[{"title":"Damit starten wir","body":"Liga/Verband, Land, Anzahl Teams, aktuelle Tools und eure E-Mail-Adresse."},{"title":"Was als Nächstes passiert","body":"Wir melden uns mit einem konkreten Startplan — in der Regel innerhalb von zwei Werktagen."}],"cta":"Liga starten."}
+  },
+  "legal": {
+    "imprint": {"eyebrow":"RECHTLICHES · ENTWURF","title":"Impressum","sections":[{"title":"Anbieter","body":"bumbleflies UG (haftungsbeschränkt), Reitmorstr. 54, 80538 München, Deutschland."},{"title":"Kontakt","body":"E-Mail: leaguesphere@bumbleflies.de"},{"title":"Stand","body":"Entwurf. Dieser Text muss vor Veröffentlichung vom Inhaber geprüft und vervollständigt werden."}]},
+    "privacy": {"eyebrow":"RECHTLICHES · ENTWURF","title":"Datenschutzerklärung","sections":[{"title":"Verantwortliche Stelle","body":"bumbleflies UG (haftungsbeschränkt), Reitmorstr. 54, 80538 München, Deutschland. Kontakt: leaguesphere@bumbleflies.de."},{"title":"Diese Website","body":"Diese Website ist statisch. Sie nutzt keine Analyse-Dienste, keine Werbe-Cookies und keine Drittanbieter-Einbettungen. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten nach seiner Konfiguration."},{"title":"Kontakt per E-Mail","body":"Wenn ihr uns schreibt, verwenden wir eure Angaben, um auf eure Anfrage zu antworten. Bitte sendet keine sensiblen personenbezogenen Daten."},{"title":"Managed Plattform","body":"Für Managed Hosting ist Hetzner als Hosting-Auftragsverarbeiter in der EU benannt. Einzelheiten werden im AVV geregelt; der AVV-Text ist noch zu prüfen."},{"title":"Entwurfsstatus","body":"Entwurf – vor Veröffentlichung vom Inhaber und rechtlich prüfen lassen."}]}
+  }
+}

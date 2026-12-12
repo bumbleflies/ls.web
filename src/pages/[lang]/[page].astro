@@ -1,0 +1,12 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { localeCodes, pageSlugs, pathFor } from '../../i18n';
+export function getStaticPaths() {
+  return localeCodes.flatMap((locale) => pageSlugs.map((slug) => ({
+    params: { lang: locale, page: slug },
+    props: { locale, slug, pathname: pathFor(locale, slug) },
+  })));
+}
+const { locale, slug, pathname } = Astro.props;
+---
+<ContentPage locale={locale} slug={slug} pathname={pathname} />

@@ -1,0 +1,9 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import { localeCodes } from '../../i18n';
+export function getStaticPaths() {
+  return localeCodes.filter((locale) => locale !== 'de').map((locale) => ({ params: { lang: locale }, props: { locale } }));
+}
+const { locale } = Astro.props;
+---
+<HomePage locale={locale} />

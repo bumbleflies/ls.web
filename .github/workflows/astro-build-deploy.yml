@@ -1,0 +1,42 @@
+name: Astro CI & Deploy
+
+on:
+  push:
+    branches: [master]
+    tags: ['ls.web-v*']
+  pull_request:
+    branches: ['*']
+  workflow_dispatch:
+
+concurrency:
+  group: astro-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Docker Image
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+
+  test-unit:
+    name: Unit Tests
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+
+  test-image:
+    name: Docker Image Health Check
+    needs: build
+    uses: ./.github/workflows/test-image.yml
+    secrets: inherit
+
+  deploy-docker:
+    name: Deploy to Docker Registry
+    needs: [build, test-unit, test-image]
+    if: >-
+      !cancelled() &&
+      (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/ls.web-v')) &&
+      needs.build.result == 'success' &&
+      needs.test-unit.result == 'success' &&
+      needs.test-image.result == 'success'
+    uses: ./.github/workflows/part_deploy_astro.yml
+    secrets: inherit

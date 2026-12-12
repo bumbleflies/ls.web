@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const root = process.cwd();
+
+function read(path: string) {
+  return readFileSync(resolve(root, path), 'utf8');
+}
+
+describe('LeagueSphere site requirements', () => {
+  it('keeps the required managed-first home hierarchy and exact hero copy', () => {
+    const source = read('src/i18n/de.json');
+    const home = JSON.parse(source);
+    expect(home.home.hero.title).toBe('Der Spieltag gehört aufs Feld.');
+    expect(home.home.hero.subhead).toContain('Wir hosten die Plattform.');
+    expect(home.home.proof.join(' · ')).toBe('DFFL · Live · EU-Hosting');
+    expect(home.home.sections).toEqual([
+      'hero', 'proof', 'moments', 'roles', 'live', 'beforeAfter', 'managed',
+      'pricing', 'faq', 'cta', 'openSource',
+    ]);
+  });
+
+  it('has static page templates, legal routes, and SEO/agent discovery files', () => {
+    for (const file of [
+      'src/pages/index.astro',
+      'src/pages/[lang]/index.astro',
+      'src/pages/[lang]/[page].astro',
+      'src/pages/[lang]/[legal].astro',
+      'src/pages/impressum.astro',
+      'src/pages/datenschutz.astro',
+      'src/pages/404.astro',
+      'public/robots.txt',
+      'public/llms.txt',
+      'public/llms-full.txt',
+      'public/facts.json',
+      'public/agents.md',
+      'public/.well-known/security.txt',
+    ]) expect(existsSync(resolve(root, file)), `${file} exists`).toBe(true);
+
+    const site = read('src/components/HomePage.astro');
+    const links = read('src/i18n/index.ts');
+    expect(links).toContain('mailto:${copy.common.email}');
+    expect(site).not.toMatch(/<form\b/i);
+    expect(JSON.parse(read('src/i18n/de.json')).home.proof.join(' · ')).toBe('DFFL · Live · EU-Hosting');
+  });
+});

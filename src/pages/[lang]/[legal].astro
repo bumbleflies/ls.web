@@ -1,0 +1,12 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { legalPath, localeCodes } from '../../i18n';
+export function getStaticPaths() {
+  return localeCodes.filter((locale) => locale !== 'de').flatMap((locale) => ([
+    { key: 'imprint' as const, slug: locale === 'en' ? 'imprint' : 'colofon' },
+    { key: 'privacy' as const, slug: 'privacy' },
+  ]).map(({ key, slug }) => ({ params: { lang: locale, legal: slug }, props: { locale, legal: key, pathname: legalPath(locale, key) } })));
+}
+const { locale, legal, pathname } = Astro.props;
+---
+<LegalPage locale={locale} legal={legal} pathname={pathname} />

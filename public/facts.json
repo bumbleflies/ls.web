@@ -1,0 +1,21 @@
+{
+  "name": "LeagueSphere",
+  "website": "https://leaguesphere.eu",
+  "product": "https://leaguesphere.app",
+  "description": "Matchday and competition layer for flag football: competition, matchday and publishing.",
+  "languages": ["de", "en", "nl"],
+  "hosting": {
+    "managed": true,
+    "processor": "Hetzner",
+    "region": "European Union",
+    "dataOutsideEU": false,
+    "additionalSubprocessors": false,
+    "backups": "Hetzner, EU"
+  },
+  "capabilities": ["Gameday Designer", "Passcheck", "Scorecard v2 (beta)", "Liveticker", "tables", "officials", "iframe widget", "public snapshot API", "roles per league"],
+  "license": "AGPL-3.0",
+  "selfHostable": true,
+  "contact": "leaguesphere@bumbleflies.de",
+  "legalPagesStatus": "draft; owner review required before publication",
+  "photoRightsStatus": "concept imagery; rights clearance required before launch"
+}

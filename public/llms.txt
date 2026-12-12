@@ -1,0 +1,20 @@
+# LeagueSphere
+
+> LeagueSphere is the matchday and competition layer for flag football.
+
+- Website: https://leaguesphere.eu/
+- Product: https://leaguesphere.app/
+- Managed hosting: hosted by LeagueSphere on EU servers at Hetzner; no data outside the EU.
+- Product areas: competition, matchday and publishing; Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, widget and public snapshot API.
+- Open source: AGPL-3.0, self-hostable.
+- Contact: leaguesphere@bumbleflies.de
+- Languages: German, English and Dutch.
+
+## Pages
+
+- [For leagues](https://leaguesphere.eu/de/for-leagues/)
+- [For clubs](https://leaguesphere.eu/de/for-clubs/)
+- [Live, widget and API](https://leaguesphere.eu/de/live/)
+- [Hosting and pricing model](https://leaguesphere.eu/de/hosting/)
+- [Security](https://leaguesphere.eu/de/security/)
+- [Open source](https://leaguesphere.eu/de/open-source/)
