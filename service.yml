@@ -1,0 +1,9 @@
+---
+# Deploy bundle for leaguesphere.eu (pinned in cda/servyy-container as
+# `leaguesphere-web`). The public host is computed in env/web.env.j2: production
+# serves leaguesphere.eu, the test host serves leaguesphere-web.servyy-test.lxd.
+compose:
+  pull: always
+env:
+  - {src: env/web.env.j2, dest: .env}
+requires_networks: [proxy]
