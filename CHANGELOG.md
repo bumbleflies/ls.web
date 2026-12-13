@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.2.0...ls.web-v1.2.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* put the form sidecar on the proxy network ([#10](https://github.com/bumbleflies/ls.web/issues/10)) ([cf8fce6](https://github.com/bumbleflies/ls.web/commit/cf8fce622446b887f726e96987fa154c1d5447bb))
+
 ## [1.2.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.1.0...ls.web-v1.2.0) (2026-12-13)
 
 
