@@ -47,10 +47,11 @@
       "cta",
       "openSource"
     ],
+    "status": {"liveTitle":"Live today","soonTitle":"In progress","live":["Competition & schedule","Passcheck","Liveticker & widget","Snapshot API"],"soon":["Scorecard v2 (beta)","Roles per league","Dutch app"]},
     "hero": {
       "eyebrow": "FLAG FOOTBALL · MATCHDAY OPERATIONS",
       "title": "The matchday belongs on the field.",
-      "subhead": "We host the platform. You focus on the game. On EU servers at Hetzner — no data outside the EU.",
+      "subhead": "We host the platform. You focus on the game. On EU servers at Hetzner — your tenant data stays in the EU.",
       "cta": "Start your league.",
       "secondary": "How a matchday works",
       "photoAlt": "Flag football game with visible flag belts",
@@ -158,10 +159,10 @@
     "managed": {
       "eyebrow": "OPERATIONS · EU",
       "title": "We host it. In the EU. At Hetzner.",
-      "body": "You do not need to run a server. We handle hosting, updates, backups and monitoring. Your data stays in the EU.",
+      "body": "You do not need to run a server. We handle hosting, updates, backups and monitoring. Your tenant data stays in the EU.",
       "facts": [
         "EU servers at Hetzner",
-        "AVV & data export",
+        "AVV with Hetzner & data export",
         "Updates, backups, monitoring",
         "No additional subprocessors",
         "No sharing with third parties"
@@ -338,6 +339,26 @@
           "body": "Pricing model: per team / season plus matchday per team. We host, operate and update."
         },
         {
+          "title": "What is included",
+          "body": "Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, widget and snapshot API. Plus hosting, updates, backups, monitoring and data export."
+        },
+        {
+          "title": "Who signs",
+          "body": "Usually the league signs, sometimes the federation, rarely a single team. The contract scope is agreed before the start."
+        },
+        {
+          "title": "What counts as a matchday",
+          "body": "Billing is based on teams per season and matchdays per team. The exact definition is set out in the offer."
+        },
+        {
+          "title": "When teams are added",
+          "body": "Additional teams are billed under the agreed model — no new price list and no renegotiation of the whole contract."
+        },
+        {
+          "title": "Managed hosting",
+          "body": "EU servers at Hetzner, AVV under Art. 28 GDPR, updates, backups and monitoring. Tenant data stays in the EU; contact requests are processed via Google Workspace."
+        },
+        {
           "title": "Federation and pilot",
           "body": "We agree a pilot scope together. It can run alongside existing systems."
         },
@@ -353,7 +374,7 @@
     "security": {
       "eyebrow": "SECURITY · PRIVACY",
       "title": "EU operations. Clearly named.",
-      "intro": "LeagueSphere managed hosting runs on EU servers at Hetzner. No data is processed outside the EU.",
+      "intro": "LeagueSphere managed hosting runs on EU servers at Hetzner. Tenant data stays in the EU; contact requests are processed via Google Workspace.",
       "sections": [
         {
           "title": "Processor",
@@ -361,7 +382,7 @@
         },
         {
           "title": "AVV",
-          "body": "An AVV (data processing agreement) is intended for processing. The final AVV text must be reviewed before publication and use."
+          "body": "An AVV (Art. 28 GDPR) is in place with Hetzner. The technical and organisational measures are part of the agreement."
         },
         {
           "title": "Backups",
@@ -369,7 +390,7 @@
         },
         {
           "title": "Contact",
-          "body": "The contact mailbox is hosted in the EU. For security questions: leaguesphere@bumbleflies.de."
+          "body": "The contact mailbox and the form are processed via Google Workspace (Gmail). For security questions: leaguesphere@bumbleflies.de."
         }
       ],
       "cta": "Ask a security question"
@@ -377,7 +398,7 @@
     "contact": {
       "eyebrow": "CONTACT",
       "title": "Start your league.",
-      "intro": "Send us the key details of your league operations. There is no form — the link opens your mail app with fields prepared.",
+      "intro": "Send us the key details of your league operations. Use the form or email us directly — the link opens your mail app with fields prepared.",
       "sections": [
         {
           "title": "A good starting point",
@@ -391,6 +412,7 @@
       "cta": "Start your league."
     }
   },
+  "start": {"title":"Start your league.","intro":"Tell us briefly about your competition. We will come back with a concrete start plan, usually within two working days.","organisation":"League / federation / club","role":"Role","roleOptions":["League","Federation","Club","Team"],"country":"Country","teams":"Number of teams","tools":"Current tools","email":"Email","message":"Message (optional)","consent":"I agree that my details may be used to handle my enquiry.","submit":"Send request","success":"Thank you! Your request has arrived. We usually reply within two working days.","error":"That did not work. Please check the required fields or email us directly.","mailto":"Prefer email?","privacy":"Privacy notice"},
   "legal": {
     "imprint": {
       "eyebrow": "LEGAL",
@@ -452,11 +474,11 @@
         },
         {
           "title": "Contact by email",
-          "body": "If you email us, we use your details to respond to your enquiry. Please do not send sensitive personal data."
+          "body": "If you contact us through the form or by email, we use your details to respond to your enquiry. The form and contact mailbox are processed via Google Workspace (Gmail); this may involve processing outside the EU. Please do not send sensitive personal data."
         },
         {
           "title": "Managed platform",
-          "body": "For LeagueSphere managed hosting, Hetzner is named as the hosting processor in the EU. Processing is governed by an AVV (data processing agreement)."
+          "body": "For LeagueSphere managed hosting, Hetzner is named as the hosting processor in the EU. An AVV (Art. 28 GDPR) is in place with Hetzner."
         },
         {
           "title": "Your rights",

@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 const legal: Array<'imprint' | 'privacy'> = ['imprint', 'privacy'];
 const routes = [
   ...localeCodes.map((locale) => ({ locale, path: pathFor(locale) })),
+  ...localeCodes.map((locale) => ({ locale, path: pathFor(locale, 'start') })),
   ...localeCodes.flatMap((locale) => pageSlugs.map((slug) => ({ locale, path: pathFor(locale, slug) }))),
   ...localeCodes.flatMap((locale) => legal.map((key) => ({ locale, path: legalPath(locale, key) }))),
 ];

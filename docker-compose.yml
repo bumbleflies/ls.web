@@ -8,6 +8,8 @@ services:
     image: bumblecode/ls.web:latest
     container_name: ${SERVICE_NAME}.web
     restart: unless-stopped
+    depends_on:
+      - form
     networks:
       - proxy
     labels:
@@ -39,6 +41,22 @@ services:
       timeout: 5s
       retries: 3
     pids_limit: 256
+    init: true
+
+  form:
+    image: bumblecode/ls.web-form:latest
+    container_name: ${SERVICE_NAME}.form
+    restart: unless-stopped
+    env_file:
+      - form.env
+    labels:
+      - com.centurylinklabs.watchtower.scope=${WATCHTOWER_SCOPE}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    pids_limit: 128
     init: true
 
 networks:

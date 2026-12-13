@@ -6,4 +6,5 @@ compose:
   pull: always
 env:
   - {src: env/web.env.j2, dest: .env}
+  - {src: env/form.env.j2, dest: form.env}
 requires_networks: [proxy]
