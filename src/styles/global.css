@@ -198,7 +198,10 @@ button:focus-visible {
   width: 30px;
   height: 30px;
   flex: 0 0 30px;
-  color: var(--forest);
+  --logo-ball: var(--forest-deep);
+  --logo-lace: var(--paper-light);
+  --logo-swoosh: var(--orange);
+  --logo-trail: var(--forest-deep);
 }
 
 .primary-nav {
@@ -2165,7 +2168,10 @@ h2 em {
 }
 
 .site-footer .brand-mark {
-  color: var(--lime);
+  --logo-ball: var(--lime);
+  --logo-lace: var(--forest-deep);
+  --logo-swoosh: var(--orange);
+  --logo-trail: var(--lime);
 }
 
 .footer-brand p {
