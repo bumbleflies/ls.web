@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.0...ls.web-v1.6.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** update dependency nodemailer to v10 ([#29](https://github.com/bumbleflies/ls.web/issues/29)) ([c5f91c6](https://github.com/bumbleflies/ls.web/commit/c5f91c6ff1e5e68f32610db1da874fc4e71be694))
+
 ## [1.6.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.5.2...ls.web-v1.6.0) (2026-12-13)
 
 
