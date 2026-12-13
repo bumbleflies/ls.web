@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.5.2...ls.web-v1.6.0) (2026-12-13)
+
+
+### Features
+
+* align the home page with the mock and logo sheet ([#26](https://github.com/bumbleflies/ls.web/issues/26)) ([5f51f5f](https://github.com/bumbleflies/ls.web/commit/5f51f5fb915385b06dde25a338f17f665e2acccb))
+* use the co-founder's flag football photography ([#24](https://github.com/bumbleflies/ls.web/issues/24)) ([662278d](https://github.com/bumbleflies/ls.web/commit/662278dc0e0209f0a30291cd579221cfec734ad7))
+
 ## [1.5.2](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.5.1...ls.web-v1.5.2) (2026-12-13)
 
 
