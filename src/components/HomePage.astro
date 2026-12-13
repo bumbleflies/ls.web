@@ -104,10 +104,10 @@ const standingsRows = locale === 'de'
           <figure class="hero-photo">
             <picture>
               <source srcset="/images/hero.avif" type="image/avif" />
-              <img src="/images/hero.webp" alt={home.hero.photoAlt} fetchpriority="high" width="1600" height="1067" />
+              <img src="/images/hero.webp" alt={home.hero.photoAlt} fetchpriority="high" width="1600" height="960" />
             </picture>
             <figcaption>
-              <span>{locale === 'de' ? 'Konzeptbild · Foto: U.S. Air Force / Dennis Rogers · Public Domain' : locale === 'nl' ? 'Conceptbeeld · Foto: U.S. Air Force / Dennis Rogers · Public Domain' : 'Concept image · Photo: U.S. Air Force / Dennis Rogers · Public Domain'}</span>
+              <span>{locale === 'de' ? 'Foto: Chris Kämpfe · mit freundlicher Genehmigung' : locale === 'nl' ? 'Foto: Chris Kämpfe · met toestemming' : 'Photo: Chris Kämpfe · used with permission'}</span>
               <span>01 / FIELD</span>
             </figcaption>
           </figure>
@@ -370,13 +370,13 @@ const standingsRows = locale === 'de'
       <div class="quote-band">
         <picture>
           <source srcset="/images/quote-band.avif" type="image/avif" />
-          <img src="/images/quote-band.webp" alt={locale === 'de' ? 'Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel' : locale === 'nl' ? 'Flag football-wedstrijd met zichtbare vlaggen aan de riem' : 'Flag football game with visible flag belts'} loading="lazy" width="1600" height="1067" />
+          <img src="/images/quote-band.webp" alt={locale === 'de' ? 'Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel' : locale === 'nl' ? 'Flag football-wedstrijd met zichtbare vlaggen aan de riem' : 'Flag football game with visible flag belts'} loading="lazy" width="1600" height="960" />
         </picture>
         <div class="container band-copy reveal">
           <p class="eyebrow">{home.moments.eyebrow}</p>
           <blockquote set:html={headings.band} />
         </div>
-        <span class="band-credit">{locale === 'de' ? 'Foto: U.S. Air Force / Airman 1st Class Gerald Ligeralde · Public Domain · Konzeptbild, Rechte vor Launch klären' : locale === 'nl' ? 'Foto: U.S. Air Force / Airman 1st Class Gerald Ligeralde · Public Domain · conceptbeeld, rechten vóór lancering controleren' : 'Photo: U.S. Air Force / Airman 1st Class Gerald Ligeralde · Public Domain · concept image; clear rights before launch'}</span>
+        <span class="band-credit">{locale === 'de' ? 'Foto: Chris Kämpfe · mit freundlicher Genehmigung' : locale === 'nl' ? 'Foto: Chris Kämpfe · met toestemming' : 'Photo: Chris Kämpfe · used with permission'}</span>
       </div>
       <div class="container compare-body">
         <header class="section-heading section-heading-single reveal">

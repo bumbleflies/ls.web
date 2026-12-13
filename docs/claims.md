@@ -30,7 +30,7 @@ listed here, it may not be published.
   Dutch.
 - Any league count or customer name.
 - The exact legal text on `/impressum/` and `/datenschutz/` and translations.
-- Photo rights (KUG §22 and DoD endorsement).
+- Photo permission is documented (Chris Kämpfe); KUG §22 player consent for advertising still to confirm.
 
 ## Excluded
 

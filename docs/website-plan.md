@@ -174,17 +174,17 @@ Header CTA and hero primary button also read **“Liga starten.”** Remove
 
 ### Photos
 
-The concept mock uses two public-domain images with visible flag belts and **no
-duotone**:
+The site uses two photographs by **Chris Kämpfe** (co-founder), used with
+permission from the "About Flag Football" album (German national team and
+Augsburg Raptors), cropped to 1600 × 960:
 
-- hero: `50th OSS earns flag football champion title (4864167).jpg`
-- quote band: `U S Soldiers and Airmen compete during flag football game (9999413).jpg`
+- hero: Flickr `8036227848` ("Receiver")
+- quote band: Flickr `8036246530` ("Blitz")
+- credit: “Foto: Chris Kämpfe · mit freundlicher Genehmigung”.
 
-Public domain covers copyright only. Recognisable players trigger **KUG §22**
-(consent for advertising), and U.S. military imagery must not imply DoD
-endorsement. These are concept images; photo rights are a **legal gate** before
-launch. If the gate fails, replace them with licensed or consented photography
-(e.g. a DFFL club photographer) or neutral placeholders.
+The photographer's permission covers copyright. **KUG §22** player personality
+rights for advertising remain a gate: confirm with the teams, or treat the use
+as editorial. The earlier U.S. Air Force images and the DoD issue are gone.
 
 ---
 
@@ -276,4 +276,4 @@ Port the mock's visual language; do not replace it with a generic SaaS template.
 - `robots.txt`, sitemap, `llms.txt`, `facts.json`, `security.txt` served.
 - CI green; image on Docker Hub; container `healthy`.
 - Legal pages are drafts and were reviewed by the owner before launch.
-- Photo rights are cleared, or the images are replaced.
+- Photo permission from Chris Kämpfe is documented; player personality rights are confirmed or accepted.
