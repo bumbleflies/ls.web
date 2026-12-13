@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.3.0...ls.web-v1.4.0) (2026-12-13)
+
+
+### Features
+
+* adopt the ball and swoosh mark ([#14](https://github.com/bumbleflies/ls.web/issues/14)) ([7ec6662](https://github.com/bumbleflies/ls.web/commit/7ec6662ac583c20490dc7ba6bc257379dfe0138d))
+
 ## [1.3.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.2.1...ls.web-v1.3.0) (2026-12-13)
 
 
