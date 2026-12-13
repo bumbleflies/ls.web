@@ -13,7 +13,7 @@
 
 - Competition: seasons, leagues, gamedays, Gameday Designer, tables and tie-breakers.
 - Matchday: Passcheck, rosters and transfers, Scorecard v2 (beta), officials, licence checks.
-- Publishing: Liveticker, iframe widget, public snapshot API and share links.
+- Publishing: Liveticker, iframe widget, official public snapshot API and share links.
 - Managed hosting: Hetzner, EU; AVV under Art. 28 GDPR; backups in the EU; no additional subprocessors processing tenant data.
 - Open source: AGPL-3.0, self-hostable, data export included.
 
@@ -38,7 +38,7 @@
 - [Agent guide](https://leaguesphere.eu/agents.md): navigation for AI agents.
 - [Security contact](https://leaguesphere.eu/.well-known/security.txt)
 - [Sitemap](https://leaguesphere.eu/sitemap.xml)
-- [Public snapshot API](https://leaguesphere.app/api/snapshot/): anonymous, read-only JSON for gamedays, games, teams, standings and live scores.
+- **Official public API:** https://leaguesphere.app/api/snapshot/ — anonymous, read-only, cross-origin JSON for gamedays, games, teams, standings and live scores. Other `/api/` paths are internal.
 
 ## Crawler policy
 

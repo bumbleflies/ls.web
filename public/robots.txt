@@ -1,5 +1,8 @@
 # LeagueSphere robots.txt
 #
+# Official public API: https://leaguesphere.app/api/snapshot/ (anonymous, read-only, cross-origin).
+# Other /api/ paths are internal. This host is the marketing site.
+#
 # Policy: citation without training.
 # AI search/retrieval crawlers may index LeagueSphere for answering user
 # queries; crawlers used primarily for model training are blocked.
