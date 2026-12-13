@@ -42,6 +42,7 @@
       "live",
       "beforeAfter",
       "managed",
+      "reference",
       "pricing",
       "faq",
       "cta",
@@ -51,6 +52,7 @@
     "hero": {
       "eyebrow": "FLAG FOOTBALL · SPIELBETRIEB",
       "title": "Der Spieltag gehört aufs Feld.",
+      "accent": "aufs Feld.",
       "subhead": "Wir hosten die Plattform. Ihr kümmert euch ums Spiel. Auf EU-Servern bei Hetzner — eure Mandantendaten bleiben in der EU.",
       "cta": "Liga starten.",
       "secondary": "So läuft ein Spieltag",
@@ -65,37 +67,60 @@
     "moments": {
       "eyebrow": "DER SPIELTAG",
       "title": "Vom Saisonstart bis zum Abpfiff.",
-      "intro": "Wettbewerb, Spieltag und Veröffentlichung greifen ineinander — für die Menschen, die den Spielbetrieb möglich machen.",
+      "intro": "Keine Funktionsliste, sondern ein Ablauf, den jede Liga kennt — von der Saisonplanung bis zum Montag danach.",
       "items": [
         {
-          "tag": "VOR DER SAISON",
-          "title": "Wettbewerb planen.",
-          "body": "Der Gameday Designer unterstützt die Anlage und Veröffentlichung von Spielplänen und Turnierformaten.",
+          "time": "VOR DER SAISON",
+          "who": "Liga-Admin",
+          "title": "Die Saison steht.",
+          "body": "Ligen, Teams und Spieltage im Gameday Designer anlegen und als Vorlage speichern. Spielpläne und Turnierformate veröffentlichen — ohne Excel.",
+          "outcome": "Weniger Einrichtung. Mehr Saison.",
           "artifact": "GAMEDAY DESIGNER",
           "type": "bracket"
         },
         {
-          "tag": "VOR DEM ANPFIFF",
-          "title": "Pässe im Blick.",
-          "body": "Passcheck zeigt die für den Spieltag relevanten Informationen zu Kadern, Pässen und Transfers.",
+          "time": "08:00",
+          "who": "Teammanager",
+          "title": "Der Kader ist bereit.",
+          "body": "Passcheck zeigt, wer spielen darf: Kader, Pässe und offene Transfers stehen dort, wo ihr sie vor dem Anpfiff braucht.",
+          "outcome": "Keine Diskussion am Feld.",
           "artifact": "PASSCHECK",
           "type": "checks"
         },
         {
-          "tag": "AM FELD",
-          "title": "Ergebnisse erfassen.",
-          "body": "Die Scorecard v2 begleitet die Spielleitung bei der Ergebniserfassung. Sie befindet sich in der Beta.",
+          "time": "10:00",
+          "who": "Offizielle",
+          "title": "Ein Fingertipp. Der Spielzug steht.",
+          "body": "Die Scorecard v2 führt am Handy durch Pass, Run und Sack. Sie befindet sich in der Beta.",
+          "outcome": "Live erfassen, ohne Zettel.",
           "artifact": "SCORECARD V2 · BETA",
           "type": "score"
         },
         {
-          "tag": "NACH DEM SPIEL",
-          "title": "Spielstand sichtbar machen.",
-          "body": "Liveticker, Tabellen und Offiziellen-Informationen bringen Wettbewerb und Spieltag nach außen.",
+          "time": "13:30",
+          "who": "Spielleitung",
+          "title": "Die Tabelle rechnet sich selbst.",
+          "body": "Jedes Ergebnis fließt in Tabelle und Offiziellen-Informationen.",
+          "outcome": "Was am Feld steht, steht in der Tabelle.",
           "artifact": "LIVETICKER · BEISPIEL",
           "type": "table"
+        },
+        {
+          "time": "16:00",
+          "who": "Fans & Medien",
+          "title": "Der Spieltag ist schon online.",
+          "body": "Liveticker, Spielplan, Ergebnisse und Tabellen als Widget auf der Vereinsseite oder über die offene API. Der Liveticker braucht kein Konto.",
+          "outcome": "Sichtbar, bevor der Bus fährt.",
+          "artifact": "WIDGET",
+          "type": "widget"
         }
-      ]
+      ],
+      "widget": {
+        "ticker": "Live-Ticker",
+        "table": "Tabelle",
+        "schedule": "Spielplan",
+        "foot": "Per iframe auf eurer Seite"
+      }
     },
     "roles": {
       "eyebrow": "FÜR WEN",
@@ -140,6 +165,11 @@
       "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
       "codeNote": "Beispiel für den iframe-Code aus dem Widget-Generator."
     },
+    "band": {
+      "eyebrow": "UNSER LEITSATZ",
+      "quote": "Am Ende zählt nicht, wie viele Tools ihr habt. Sondern ob am Sonntag jemand den Spielstand findet.",
+      "accent": "jemand den Spielstand findet."
+    },
     "beforeAfter": {
       "eyebrow": "VORHER · MIT LEAGUESPHERE",
       "title": "Weniger Nachtragen. Mehr Spieltag.",
@@ -168,6 +198,26 @@
         "Keine Weitergabe an Dritte"
       ],
       "link": "Mehr zu Sicherheit & Hosting"
+    },
+    "reference": {
+      "eyebrow": "REFERENZ",
+      "title": "Mit Liga-Admins gebaut. Nicht am Schreibtisch.",
+      "accent": "Nicht am Schreibtisch.",
+      "body": "LeagueSphere ist im Spielbetrieb der DFFL entstanden. Neue Funktionen müssen sich dort am Spieltag bewähren.",
+      "stats": [
+        {
+          "value": "DFFL",
+          "label": "Erste Liga"
+        },
+        {
+          "value": "DFFL2",
+          "label": "Zweite Liga"
+        },
+        {
+          "value": "Jugend",
+          "label": "U13 & U15"
+        }
+      ]
     },
     "pricing": {
       "eyebrow": "PREISE · UMFANG",
@@ -224,7 +274,24 @@
       "title": "Euer Code. Eure Daten. Unser Betrieb.",
       "body": "Wir hosten LeagueSphere in der EU bei Hetzner. Der Code ist AGPL-3.0, die Daten bleiben eure. Wenn ihr wollt, könnt ihr jederzeit selbst übernehmen.",
       "license": "AGPL-3.0",
-      "link": "Zum Open-Source-Angebot"
+      "link": "Zum Open-Source-Angebot",
+      "cards": [
+        {
+          "tag": "LIZENZ",
+          "title": "AGPL-3.0",
+          "body": "Selbst hosten, prüfen, verändern. Der Code bleibt offen."
+        },
+        {
+          "tag": "VERTRAUEN",
+          "title": "EU-Hosting & AVV",
+          "body": "EU-Server bei Hetzner, AVV mit Hetzner, keine zusätzlichen Subunternehmer."
+        },
+        {
+          "tag": "DATEN",
+          "title": "Offene API",
+          "body": "Öffentliche Snapshot-API statt Insellösung."
+        }
+      ]
     }
   },
   "pages": {

@@ -8,11 +8,10 @@ const home = copy.home;
 const action = startPath(locale);
 
 const headings = {
-  hero: locale === 'de'
-    ? formatAccentHeading(home.hero.title, 'Feld.', { mark: true, breakAfter: 'Spieltag' })
-    : locale === 'nl'
-      ? formatAccentHeading(home.hero.title, 'veld.', { mark: true, breakAfter: 'wedstrijddag' })
-      : formatAccentHeading(home.hero.title, 'field.', { mark: true, breakAfter: 'matchday' }),
+  hero: formatAccentHeading(home.hero.title, home.hero.accent, {
+    mark: true,
+    breakAfter: locale === 'de' ? 'Spieltag' : locale === 'nl' ? 'wedstrijddag' : 'matchday',
+  }),
   moments: locale === 'de'
     ? formatAccentHeading(home.moments.title, 'bis zum Abpfiff.', { breakAfter: 'Saisonstart' })
     : locale === 'nl'
@@ -28,11 +27,7 @@ const headings = {
     : locale === 'nl'
       ? formatAccentHeading(home.live.title, 'wordt zichtbaar.')
       : formatAccentHeading(home.live.title, 'can be seen.'),
-  band: locale === 'de'
-    ? formatAccentHeading(copy.pages.live.title, 'nach draußen.')
-    : locale === 'nl'
-      ? formatAccentHeading(copy.pages.live.title, 'naar buiten.')
-      : formatAccentHeading(copy.pages.live.title, 'out in the open.'),
+  band: formatAccentHeading(home.band.quote, home.band.accent),
   beforeAfter: locale === 'de'
     ? formatAccentHeading(home.beforeAfter.title, 'Mehr Spieltag.')
     : locale === 'nl'
@@ -43,6 +38,7 @@ const headings = {
     : locale === 'nl'
       ? formatAccentHeading(home.managed.title, 'Bij Hetzner.')
       : formatAccentHeading(home.managed.title, 'At Hetzner.'),
+  reference: formatAccentHeading(home.reference.title, home.reference.accent),
   pricing: locale === 'de'
     ? formatAccentHeading(home.pricing.title, 'das zum Spielbetrieb passt.')
     : locale === 'nl'
@@ -176,13 +172,14 @@ const standingsRows = locale === 'de'
         <div class="moments-list">
           {home.moments.items.map((item, index) => (
             <article class="moment-row reveal">
-              <div class="act-time">{item.tag}</div>
+              <div class="act-time">{item.time}</div>
               <div class="act-marker" aria-hidden="true"><span>0{index + 1}</span></div>
               <div class="moment-copy">
-                <span class="act-time-mobile">{item.tag}</span>
-                <span class="who-chip">{item.artifact}</span>
+                <span class="act-time-mobile">{item.time}</span>
+                <span class="who-chip">{item.who}</span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
+                <p class="moment-outcome">{item.outcome}</p>
               </div>
               <div class={`moment-artifact artifact-${item.type}`} aria-label={item.artifact}>
                 <div class="artifact-title">
@@ -265,6 +262,23 @@ const standingsRows = locale === 'de'
                     <div class="artifact-foot">
                       <span>{locale === 'de' ? 'TABELLE · TICKER · API' : locale === 'nl' ? 'STAND · TICKER · API' : 'STANDINGS · TICKER · API'}</span>
                       <span>{locale === 'de' ? 'BEISPIEL' : locale === 'nl' ? 'VOORBEELD' : 'SAMPLE'}</span>
+                    </div>
+                  </>
+                )}
+                {item.type === 'widget' && (
+                  <>
+                    <div class="widget-top">
+                      <span class="live-tag">{locale === 'de' ? 'BEISPIEL' : locale === 'nl' ? 'VOORBEELD' : 'SAMPLE'}</span>
+                      <span>AMS 12 – 06 FLE</span>
+                    </div>
+                    <ul class="widget-rows">
+                      <li><span>{home.moments.widget.ticker}</span><span aria-hidden="true">→</span></li>
+                      <li><span>{home.moments.widget.table}</span><span aria-hidden="true">→</span></li>
+                      <li><span>{home.moments.widget.schedule}</span><span aria-hidden="true">→</span></li>
+                    </ul>
+                    <div class="artifact-foot">
+                      <span>{home.moments.widget.foot}</span>
+                      <span class="chip-lime">IFRAME</span>
                     </div>
                   </>
                 )}
@@ -373,7 +387,7 @@ const standingsRows = locale === 'de'
           <img src="/images/quote-band.webp" alt={locale === 'de' ? 'Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel' : locale === 'nl' ? 'Flag football-wedstrijd met zichtbare vlaggen aan de riem' : 'Flag football game with visible flag belts'} loading="lazy" width="1600" height="960" />
         </picture>
         <div class="container band-copy reveal">
-          <p class="eyebrow">{home.moments.eyebrow}</p>
+          <p class="eyebrow">{home.band.eyebrow}</p>
           <blockquote set:html={headings.band} />
         </div>
         <span class="band-credit">{locale === 'de' ? 'Foto: Chris Kämpfe · mit freundlicher Genehmigung' : locale === 'nl' ? 'Foto: Chris Kämpfe · met toestemming' : 'Photo: Chris Kämpfe · used with permission'}</span>
@@ -410,6 +424,21 @@ const standingsRows = locale === 'de'
           <span class="managed-mark">LS / EU</span>
           <ul>{home.managed.facts.map((fact) => <li><span aria-hidden="true">✓</span>{fact}</li>)}</ul>
           <a class="dark-link" href={pathFor(locale, 'security')}>{home.managed.link}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reference-section">
+      <div class="container reference-grid">
+        <div class="reference-copy reveal">
+          <p class="eyebrow">{home.reference.eyebrow}</p>
+          <h2 set:html={headings.reference} />
+          <p class="section-intro">{home.reference.body}</p>
+        </div>
+        <div class="reference-stats reveal">
+          {home.reference.stats.map((stat) => (
+            <div class="reference-stat"><strong>{stat.value}</strong><span>{stat.label}</span></div>
+          ))}
         </div>
       </div>
     </section>
@@ -498,6 +527,17 @@ const standingsRows = locale === 'de'
           <strong>OPEN</strong>
           <span>{locale === 'de' ? 'Datenexport' : locale === 'nl' ? 'Data-export' : 'Data export'}</span>
         </div>
+      </div>
+      <div class="container open-cards reveal">
+        {home.openSource.cards.map((card) => (
+          <div class="open-card">
+            <span class="open-card-tag">{card.tag}</span>
+            <div>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   </main>

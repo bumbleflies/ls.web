@@ -42,6 +42,7 @@
       "live",
       "beforeAfter",
       "managed",
+      "reference",
       "pricing",
       "faq",
       "cta",
@@ -51,6 +52,7 @@
     "hero": {
       "eyebrow": "FLAG FOOTBALL · MATCHDAY OPERATIONS",
       "title": "The matchday belongs on the field.",
+      "accent": "on the field.",
       "subhead": "We host the platform. You focus on the game. On EU servers at Hetzner — your tenant data stays in the EU.",
       "cta": "Start your league.",
       "secondary": "How a matchday works",
@@ -65,37 +67,60 @@
     "moments": {
       "eyebrow": "THE MATCHDAY",
       "title": "From season planning to the final whistle.",
-      "intro": "Competition, matchday and publishing work together for the people who make league play happen.",
+      "intro": "Not a feature list — a day every league knows, from season planning to the Monday after.",
       "items": [
         {
-          "tag": "BEFORE THE SEASON",
-          "title": "Plan the competition.",
-          "body": "Gameday Designer supports creating and publishing schedules and tournament formats.",
+          "time": "BEFORE THE SEASON",
+          "who": "League admin",
+          "title": "The season is set.",
+          "body": "Create leagues, teams and matchdays in the Gameday Designer and save them as templates. Publish schedules and tournament formats — without Excel.",
+          "outcome": "Less setup. More season.",
           "artifact": "GAMEDAY DESIGNER",
           "type": "bracket"
         },
         {
-          "tag": "BEFORE KICKOFF",
-          "title": "Keep passes in view.",
-          "body": "Passcheck shows matchday-relevant information about rosters, passes and transfers.",
+          "time": "08:00",
+          "who": "Team manager",
+          "title": "The roster is ready.",
+          "body": "Passcheck shows who is eligible: rosters, passes and open transfers are where you need them before kickoff.",
+          "outcome": "No debate at the field.",
           "artifact": "PASSCHECK",
           "type": "checks"
         },
         {
-          "tag": "AT THE FIELD",
-          "title": "Record the result.",
-          "body": "Scorecard v2 supports officials as they record a result. It is in beta.",
+          "time": "10:00",
+          "who": "Officials",
+          "title": "One tap. The play is recorded.",
+          "body": "Scorecard v2 guides you through pass, run and sack on your phone. It is in beta.",
+          "outcome": "Go live without paper.",
           "artifact": "SCORECARD V2 · BETA",
           "type": "score"
         },
         {
-          "tag": "AFTER THE GAME",
-          "title": "Make the score visible.",
-          "body": "Live ticker, standings and officials bring competition and matchday information to the public.",
+          "time": "13:30",
+          "who": "Staff",
+          "title": "The table does the math.",
+          "body": "Every result flows into the standings and the officials' information.",
+          "outcome": "What happens on the field is in the table.",
           "artifact": "LIVE TICKER · SAMPLE",
           "type": "table"
+        },
+        {
+          "time": "16:00",
+          "who": "Fans & media",
+          "title": "The matchday is already online.",
+          "body": "Live ticker, schedule, results and standings as a widget on your club site or through the open API. The live ticker needs no account.",
+          "outcome": "Visible before the bus leaves.",
+          "artifact": "WIDGET",
+          "type": "widget"
         }
-      ]
+      ],
+      "widget": {
+        "ticker": "Live ticker",
+        "table": "Standings",
+        "schedule": "Schedule",
+        "foot": "An iframe on your site"
+      }
     },
     "roles": {
       "eyebrow": "WHO IT'S FOR",
@@ -140,6 +165,11 @@
       "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
       "codeNote": "Example iframe code produced by the widget generator."
     },
+    "band": {
+      "eyebrow": "OUR PRINCIPLE",
+      "quote": "In the end it doesn't matter how many tools you have. It matters whether someone can find the score on Sunday.",
+      "accent": "someone can find the score on Sunday."
+    },
     "beforeAfter": {
       "eyebrow": "BEFORE · WITH LEAGUESPHERE",
       "title": "Less catch-up. More matchday.",
@@ -168,6 +198,26 @@
         "No sharing with third parties"
       ],
       "link": "Hosting and security details"
+    },
+    "reference": {
+      "eyebrow": "REFERENCE",
+      "title": "Built with league admins. Not at a desk.",
+      "accent": "Not at a desk.",
+      "body": "LeagueSphere grew out of DFFL league play in Germany. New features have to prove themselves there on matchday.",
+      "stats": [
+        {
+          "value": "DFFL",
+          "label": "First league"
+        },
+        {
+          "value": "DFFL2",
+          "label": "Second league"
+        },
+        {
+          "value": "Youth",
+          "label": "U13 & U15"
+        }
+      ]
     },
     "pricing": {
       "eyebrow": "PRICING · SCOPE",
@@ -224,7 +274,24 @@
       "title": "Your code. Your data. Our operations.",
       "body": "We host LeagueSphere in the EU at Hetzner. The code is AGPL-3.0, and the data remains yours. If you choose, you can take over hosting at any time.",
       "license": "AGPL-3.0",
-      "link": "Open-source details"
+      "link": "Open-source details",
+      "cards": [
+        {
+          "tag": "LICENSE",
+          "title": "AGPL-3.0",
+          "body": "Self-host, inspect, change. The code stays open."
+        },
+        {
+          "tag": "TRUST",
+          "title": "EU hosting & AVV",
+          "body": "EU servers at Hetzner, AVV with Hetzner, no additional subprocessors."
+        },
+        {
+          "tag": "DATA",
+          "title": "Open API",
+          "body": "A public snapshot API, not an island."
+        }
+      ]
     }
   },
   "pages": {

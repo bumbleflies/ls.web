@@ -42,6 +42,7 @@
       "live",
       "beforeAfter",
       "managed",
+      "reference",
       "pricing",
       "faq",
       "cta",
@@ -51,6 +52,7 @@
     "hero": {
       "eyebrow": "FLAG FOOTBALL · WEDSTRIJDBEHEER",
       "title": "De wedstrijddag hoort op het veld.",
+      "accent": "op het veld.",
       "subhead": "Wij hosten het platform. Jullie richten je op het spel. Op EU-servers bij Hetzner — jullie tenantdata blijven in de EU.",
       "cta": "Start jullie competitie.",
       "secondary": "Zo verloopt een wedstrijddag",
@@ -65,37 +67,60 @@
     "moments": {
       "eyebrow": "DE WEDSTRIJDDAG",
       "title": "Van seizoensplanning tot het laatste fluitsignaal.",
-      "intro": "Competitie, wedstrijddag en publicatie sluiten op elkaar aan — voor iedereen die de competitie mogelijk maakt.",
+      "intro": "Geen functielijst, maar een dag die elke competitie kent — van seizoensplanning tot de maandag erna.",
       "items": [
         {
-          "tag": "VOOR HET SEIZOEN",
-          "title": "Plan de competitie.",
-          "body": "Gameday Designer ondersteunt het aanmaken en publiceren van speelschema's en toernooivormen.",
+          "time": "VOOR HET SEIZOEN",
+          "who": "Competitiebeheer",
+          "title": "Het seizoen staat.",
+          "body": "Competities, teams en wedstrijddagen aanmaken in de Gameday Designer en opslaan als template. Speelschema’s en toernooiformats publiceren — zonder Excel.",
+          "outcome": "Minder opzet. Meer seizoen.",
           "artifact": "GAMEDAY DESIGNER",
           "type": "bracket"
         },
         {
-          "tag": "VOOR DE AFTRAP",
-          "title": "Passen in beeld.",
-          "body": "Passcheck toont informatie over selecties, passen en transfers die relevant is voor de wedstrijddag.",
+          "time": "08:00",
+          "who": "Teammanager",
+          "title": "De selectie is klaar.",
+          "body": "Passcheck laat zien wie mag spelen: selectie, passen en openstaande transfers staan waar je ze vóór de aftrap nodig hebt.",
+          "outcome": "Geen discussie op het veld.",
           "artifact": "PASSCHECK",
           "type": "checks"
         },
         {
-          "tag": "OP HET VELD",
-          "title": "Leg de uitslag vast.",
-          "body": "Scorecard v2 ondersteunt officials bij het vastleggen van de uitslag. De functie bevindt zich in bèta.",
+          "time": "10:00",
+          "who": "Officials",
+          "title": "Eén tik. De play staat erin.",
+          "body": "Scorecard v2 leidt je op je telefoon door pass, run en sack. Hij zit nog in de bèta.",
+          "outcome": "Live vastleggen zonder papier.",
           "artifact": "SCORECARD V2 · BÈTA",
           "type": "score"
         },
         {
-          "tag": "NA DE WEDSTRIJD",
-          "title": "Maak de stand zichtbaar.",
-          "body": "Liveticker, standen en informatie over officials brengen de competitie en wedstrijddag naar buiten.",
+          "time": "13:30",
+          "who": "Wedstrijdleiding",
+          "title": "De stand rekent zichzelf uit.",
+          "body": "Elke uitslag komt in de stand en in de informatie voor officials.",
+          "outcome": "Wat op het veld gebeurt, staat in de stand.",
           "artifact": "LIVETICKER · VOORBEELD",
           "type": "table"
+        },
+        {
+          "time": "16:00",
+          "who": "Fans & media",
+          "title": "De wedstrijddag staat al online.",
+          "body": "Liveticker, speelschema, uitslagen en standen als widget op de clubsite of via de open API. De liveticker heeft geen account nodig.",
+          "outcome": "Zichtbaar voordat de bus vertrekt.",
+          "artifact": "WIDGET",
+          "type": "widget"
         }
-      ]
+      ],
+      "widget": {
+        "ticker": "Liveticker",
+        "table": "Stand",
+        "schedule": "Speelschema",
+        "foot": "Via iframe op jullie site"
+      }
     },
     "roles": {
       "eyebrow": "VOOR WIE",
@@ -140,6 +165,11 @@
       "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
       "codeNote": "Voorbeeld van iframe-code uit de widget-generator."
     },
+    "band": {
+      "eyebrow": "ONS PRINCIPE",
+      "quote": "Uiteindelijk maakt het niet uit hoeveel tools je hebt. Het maakt uit of iemand zondag de stand kan vinden.",
+      "accent": "iemand zondag de stand kan vinden."
+    },
     "beforeAfter": {
       "eyebrow": "VOORAF · MET LEAGUESPHERE",
       "title": "Minder bijwerken. Meer wedstrijddag.",
@@ -168,6 +198,26 @@
         "Geen doorgifte aan derden"
       ],
       "link": "Meer over beveiliging en hosting"
+    },
+    "reference": {
+      "eyebrow": "REFERENTIE",
+      "title": "Gebouwd met competitiebeheerders. Niet achter een bureau.",
+      "accent": "Niet achter een bureau.",
+      "body": "LeagueSphere is ontstaan in de DFFL-competitie in Duitsland. Nieuwe functies moeten zich daar op de wedstrijddag bewijzen.",
+      "stats": [
+        {
+          "value": "DFFL",
+          "label": "Eerste divisie"
+        },
+        {
+          "value": "DFFL2",
+          "label": "Tweede divisie"
+        },
+        {
+          "value": "Jeugd",
+          "label": "U13 & U15"
+        }
+      ]
     },
     "pricing": {
       "eyebrow": "PRIJZEN · OMVANG",
@@ -224,7 +274,24 @@
       "title": "Jullie code. Jullie data. Ons beheer.",
       "body": "Wij hosten LeagueSphere in de EU bij Hetzner. De code valt onder AGPL-3.0 en de data blijft van jullie. Als jullie willen, kunnen jullie het beheer op elk moment overnemen.",
       "license": "AGPL-3.0",
-      "link": "Meer over open source"
+      "link": "Meer over open source",
+      "cards": [
+        {
+          "tag": "LICENTIE",
+          "title": "AGPL-3.0",
+          "body": "Zelf hosten, inspecteren, aanpassen. De code blijft open."
+        },
+        {
+          "tag": "VERTROUWEN",
+          "title": "EU-hosting & AVV",
+          "body": "EU-servers bij Hetzner, AVV met Hetzner, geen extra subverwerkers."
+        },
+        {
+          "tag": "DATA",
+          "title": "Open API",
+          "body": "Een openbare snapshot-API in plaats van een eiland."
+        }
+      ]
     }
   },
   "pages": {

@@ -17,18 +17,29 @@ listed here, it may not be published.
 - DFFL / DFFL2 and real team codes may be named (the league data is public).
 - Roles per league (RBAC) may be stated as a capability, without a “next step”
   caveat.
+- DFFL as LeagueSphere's origin and proving ground: “im Spielbetrieb der DFFL
+  entstanden”, with DFFL, DFFL2 and Jugend U13 & U15 named (owner sign-off
+  2026-12-13).
+- Results update the table and are public quickly, as wording without a stated
+  time: “Die Tabelle rechnet sich selbst.”, “Sichtbar, bevor der Bus fährt.”
+  (owner sign-off 2026-12-13).
+- Gameday Designer templates: leagues, teams and matchdays can be saved as
+  templates (owner sign-off 2026-12-13).
+- An AVV with Hetzner exists and may be named (“EU-Hosting & AVV”, “AVV mit
+  Hetzner”) (owner sign-off 2026-12-13).
 
 ## Needs sign-off
 
-- The AVV wording and its reference on `/security/`.
+- The detailed AVV wording and its reference on `/security/` (naming the
+  Hetzner AVV is publishable).
 - Backup retention period.
 - Support window and response-time commitments.
 - Export workflow details.
 - AllUnited/DWF coexistence details beyond “runs alongside”.
-- Automatic propagation timing.
+- Automatic propagation timing as a stated time or SLA.
 - Dutch app localisation dates; the NL page must not imply the app is already
   Dutch.
-- Any league count or customer name.
+- Any league count or customer name other than the DFFL reference above.
 - The exact legal text on `/impressum/` and `/datenschutz/` and translations.
 - Photo permission is documented (Chris Kämpfe); KUG §22 player consent for advertising still to confirm.
 
