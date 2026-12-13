@@ -35,6 +35,10 @@ jobs:
         if: steps.release.outputs.prs_created == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          # Pass the PR JSON through the environment: release notes contain
+          # quotes (e.g. "co-founder's") that break inline shell quoting.
+          PR_JSON: ${{ steps.release.outputs.pr }}
+          REPO: ${{ github.repository }}
         run: |
-          pr_number="$(jq -r .number <<< '${{ steps.release.outputs.pr }}')"
-          gh pr merge --squash --auto "$pr_number" --repo ${{ github.repository }}
+          pr_number="$(jq -r .number <<< "$PR_JSON")"
+          gh pr merge --squash --auto "$pr_number" --repo "$REPO"
