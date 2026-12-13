@@ -198,10 +198,13 @@ button:focus-visible {
   width: 34px;
   height: 34px;
   flex: 0 0 34px;
-  --logo-ball: var(--lime);
-  --logo-lace: var(--forest-deep);
-  --logo-swoosh: var(--orange);
-  --logo-trail: var(--forest-deep);
+}
+
+.brand-wordmark {
+  display: block;
+  width: auto;
+  height: 27px;
+  flex: 0 1 auto;
 }
 
 .primary-nav {
@@ -2168,10 +2171,13 @@ h2 em {
 }
 
 .site-footer .brand-mark {
-  --logo-ball: var(--lime);
-  --logo-lace: var(--forest-deep);
-  --logo-swoosh: var(--orange);
-  --logo-trail: var(--lime);
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+
+.site-footer .brand-wordmark {
+  height: 26px;
 }
 
 .footer-brand p {
@@ -2731,6 +2737,10 @@ h2 em {
     width: 28px;
     height: 28px;
     flex-basis: 28px;
+  }
+
+  .brand-wordmark {
+    height: 23px;
   }
 
   .language-switch a {
