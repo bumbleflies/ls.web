@@ -38,6 +38,7 @@ const headings = {
     : locale === 'nl'
       ? formatAccentHeading(home.managed.title, 'Bij Hetzner.')
       : formatAccentHeading(home.managed.title, 'At Hetzner.'),
+  reference: formatAccentHeading(home.reference.title, home.reference.accent),
   pricing: locale === 'de'
     ? formatAccentHeading(home.pricing.title, 'das zum Spielbetrieb passt.')
     : locale === 'nl'
@@ -427,6 +428,21 @@ const standingsRows = locale === 'de'
       </div>
     </section>
 
+    <section class="section reference-section">
+      <div class="container reference-grid">
+        <div class="reference-copy reveal">
+          <p class="eyebrow">{home.reference.eyebrow}</p>
+          <h2 set:html={headings.reference} />
+          <p class="section-intro">{home.reference.body}</p>
+        </div>
+        <div class="reference-stats reveal">
+          {home.reference.stats.map((stat) => (
+            <div class="reference-stat"><strong>{stat.value}</strong><span>{stat.label}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section class="section pricing-section">
       <div class="container">
         <header class="section-heading reveal">
@@ -511,6 +527,17 @@ const standingsRows = locale === 'de'
           <strong>OPEN</strong>
           <span>{locale === 'de' ? 'Datenexport' : locale === 'nl' ? 'Data-export' : 'Data export'}</span>
         </div>
+      </div>
+      <div class="container open-cards reveal">
+        {home.openSource.cards.map((card) => (
+          <div class="open-card">
+            <span class="open-card-tag">{card.tag}</span>
+            <div>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   </main>

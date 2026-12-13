@@ -42,6 +42,7 @@
       "live",
       "beforeAfter",
       "managed",
+      "reference",
       "pricing",
       "faq",
       "cta",
@@ -198,6 +199,26 @@
       ],
       "link": "Mehr zu Sicherheit & Hosting"
     },
+    "reference": {
+      "eyebrow": "REFERENZ",
+      "title": "Mit Liga-Admins gebaut. Nicht am Schreibtisch.",
+      "accent": "Nicht am Schreibtisch.",
+      "body": "LeagueSphere ist im Spielbetrieb der DFFL entstanden. Neue Funktionen müssen sich dort am Spieltag bewähren.",
+      "stats": [
+        {
+          "value": "DFFL",
+          "label": "Erste Liga"
+        },
+        {
+          "value": "DFFL2",
+          "label": "Zweite Liga"
+        },
+        {
+          "value": "Jugend",
+          "label": "U13 & U15"
+        }
+      ]
+    },
     "pricing": {
       "eyebrow": "PREISE · UMFANG",
       "title": "Ein Modell, das zum Spielbetrieb passt.",
@@ -253,7 +274,24 @@
       "title": "Euer Code. Eure Daten. Unser Betrieb.",
       "body": "Wir hosten LeagueSphere in der EU bei Hetzner. Der Code ist AGPL-3.0, die Daten bleiben eure. Wenn ihr wollt, könnt ihr jederzeit selbst übernehmen.",
       "license": "AGPL-3.0",
-      "link": "Zum Open-Source-Angebot"
+      "link": "Zum Open-Source-Angebot",
+      "cards": [
+        {
+          "tag": "LIZENZ",
+          "title": "AGPL-3.0",
+          "body": "Selbst hosten, prüfen, verändern. Der Code bleibt offen."
+        },
+        {
+          "tag": "VERTRAUEN",
+          "title": "EU-Hosting & AVV",
+          "body": "EU-Server bei Hetzner, AVV mit Hetzner, keine zusätzlichen Subunternehmer."
+        },
+        {
+          "tag": "DATEN",
+          "title": "Offene API",
+          "body": "Öffentliche Snapshot-API statt Insellösung."
+        }
+      ]
     }
   },
   "pages": {

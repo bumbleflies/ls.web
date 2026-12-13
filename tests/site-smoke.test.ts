@@ -17,7 +17,7 @@ describe('LeagueSphere site requirements', () => {
     expect(home.home.proof.join(' · ')).toBe('DFFL · Live · EU-Hosting');
     expect(home.home.sections).toEqual([
       'hero', 'proof', 'moments', 'roles', 'live', 'beforeAfter', 'managed',
-      'pricing', 'faq', 'cta', 'openSource',
+      'reference', 'pricing', 'faq', 'cta', 'openSource',
     ]);
   });
 
@@ -80,5 +80,18 @@ describe('LeagueSphere site requirements', () => {
     expect(home).toContain('quote-band.webp');
     expect(home).toContain('home.band.quote');
     expect(home).not.toContain('copy.pages.live.title');
+  });
+
+  it('shows three open-source cards', () => {
+    for (const locale of ['de', 'en', 'nl']) {
+      expect(JSON.parse(read(`src/i18n/${locale}.json`)).home.openSource.cards, locale).toHaveLength(3);
+    }
+  });
+
+  it('names the leagues, not counts', () => {
+    const { stats } = JSON.parse(read('src/i18n/de.json')).home.reference;
+    expect(stats.map((stat: { value: string }) => stat.value)).toEqual(['DFFL', 'DFFL2', 'Jugend']);
+    for (const stat of stats) expect(stat.value).not.toMatch(/^\d/);
+    expect(read('src/components/HomePage.astro')).toContain('reference-section');
   });
 });
