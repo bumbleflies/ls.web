@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.4.0...ls.web-v1.4.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* give the ball mark more contrast in the header ([#16](https://github.com/bumbleflies/ls.web/issues/16)) ([8c80efb](https://github.com/bumbleflies/ls.web/commit/8c80efbc00b9ee8f1631940a540a0c4ac8ccbf84))
+
 ## [1.4.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.3.0...ls.web-v1.4.0) (2026-12-13)
 
 
