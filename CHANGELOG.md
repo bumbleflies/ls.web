@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.5.1...ls.web-v1.5.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* match the lockup and app-icon logo colours ([#22](https://github.com/bumbleflies/ls.web/issues/22)) ([ac8fce2](https://github.com/bumbleflies/ls.web/commit/ac8fce2376eebb808001a01f17add793a98a6fcf))
+
 ## [1.5.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.5.0...ls.web-v1.5.1) (2026-12-13)
 
 
