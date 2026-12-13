@@ -1,32 +1,36 @@
 # Photo provenance
 
-Both images are public domain (U.S. Air Force). Public domain covers copyright
-only; it does not settle personality rights or endorsement.
+Photographs by **Chris Kämpfe** (co-founder), used with permission on
+leaguesphere.eu. The permission was granted by the photographer on 2026-12-13;
+it covers copyright for the site use.
+
+- Album: https://www.flickr.com/photos/kaempfe-ch/albums/72157631650981926/
+- Album description: German national flag football team and Augsburg Raptors.
 
 ## Hero
 
-- File: `50th OSS earns flag football champion title (4864167).jpg`
-- Source: https://commons.wikimedia.org/wiki/File:50th_OSS_earns_flag_football_champion_title_(4864167).jpg
-- Author: U.S. Air Force photo by Dennis Rogers
-- Taken: 2018-10-24
-- Licence: Public domain
+- Flickr photo: `8036227848` ("Receiver")
+- Source: https://www.flickr.com/photos/kaempfe-ch/8036227848/in/album-72157631650981926
+- Author: Chris Kämpfe
+- File: `design-reference/photos/hero.jpg`
+- Derivatives: `public/images/hero.avif`, `public/images/hero.webp`
+- Crop: bottom 106 px removed (watermark), 1600 × 960
 
 ## Quote band
 
-- File: `U S Soldiers and Airmen compete during flag football game (9999413).jpg`
-- Source: https://commons.wikimedia.org/wiki/File:U_S_Soldiers_and_Airmen_compete_during_flag_football_game_(9999413).jpg
-- Author: U.S. Air Force photo by Airman 1st Class Gerald Ligeralde
-- Taken: 2026-09-25
-- Licence: Public domain
+- Flickr photo: `8036246530` ("Blitz")
+- Source: https://www.flickr.com/photos/kaempfe-ch/8036246530/in/album-72157631650981926
+- Author: Chris Kämpfe
+- File: `design-reference/photos/quote-band.jpg`
+- Derivatives: `public/images/quote-band.avif`, `public/images/quote-band.webp`
+- Crop: bottom 106 px removed (watermark), 1600 × 960
 
-## Open legal question
+## Remaining rights note
 
-- **KUG §22:** recognisable players generally need consent for use in
-  advertising. Public domain does not supply that consent.
-- **DoD endorsement:** U.S. military imagery must not suggest endorsement by the
-  Department of Defense.
-
-These images are acceptable for a concept mock. Before launch they must be
-cleared in legal review, or replaced with licensed/consented photography (for
-example from a DFFL club photographer). Do not ship them as final without that
-decision.
+- Copyright is cleared by the photographer's permission.
+- **KUG §22:** the players are recognisable. Using the images in advertising can
+  still require their consent, even with the photographer's permission. Confirm
+  with the German national team / Augsburg Raptors, or treat the use as
+  editorial until confirmed.
+- The earlier U.S. Air Force images were removed; the DoD endorsement issue no
+  longer applies.
