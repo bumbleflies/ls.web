@@ -50,4 +50,13 @@ describe('LeagueSphere site requirements', () => {
     expect(header).not.toContain('"LeagueSphere — {copy.common.home}"');
     expect(header).toContain('aria-label={`LeagueSphere — ${copy.common.home}`}');
   });
+
+  it('highlights the whole accent in the hero', () => {
+    for (const locale of ['de', 'en', 'nl']) {
+      const { hero } = JSON.parse(read(`src/i18n/${locale}.json`)).home;
+      expect(hero.title.endsWith(hero.accent), locale).toBe(true);
+    }
+    expect(JSON.parse(read('src/i18n/de.json')).home.hero.accent).toBe('aufs Feld.');
+    expect(read('src/components/HomePage.astro')).toContain('home.hero.accent');
+  });
 });

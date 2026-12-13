@@ -51,6 +51,7 @@
     "hero": {
       "eyebrow": "FLAG FOOTBALL · MATCHDAY OPERATIONS",
       "title": "The matchday belongs on the field.",
+      "accent": "on the field.",
       "subhead": "We host the platform. You focus on the game. On EU servers at Hetzner — your tenant data stays in the EU.",
       "cta": "Start your league.",
       "secondary": "How a matchday works",

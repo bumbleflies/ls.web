@@ -8,11 +8,10 @@ const home = copy.home;
 const action = startPath(locale);
 
 const headings = {
-  hero: locale === 'de'
-    ? formatAccentHeading(home.hero.title, 'Feld.', { mark: true, breakAfter: 'Spieltag' })
-    : locale === 'nl'
-      ? formatAccentHeading(home.hero.title, 'veld.', { mark: true, breakAfter: 'wedstrijddag' })
-      : formatAccentHeading(home.hero.title, 'field.', { mark: true, breakAfter: 'matchday' }),
+  hero: formatAccentHeading(home.hero.title, home.hero.accent, {
+    mark: true,
+    breakAfter: locale === 'de' ? 'Spieltag' : locale === 'nl' ? 'wedstrijddag' : 'matchday',
+  }),
   moments: locale === 'de'
     ? formatAccentHeading(home.moments.title, 'bis zum Abpfiff.', { breakAfter: 'Saisonstart' })
     : locale === 'nl'
