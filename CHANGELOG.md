@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.4](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.3...ls.web-v1.6.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* generalize the pilot page copy ([#36](https://github.com/bumbleflies/ls.web/issues/36)) ([32d2837](https://github.com/bumbleflies/ls.web/commit/32d28375e2fe2ad1c81508c9730233bdbcbafd1d))
+
 ## [1.6.3](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.2...ls.web-v1.6.3) (2026-12-13)
 
 
