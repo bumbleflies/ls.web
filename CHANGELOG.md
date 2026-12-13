@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.4.1...ls.web-v1.5.0) (2026-12-13)
+
+
+### Features
+
+* use the logo mark and wordmark as SVG files ([#18](https://github.com/bumbleflies/ls.web/issues/18)) ([72fdce8](https://github.com/bumbleflies/ls.web/commit/72fdce898b950a5e5700ed975477632fcc42dc3d))
+
 ## [1.4.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.4.0...ls.web-v1.4.1) (2026-12-13)
 
 
