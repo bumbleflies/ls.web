@@ -91,7 +91,7 @@
           "time": "10:00",
           "who": "Officials",
           "title": "Eén tik. De play staat erin.",
-          "body": "Scorecard v2 leidt je op je telefoon door pass, run en sack — met ongedaan maken. Hij zit nog in de bèta.",
+          "body": "Scorecard v2 leidt je op je telefoon door pass, run en sack. Hij zit nog in de bèta.",
           "outcome": "Live vastleggen zonder papier.",
           "artifact": "SCORECARD V2 · BÈTA",
           "type": "score"
@@ -109,7 +109,7 @@
           "time": "16:00",
           "who": "Fans & media",
           "title": "De wedstrijddag staat al online.",
-          "body": "Liveticker, speelschema, uitslagen en standen als widget op de clubsite of via de open API. Zonder login, zonder reload.",
+          "body": "Liveticker, speelschema, uitslagen en standen als widget op de clubsite of via de open API. De liveticker heeft geen account nodig.",
           "outcome": "Zichtbaar voordat de bus vertrekt.",
           "artifact": "WIDGET",
           "type": "widget"

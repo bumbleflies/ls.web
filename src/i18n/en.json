@@ -91,7 +91,7 @@
           "time": "10:00",
           "who": "Officials",
           "title": "One tap. The play is recorded.",
-          "body": "Scorecard v2 guides you through pass, run and sack on your phone — with undo. It is in beta.",
+          "body": "Scorecard v2 guides you through pass, run and sack on your phone. It is in beta.",
           "outcome": "Go live without paper.",
           "artifact": "SCORECARD V2 · BETA",
           "type": "score"
@@ -109,7 +109,7 @@
           "time": "16:00",
           "who": "Fans & media",
           "title": "The matchday is already online.",
-          "body": "Live ticker, schedule, results and standings as a widget on your club site or through the open API. No login, no reload.",
+          "body": "Live ticker, schedule, results and standings as a widget on your club site or through the open API. The live ticker needs no account.",
           "outcome": "Visible before the bus leaves.",
           "artifact": "WIDGET",
           "type": "widget"

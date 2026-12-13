@@ -44,4 +44,12 @@ disabled: no horizontal overflow, all new sections visible without JS.
 ## Open points
 
 - Owner sign-off on the reworded mock lines (see the plan's copy table).
+- Owner sign-off, kept from the mock as chosen but not in `docs/claims.md`:
+  - the reference section presents DFFL as where LeagueSphere grew up and
+    names “Jugend U13 & U15” (customer names need sign-off);
+  - “Die Tabelle rechnet sich selbst.” and “16:00 … Sichtbar, bevor der Bus
+    fährt.” read as automatic, timely propagation (timing needs sign-off);
+  - “als Vorlage speichern” (templates; already shown in the live artifact).
+- Removed after review: “mit Rückgängig” (undo) and “ohne Reload” — not in the
+  ledger; `tests/claims.test.ts` now guards both.
 - EN/NL open-source card 2 uses “AVV”, matching the hosting section.

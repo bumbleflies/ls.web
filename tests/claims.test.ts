@@ -12,6 +12,8 @@ const excluded = [
   /Schweizer System|Swiss system|Zwitsers systeem/i,
   /Trikotnummer|jersey number|rugnummer/i,
   /Vorsaison|last season|vorig seizoen/i,
+  /Rückgängig|with undo|ongedaan/i,
+  /Reload/i,
 ];
 
 describe('claim ledger', () => {
