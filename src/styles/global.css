@@ -195,11 +195,11 @@ button:focus-visible {
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  --logo-ball: var(--forest-deep);
-  --logo-lace: var(--paper-light);
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  --logo-ball: var(--lime);
+  --logo-lace: var(--forest-deep);
   --logo-swoosh: var(--orange);
   --logo-trail: var(--forest-deep);
 }
@@ -2728,9 +2728,9 @@ h2 em {
   }
 
   .brand-mark {
-    width: 25px;
-    height: 25px;
-    flex-basis: 25px;
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
   }
 
   .language-switch a {
