@@ -1,0 +1,15 @@
+# Changelog
+
+## [1.1.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.0.0...ls.web-v1.1.0) (2026-12-13)
+
+
+### Features
+
+* add Traefik deploy bundle for leaguesphere.eu ([e8d1a97](https://github.com/bumbleflies/ls.web/commit/e8d1a975d069dcc3ed6082712b3363d0c1e621e5))
+* localized LeagueSphere marketing site ([#2](https://github.com/bumbleflies/ls.web/issues/2)) ([2bae6ab](https://github.com/bumbleflies/ls.web/commit/2bae6abde3b5b6b983c67c1c9ad996ed3a21d192))
+
+
+### Bug Fixes
+
+* match marketing site design to the concept mock ([#4](https://github.com/bumbleflies/ls.web/issues/4)) ([ad3bb31](https://github.com/bumbleflies/ls.web/commit/ad3bb31af0ef61cd62454b3f8cb1e7fbb9171aa1))
+* use bumbleflies imprint and complete privacy details ([#3](https://github.com/bumbleflies/ls.web/issues/3)) ([30be576](https://github.com/bumbleflies/ls.web/commit/30be576486090a0e6b916be69b14726dd5ec6ec2))
