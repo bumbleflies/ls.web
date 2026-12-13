@@ -48,3 +48,11 @@ tests/              Vitest smoke and i18n parity tests
 Branch `master`; PRs required. CI builds and pushes `bumblecode/ls.web`; the
 runtime is nginx serving `dist/` with `/health`. The container is deployed from
 `servyy-container` under the service directory `leaguesphere-web`.
+
+## Releases
+
+Conventional commits on `master` drive release-please:
+`.github/workflows/release-please.yml`, `release-please-config.json`,
+`.release-please-manifest.json`. It opens and auto-merges a release PR, then
+tags `ls.web-vX.Y.Z`. The tag runs the normal CI and publishes the versioned
+image tag. Do not tag releases by hand.
