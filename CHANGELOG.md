@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.2...ls.web-v1.6.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* put the current lockup on the OG cards ([#33](https://github.com/bumbleflies/ls.web/issues/33)) ([fd741a9](https://github.com/bumbleflies/ls.web/commit/fd741a9a07359c011b744a17c0c6e834d904600a))
+
 ## [1.6.2](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.1...ls.web-v1.6.2) (2026-12-13)
 
 
