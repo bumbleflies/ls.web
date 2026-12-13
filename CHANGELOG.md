@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.1...ls.web-v1.6.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* complete OG metadata and agent discovery files ([#31](https://github.com/bumbleflies/ls.web/issues/31)) ([ebb2c66](https://github.com/bumbleflies/ls.web/commit/ebb2c66dc8e4cae330c85c49709efe1d9bef7f8c))
+
 ## [1.6.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.6.0...ls.web-v1.6.1) (2026-12-13)
 
 
