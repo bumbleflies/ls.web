@@ -2,3 +2,5 @@ Contact: mailto:leaguesphere@bumbleflies.de
 Canonical: https://leaguesphere.eu/.well-known/security.txt
 Preferred-Languages: de, en, nl
 Policy: https://leaguesphere.eu/de/security/
+
+Expires: 2027-12-31T23:59:59Z

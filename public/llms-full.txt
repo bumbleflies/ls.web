@@ -2,35 +2,64 @@
 
 ## Positioning
 
-LeagueSphere is a matchday and competition layer for flag football, covering competition, matchday and publishing. It is not a club administration suite. Its public website is available in German, English and Dutch.
+LeagueSphere is the managed matchday and competition layer for flag football, covering competition, matchday and publishing. It is not a club administration suite. The public website is available in German, English and Dutch.
 
 ## Managed service
 
-LeagueSphere is hosted by its operator on EU servers at Hetzner. No data is processed outside the EU. Hetzner is the hosting processor. There are no additional subprocessors processing tenant data. Backups are held at Hetzner in the EU. The contact mailbox is hosted in the EU. Security and AVV details: https://leaguesphere.eu/de/security/.
+LeagueSphere is hosted by its operator on EU servers at Hetzner. Tenant data stays in the EU. Hetzner is the hosting processor under an AVV (Art. 28 GDPR); the technical and organisational measures are part of the agreement. Backups are held at Hetzner in the EU. There are no additional subprocessors processing tenant data.
+
+Contact requests are sent through the website form or email and are processed via **Google Workspace (Gmail)**; contact data can therefore be processed outside the EU. This is disclosed separately from the tenant-data claim.
 
 ## Product capabilities
 
-Publishable product areas include Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, a widget provided as an iframe, and a public snapshot API. Roles can be defined per league. A pilot can run alongside existing systems; integration specifics must be agreed for each pilot.
+- Competition: seasons, leagues, gamedays, Gameday Designer, schedules, cup and Swiss formats, configurable tables and tie-breakers.
+- Matchday: Passcheck, rosters, transfers, Scorecard v2 (beta), officials self-service, licence checks and live status.
+- Publishing: Liveticker, iframe widget, public snapshot API and share links.
+- Roles can be defined per league. A pilot can run alongside existing systems; integration details are agreed per pilot.
+- In progress: Scorecard v2 (beta), roles per league, Dutch app localisation.
 
 ## Pricing model
 
-The managed League package is modelled per team / season and per team / matchday. No public numeric prices are listed. Federation and pilot scope is discussed. Self-hosting under AGPL-3.0 is available as an alternative, not the primary offer.
+The managed League package is modelled per team / season and per team / matchday. No public numeric prices are listed. Federation and pilot scope is agreed individually. Self-hosting under AGPL-3.0 is available as an alternative, not the primary offer. The league usually signs; sometimes the federation; rarely a single team.
 
 ## Open source and data
 
-LeagueSphere is licensed under AGPL-3.0 and can be self-hosted. The data belongs to the league/customer; managed hosting includes data export. For detailed export workflow and terms, contact the operator.
+LeagueSphere is licensed under AGPL-3.0 and can be self-hosted. Customer data belongs to the league/customer; managed hosting includes data export. Export workflow and contract terms are agreed with the operator.
 
 ## Contact
 
-Email: leaguesphere@bumbleflies.de. Contact calls to action open a prefilled email; this website does not submit a form.
+Email: leaguesphere@bumbleflies.de. The website also has a start form at https://leaguesphere.eu/de/start/ (EN: /en/start/, NL: /nl/start/). The form sends through Gmail SMTP to the group inbox and does not store submissions on the website.
 
 ## Pages
 
 - German home: https://leaguesphere.eu/
 - English home: https://leaguesphere.eu/en/
 - Dutch home: https://leaguesphere.eu/nl/
-- German security: https://leaguesphere.eu/de/security/
-- German hosting: https://leaguesphere.eu/de/hosting/
-- German legal draft: https://leaguesphere.eu/impressum/ and https://leaguesphere.eu/datenschutz/
+- For leagues: https://leaguesphere.eu/de/for-leagues/
+- For clubs: https://leaguesphere.eu/de/for-clubs/
+- Live, widget and API: https://leaguesphere.eu/de/live/
+- Hosting and pricing: https://leaguesphere.eu/de/hosting/
+- Security: https://leaguesphere.eu/de/security/
+- Open source: https://leaguesphere.eu/de/open-source/
+- Start form: https://leaguesphere.eu/de/start/
+- Legal: https://leaguesphere.eu/impressum/ and https://leaguesphere.eu/datenschutz/
 
-Legal pages are drafts and must be reviewed by the owner before launch. Concept photography has an open rights gate and must be cleared or replaced before launch.
+## Public API
+
+The product exposes one public API, `/api/snapshot/`: anonymous, read-only JSON, cross-origin, ETag supported. It serves gamedays filtered by team, league, season, year or date, with opt-in `include=games,logs,teams,standings,live`. Schema version 1 changes additively only. Other `/api/` paths are internal.
+
+- https://leaguesphere.app/api/snapshot/
+- Dynamic data guide: https://leaguesphere.app/llms-dynamic.txt
+
+## Legal and imagery
+
+The legal pages are owner-reviewed; counsel review is recommended. The site uses photographs by Chris Kämpfe (co-founder) with permission; player personality rights under KUG §22 are noted for review.
+
+## Machine-readable
+
+- https://leaguesphere.eu/llms.txt
+- https://leaguesphere.eu/facts.json
+- https://leaguesphere.eu/agents.md
+- https://leaguesphere.eu/.well-known/security.txt
+- https://leaguesphere.eu/sitemap.xml
+- https://leaguesphere.eu/robots.txt (retrieval crawlers allowed; training-only crawlers blocked)

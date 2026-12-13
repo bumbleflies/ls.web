@@ -1,20 +1,45 @@
 # LeagueSphere
 
-> LeagueSphere is the matchday and competition layer for flag football.
+> LeagueSphere is the managed matchday and competition layer for flag football: competition, matchday and publishing. We host the platform on EU servers at Hetzner; tenant data stays in the EU. Contact requests are processed via Google Workspace (Gmail).
 
 - Website: https://leaguesphere.eu/
 - Product: https://leaguesphere.app/
-- Managed hosting: hosted by LeagueSphere on EU servers at Hetzner; no data outside the EU.
-- Product areas: competition, matchday and publishing; Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, widget and public snapshot API.
-- Open source: AGPL-3.0, self-hostable.
+- Public demo: https://demo.leaguesphere.app/
 - Contact: leaguesphere@bumbleflies.de
+- Start form: https://leaguesphere.eu/de/start/
 - Languages: German, English and Dutch.
 
-## Pages
+## Product
 
+- Competition: seasons, leagues, gamedays, Gameday Designer, tables and tie-breakers.
+- Matchday: Passcheck, rosters and transfers, Scorecard v2 (beta), officials, licence checks.
+- Publishing: Liveticker, iframe widget, public snapshot API and share links.
+- Managed hosting: Hetzner, EU; AVV under Art. 28 GDPR; backups in the EU; no additional subprocessors processing tenant data.
+- Open source: AGPL-3.0, self-hostable, data export included.
+
+## Site
+
+- [German home](https://leaguesphere.eu/)
+- [English home](https://leaguesphere.eu/en/)
+- [Dutch home](https://leaguesphere.eu/nl/)
 - [For leagues](https://leaguesphere.eu/de/for-leagues/)
 - [For clubs](https://leaguesphere.eu/de/for-clubs/)
 - [Live, widget and API](https://leaguesphere.eu/de/live/)
 - [Hosting and pricing model](https://leaguesphere.eu/de/hosting/)
 - [Security](https://leaguesphere.eu/de/security/)
 - [Open source](https://leaguesphere.eu/de/open-source/)
+- [Start a league](https://leaguesphere.eu/de/start/)
+- [Imprint](https://leaguesphere.eu/impressum/) · [Privacy](https://leaguesphere.eu/datenschutz/)
+
+## Machine-readable
+
+- [Full reference](https://leaguesphere.eu/llms-full.txt): extended page, product and data notes.
+- [Facts](https://leaguesphere.eu/facts.json): JSON facts and hosting details.
+- [Agent guide](https://leaguesphere.eu/agents.md): navigation for AI agents.
+- [Security contact](https://leaguesphere.eu/.well-known/security.txt)
+- [Sitemap](https://leaguesphere.eu/sitemap.xml)
+- [Public snapshot API](https://leaguesphere.app/api/snapshot/): anonymous, read-only JSON for gamedays, games, teams, standings and live scores.
+
+## Crawler policy
+
+Retrieval and search crawlers are welcome. Crawlers used primarily for model training are blocked; see https://leaguesphere.eu/robots.txt.
