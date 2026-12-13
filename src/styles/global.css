@@ -2490,9 +2490,15 @@ h2 em {
 /* League reference */
 .reference-grid {
   display: grid;
-  grid-template-columns: 1.2fr .8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
   align-items: center;
   gap: 60px;
+}
+
+.reference-copy h2 {
+  margin-bottom: 20px;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .reference-stats {
@@ -2509,7 +2515,7 @@ h2 em {
 .reference-stat strong {
   display: block;
   font-family: var(--display);
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(28px, 3.2vw, 44px);
   line-height: .9;
   letter-spacing: -.05em;
 }
@@ -2685,7 +2691,7 @@ h2 em {
   .faq-grid,
   .open-grid,
   .reference-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
