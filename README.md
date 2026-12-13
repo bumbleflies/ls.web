@@ -31,6 +31,13 @@ npx astro check    # type/diagnostic check
 CI builds and publishes `bumblecode/ls.web` on `master`; the site is deployed by
 `servyy-container`. See `AGENTS.md` and `docs/website-plan.md`.
 
+## Contact form
+
+The `/start/` form posts to `/api/contact`; a small Node sidecar (`form/`)
+sends it through Gmail SMTP to `leaguesphere@bumbleflies.de`. The site image and
+the form image are built separately (`bumblecode/ls.web` and
+`bumblecode/ls.web-form`).
+
 ## Releases
 
 Conventional commits on `master` drive **release-please**. It opens a release PR

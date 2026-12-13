@@ -1,5 +1,5 @@
 ---
-import { locales, localizedPath, pathFor, type Locale } from '../i18n';
+import { locales, localizedPath, pathFor, startPath, type Locale } from '../i18n';
 interface Props { locale: Locale; pathname: string }
 const { locale, pathname } = Astro.props;
 const copy = locales[locale];
@@ -29,7 +29,7 @@ const alternate = (code: Locale) => localizedPath(pathname, code);
         <a href={alternate('en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
         <a href={alternate('nl')} lang="nl" aria-current={locale === 'nl' ? 'page' : undefined}>NL</a>
       </nav>
-      <a class="button button-small header-cta" href={pathFor(locale, 'contact')}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
+      <a class="button button-small header-cta" href={startPath(locale)}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
         <summary aria-label={copy.common.menu}><span></span><span></span></summary>
         <nav aria-label={copy.common.menu}>
@@ -37,7 +37,7 @@ const alternate = (code: Locale) => localizedPath(pathname, code);
           <a href={pathFor(locale, 'for-clubs')}>{copy.nav.clubs}</a>
           <a href={pathFor(locale, 'live')}>{copy.nav.live}</a>
           <a href={pathFor(locale, 'hosting')}>{copy.nav.hosting}</a>
-          <a class="button" href={pathFor(locale, 'contact')}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
+          <a class="button" href={startPath(locale)}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
         </nav>
       </details>
     </div>

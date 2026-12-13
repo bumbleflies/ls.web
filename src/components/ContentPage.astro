@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatAccentHeading, legalPath, locales, mailto, pathFor, type Locale, type PageSlug } from '../i18n';
+import { formatAccentHeading, legalPath, locales, pathFor, startPath, type Locale, type PageSlug } from '../i18n';
 interface Props { locale: Locale; slug: PageSlug; pathname: string }
 const { locale, slug, pathname } = Astro.props;
 const copy = locales[locale];
 const page = copy.pages[slug];
-const action = mailto(locale);
+const action = startPath(locale);
 const contactHeading = locale === 'de'
   ? formatAccentHeading('Startet eure Liga.', 'eure Liga.')
   : locale === 'nl'

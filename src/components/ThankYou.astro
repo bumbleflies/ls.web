@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { locales, type Locale } from '../i18n';
+interface Props { locale: Locale; pathname: string }
+const { locale, pathname } = Astro.props;
+const copy = locales[locale];
+const s = copy.start;
+const title = locale === 'de' ? 'Danke.' : locale === 'nl' ? 'Bedankt.' : 'Thank you.';
+---
+<BaseLayout locale={locale} pathname={pathname} title={`${title} — LeagueSphere`} description={s.success}>
+  <main id="main" class="content-page">
+    <section class="page-hero section-field">
+      <div class="field-lines" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{locale === 'de' ? 'ANGEFRAGT' : locale === 'nl' ? 'AANGEVRAAGD' : 'REQUESTED'}</p>
+        <h1>{title}</h1>
+        <p class="hero-lede">{s.success}</p>
+        <a class="button" href={locale === 'de' ? '/' : `/${locale}/`}>{copy.common.home}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

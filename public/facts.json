@@ -10,12 +10,15 @@
     "region": "European Union",
     "dataOutsideEU": false,
     "additionalSubprocessors": false,
-    "backups": "Hetzner, EU"
+    "backups": "Hetzner, EU",
+    "avv": "Hetzner, Art. 28 GDPR",
+    "contactProcessor": "Google Workspace (Gmail)",
+    "scope": "tenant data"
   },
   "capabilities": ["Gameday Designer", "Passcheck", "Scorecard v2 (beta)", "Liveticker", "tables", "officials", "iframe widget", "public snapshot API", "roles per league"],
   "license": "AGPL-3.0",
   "selfHostable": true,
   "contact": "leaguesphere@bumbleflies.de",
-  "legalPagesStatus": "draft; owner review required before publication",
+  "legalPagesStatus": "owner-reviewed; counsel review recommended",
   "photoRightsStatus": "concept imagery; rights clearance required before launch"
 }

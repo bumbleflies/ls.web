@@ -32,10 +32,12 @@ npx astro check
 - **Legal pages are drafts.** Do not present them as reviewed; the owner reviews
   them before launch.
 - Do not touch the LeagueSphere app repo or `servyy-container` from here.
+- The form sidecar must never log submitted bodies; it sends and discards.
 
 ## Structure
 
 ```
+form/               contact-form sidecar (Node, Gmail SMTP)
 src/                Astro source (pages, components, layouts, i18n)
 public/             static assets, fonts, images, robots/llms/facts
 design-reference/   concept mock and photo provenance (not shipped)

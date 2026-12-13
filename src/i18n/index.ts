@@ -27,6 +27,10 @@ export function pathFor(locale: Locale, slug?: string): string {
   return locale === 'de' ? `/de/${slug}/` : `/${locale}/${slug}/`;
 }
 
+export function startPath(locale: Locale): string {
+  return locale === 'de' ? '/de/start/' : `/${locale}/start/`;
+}
+
 export function legalPath(locale: Locale, key: 'imprint' | 'privacy'): string {
   const slug = legalSlugs[locale][key];
   return locale === 'de' ? `/${slug}/` : `/${locale}/${slug}/`;

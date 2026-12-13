@@ -47,10 +47,11 @@
       "cta",
       "openSource"
     ],
+    "status": {"liveTitle":"Heute live","soonTitle":"In Arbeit","live":["Wettbewerb & Spielplan","Passcheck","Liveticker & Widget","Snapshot-API"],"soon":["Scorecard v2 (Beta)","Rollen pro Liga","Niederländische App"]},
     "hero": {
       "eyebrow": "FLAG FOOTBALL · SPIELBETRIEB",
       "title": "Der Spieltag gehört aufs Feld.",
-      "subhead": "Wir hosten die Plattform. Ihr kümmert euch ums Spiel. Auf EU-Servern bei Hetzner — keine Daten außerhalb der EU.",
+      "subhead": "Wir hosten die Plattform. Ihr kümmert euch ums Spiel. Auf EU-Servern bei Hetzner — eure Mandantendaten bleiben in der EU.",
       "cta": "Liga starten.",
       "secondary": "So läuft ein Spieltag",
       "photoAlt": "Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel",
@@ -158,10 +159,10 @@
     "managed": {
       "eyebrow": "BETRIEB · EU",
       "title": "Wir hosten. In der EU. Bei Hetzner.",
-      "body": "Ihr müsst keinen Server betreiben. Wir übernehmen Hosting, Updates, Backups und Monitoring. Eure Daten bleiben in der EU.",
+      "body": "Ihr müsst keinen Server betreiben. Wir übernehmen Hosting, Updates, Backups und Monitoring. Eure Mandantendaten bleiben in der EU.",
       "facts": [
         "EU-Server bei Hetzner",
-        "AVV & Datenexport",
+        "AVV mit Hetzner & Datenexport",
         "Updates, Backups, Monitoring",
         "Keine zusätzlichen Subunternehmer",
         "Keine Weitergabe an Dritte"
@@ -338,6 +339,26 @@
           "body": "Preis-Modell: pro Team / Saison plus Spieltag pro Team. Wir hosten, betreiben und aktualisieren."
         },
         {
+          "title": "Was enthalten ist",
+          "body": "Gameday Designer, Passcheck, Scorecard v2 (Beta), Liveticker, Tabellen, Widget und Snapshot-API. Dazu Hosting, Updates, Backups, Monitoring und Datenexport."
+        },
+        {
+          "title": "Wer abschließt",
+          "body": "In der Regel schließt die Liga ab, manchmal der Verband, selten ein einzelnes Team. Der Vertragsumfang wird vor dem Start geklärt."
+        },
+        {
+          "title": "Was als Spieltag zählt",
+          "body": "Abrechnungsgrundlage sind Teams pro Saison und Spieltage pro Team. Die genaue Abgrenzung steht im konkreten Angebot."
+        },
+        {
+          "title": "Wenn Teams dazukommen",
+          "body": "Zusätzliche Teams werden mit dem vereinbarten Modell abgerechnet — ohne neue Preisliste und ohne Neuverhandlung des gesamten Vertrags."
+        },
+        {
+          "title": "Managed Hosting",
+          "body": "EU-Server bei Hetzner, AVV nach Art. 28 DSGVO, Updates, Backups und Monitoring. Eure Mandantendaten bleiben in der EU; Kontaktanfragen laufen über Google Workspace."
+        },
+        {
           "title": "Verband und Pilot",
           "body": "Für einen Pilot stimmen wir den Umfang gemeinsam ab. Er kann neben bestehenden Systemen laufen."
         },
@@ -353,7 +374,7 @@
     "security": {
       "eyebrow": "SICHERHEIT · DATENSCHUTZ",
       "title": "Betrieb in der EU. Klar benannt.",
-      "intro": "LeagueSphere wird für Managed Hosting auf EU-Servern bei Hetzner betrieben. Es werden keine Daten außerhalb der EU verarbeitet.",
+      "intro": "LeagueSphere wird für Managed Hosting auf EU-Servern bei Hetzner betrieben. Mandantendaten bleiben in der EU; Kontaktanfragen laufen über Google Workspace.",
       "sections": [
         {
           "title": "Auftragsverarbeiter",
@@ -361,7 +382,7 @@
         },
         {
           "title": "AVV",
-          "body": "Für die Auftragsverarbeitung ist ein AVV vorgesehen. Die finale AVV-Fassung wird vor Veröffentlichung und Einsatz geprüft."
+          "body": "Mit Hetzner besteht ein AVV nach Art. 28 DSGVO. Die technischen und organisatorischen Maßnahmen sind Bestandteil des Vertrags."
         },
         {
           "title": "Backups",
@@ -369,7 +390,7 @@
         },
         {
           "title": "Kontakt",
-          "body": "Das Kontaktpostfach ist in der EU gehostet. Für Sicherheitsfragen: leaguesphere@bumbleflies.de."
+          "body": "Das Kontaktpostfach und das Formular werden über Google Workspace (Gmail) verarbeitet. Für Sicherheitsfragen: leaguesphere@bumbleflies.de."
         }
       ],
       "cta": "Sicherheitsfrage stellen"
@@ -377,7 +398,7 @@
     "contact": {
       "eyebrow": "KONTAKT",
       "title": "Startet eure Liga.",
-      "intro": "Schreibt uns die Eckdaten eures Spielbetriebs. Es gibt kein Formular — der Link öffnet euer Mailprogramm mit vorbereiteten Feldern.",
+      "intro": "Schreibt uns die Eckdaten eures Spielbetriebs. Nutzt das Formular oder schreibt uns direkt — der Link öffnet euer Mailprogramm mit vorbereiteten Feldern.",
       "sections": [
         {
           "title": "Damit starten wir",
@@ -391,6 +412,7 @@
       "cta": "Liga starten."
     }
   },
+  "start": {"title":"Startet eure Liga.","intro":"Erzählt uns kurz von eurem Spielbetrieb. Wir melden uns mit einem konkreten Startplan — in der Regel innerhalb von zwei Werktagen.","organisation":"Liga / Verband / Verein","role":"Rolle","roleOptions":["Liga","Verband","Verein","Team"],"country":"Land","teams":"Anzahl Teams","tools":"Aktuelle Tools","email":"E-Mail","message":"Nachricht (optional)","consent":"Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.","submit":"Anfrage senden","success":"Danke! Eure Anfrage ist angekommen. Wir melden uns in der Regel innerhalb von zwei Werktagen.","error":"Das hat nicht geklappt. Bitte prüft die Pflichtfelder oder schreibt uns direkt eine E-Mail.","mailto":"Lieber per E-Mail?","privacy":"Hinweise zum Datenschutz"},
   "legal": {
     "imprint": {
       "eyebrow": "RECHTLICHES",
@@ -452,11 +474,11 @@
         },
         {
           "title": "Kontakt per E-Mail",
-          "body": "Wenn ihr uns schreibt, verwenden wir eure Angaben, um auf eure Anfrage zu antworten. Bitte sendet keine sensiblen personenbezogenen Daten."
+          "body": "Wenn ihr uns per Formular oder E-Mail schreibt, verwenden wir eure Angaben, um auf eure Anfrage zu antworten. Formular und Kontaktpostfach werden über Google Workspace (Gmail) verarbeitet; dabei können Daten außerhalb der EU verarbeitet werden. Bitte sendet keine sensiblen personenbezogenen Daten."
         },
         {
           "title": "Managed Plattform",
-          "body": "Für das Managed Hosting von LeagueSphere ist Hetzner als Hosting-Auftragsverarbeiter in der EU benannt. Die Auftragsverarbeitung ist in einem AVV geregelt."
+          "body": "Für das Managed Hosting von LeagueSphere ist Hetzner als Hosting-Auftragsverarbeiter in der EU benannt. Mit Hetzner besteht ein AVV nach Art. 28 DSGVO."
         },
         {
           "title": "Eure Rechte",

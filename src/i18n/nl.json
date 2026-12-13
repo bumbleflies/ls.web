@@ -47,10 +47,11 @@
       "cta",
       "openSource"
     ],
+    "status": {"liveTitle":"Nu live","soonTitle":"In ontwikkeling","live":["Competitie & speelschema","Passcheck","Liveticker & widget","Snapshot-API"],"soon":["Scorecard v2 (bèta)","Rollen per competitie","Nederlandse app"]},
     "hero": {
       "eyebrow": "FLAG FOOTBALL · WEDSTRIJDBEHEER",
       "title": "De wedstrijddag hoort op het veld.",
-      "subhead": "Wij hosten het platform. Jullie richten je op het spel. Op EU-servers bij Hetzner — geen data buiten de EU.",
+      "subhead": "Wij hosten het platform. Jullie richten je op het spel. Op EU-servers bij Hetzner — jullie tenantdata blijven in de EU.",
       "cta": "Start jullie competitie.",
       "secondary": "Zo verloopt een wedstrijddag",
       "photoAlt": "Flag football-wedstrijd met zichtbare vlaggen aan de riem",
@@ -158,10 +159,10 @@
     "managed": {
       "eyebrow": "BEHEER · EU",
       "title": "Wij hosten. In de EU. Bij Hetzner.",
-      "body": "Jullie hoeven geen server te beheren. Wij verzorgen hosting, updates, back-ups en monitoring. Jullie data blijft in de EU.",
+      "body": "Jullie hoeven geen server te beheren. Wij verzorgen hosting, updates, back-ups en monitoring. Jullie tenantdata blijven in de EU.",
       "facts": [
         "EU-servers bij Hetzner",
-        "AVV & data-export",
+        "AVV met Hetzner & data-export",
         "Updates, back-ups, monitoring",
         "Geen extra subverwerkers",
         "Geen doorgifte aan derden"
@@ -338,6 +339,26 @@
           "body": "Prijsmodel: per team / seizoen plus wedstrijddag per team. Wij hosten, beheren en updaten."
         },
         {
+          "title": "Wat is inbegrepen",
+          "body": "Gameday Designer, Passcheck, Scorecard v2 (bèta), Liveticker, tabellen, widget en snapshot-API. Plus hosting, updates, back-ups, monitoring en data-export."
+        },
+        {
+          "title": "Wie sluit af",
+          "body": "Meestal sluit de competitie af, soms de bond, zelden een enkel team. De contractomvang wordt vóór de start afgestemd."
+        },
+        {
+          "title": "Wat telt als wedstrijddag",
+          "body": "De basis is teams per seizoen en wedstrijddagen per team. De exacte afbakening staat in het concrete aanbod."
+        },
+        {
+          "title": "Als er teams bijkomen",
+          "body": "Extra teams worden volgens het overeengekomen model gefactureerd — zonder nieuwe prijslijst en zonder het hele contract opnieuw te onderhandelen."
+        },
+        {
+          "title": "Managed hosting",
+          "body": "EU-servers bij Hetzner, AVV volgens art. 28 AVG, updates, back-ups en monitoring. Jullie tenantdata blijven in de EU; contactaanvragen lopen via Google Workspace."
+        },
+        {
           "title": "Bond en pilot",
           "body": "We bepalen samen de omvang van een pilot. Deze kan naast bestaande systemen draaien."
         },
@@ -353,7 +374,7 @@
     "security": {
       "eyebrow": "BEVEILIGING · PRIVACY",
       "title": "Beheer in de EU. Duidelijk benoemd.",
-      "intro": "Managed hosting van LeagueSphere draait op EU-servers bij Hetzner. Er wordt geen data buiten de EU verwerkt.",
+      "intro": "Managed hosting van LeagueSphere draait op EU-servers bij Hetzner. Tenantdata blijven in de EU; contactaanvragen lopen via Google Workspace.",
       "sections": [
         {
           "title": "Verwerker",
@@ -361,7 +382,7 @@
         },
         {
           "title": "AVV",
-          "body": "Voor de gegevensverwerking is een AVV voorzien. De definitieve AVV-tekst moet vóór publicatie en gebruik worden gecontroleerd."
+          "body": "Met Hetzner is een AVV volgens art. 28 AVG gesloten. De technische en organisatorische maatregelen maken deel uit van de overeenkomst."
         },
         {
           "title": "Back-ups",
@@ -369,7 +390,7 @@
         },
         {
           "title": "Contact",
-          "body": "De contactmailbox wordt gehost in de EU. Voor beveiligingsvragen: leaguesphere@bumbleflies.de."
+          "body": "De contactmailbox en het formulier worden verwerkt via Google Workspace (Gmail). Voor beveiligingsvragen: leaguesphere@bumbleflies.de."
         }
       ],
       "cta": "Stel een beveiligingsvraag"
@@ -377,7 +398,7 @@
     "contact": {
       "eyebrow": "CONTACT",
       "title": "Start jullie competitie.",
-      "intro": "Stuur ons de belangrijkste gegevens over jullie competitie. Er is geen formulier — de link opent jullie mailprogramma met ingevulde velden.",
+      "intro": "Stuur ons de belangrijkste gegevens over jullie competitie. Gebruik het formulier of mail ons direct — de link opent jullie mailprogramma met ingevulde velden.",
       "sections": [
         {
           "title": "Een goed begin",
@@ -391,6 +412,7 @@
       "cta": "Start jullie competitie."
     }
   },
+  "start": {"title":"Start je competitie.","intro":"Vertel ons kort over jullie competitie. We komen terug met een concreet startplan, meestal binnen twee werkdagen.","organisation":"Competitie / bond / club","role":"Rol","roleOptions":["Competitie","Bond","Club","Team"],"country":"Land","teams":"Aantal teams","tools":"Huidige tools","email":"E-mail","message":"Bericht (optioneel)","consent":"Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn aanvraag te behandelen.","submit":"Aanvraag versturen","success":"Bedankt! Je aanvraag is aangekomen. We reageren meestal binnen twee werkdagen.","error":"Dat lukte niet. Controleer de verplichte velden of mail ons direct.","mailto":"Liever per e-mail?","privacy":"Privacyverklaring"},
   "legal": {
     "imprint": {
       "eyebrow": "JURIDISCH",
@@ -452,11 +474,11 @@
         },
         {
           "title": "Contact per e-mail",
-          "body": "Als jullie ons mailen, gebruiken we jullie gegevens om op de aanvraag te reageren. Stuur geen gevoelige persoonsgegevens."
+          "body": "Als jullie ons via het formulier of per e-mail contacteren, gebruiken we jullie gegevens om op de aanvraag te reageren. Het formulier en de contactmailbox worden verwerkt via Google Workspace (Gmail); daarbij kunnen gegevens buiten de EU worden verwerkt. Stuur geen gevoelige persoonsgegevens."
         },
         {
           "title": "Managed platform",
-          "body": "Voor managed hosting van LeagueSphere is Hetzner benoemd als hostingverwerker in de EU. De verwerking is geregeld in een AVV (verwerkersovereenkomst)."
+          "body": "Voor managed hosting van LeagueSphere is Hetzner benoemd als hostingverwerker in de EU. Met Hetzner is een AVV volgens art. 28 AVG gesloten."
         },
         {
           "title": "Jullie rechten",

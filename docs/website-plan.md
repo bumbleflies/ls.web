@@ -69,13 +69,11 @@ The footer and the CTA privacy line use these, never `#contact`.
 
 ### Contact
 
-`leaguesphere@bumbleflies.de` is the single CTA address. **There is no form in
-v1.** The CTA is a `mailto:` link with a prefilled subject and body:
-
-> Liga/Verband, Land, Anzahl Teams, aktuelle Tools, E-Mail
-
-The CTA carries a privacy line linking to the privacy page. A real form backend
-is later work.
+`leaguesphere@bumbleflies.de` is the CTA destination. The primary path is the
+`/[lang]/start/` form (organisation, role, country, teams, current tools, email,
+message, consent). It posts to `/api/contact`, which sends through Gmail SMTP to
+the group inbox; a prefilled `mailto:` link is the fallback. The form carries a
+privacy line and a honeypot; no third-party script or captcha.
 
 ---
 
@@ -138,8 +136,8 @@ No prices, no “€0” as a headline. Below the table, a text link:
 ### CTA
 
 > **Startet eure Liga.**
-> `mailto:leaguesphere@bumbleflies.de` with a prefilled subject and body
-> (Liga/Verband, Land, Anzahl Teams, aktuelle Tools, E-Mail).
+> `/[lang]/start/` form (Liga/Verband, Rolle, Land, Anzahl Teams, aktuelle Tools,
+> E-Mail, Nachricht, Einwilligung); `mailto:` fallback.
 > Button: **“Liga starten.”**
 > Note: “Wir melden uns mit einem konkreten Startplan — in der Regel innerhalb
 > von zwei Werktagen.”
@@ -166,7 +164,8 @@ Header CTA and hero primary button also read **“Liga starten.”** Remove
 - **No “all-in-one”**, no “fully offline”, no “zero double entry”.
 - The widget is an **iframe** from the generator (`/share/widget/?t=…`), not a
   `<script>` tag. Show the snippet the generator actually produces.
-- The CTA carries a privacy line; there is no form in v1.
+- The CTA goes to `/[lang]/start/`; the form carries a privacy line and a
+  `mailto:` fallback.
 - DFFL / DFFL2 and real team codes may be named; the league data is public.
 - Roles per league (RBAC) is stated as a capability, without a “next step”
   caveat — but copy must not contradict itself across sections.
@@ -264,7 +263,7 @@ Port the mock's visual language; do not replace it with a generic SaaS template.
 - DE at `/`, EN at `/en/`, NL at `/nl/`; language switch; correct `hreflang`.
 - All MVP pages, 404 and legal pages present; no broken internal links.
 - Header, hero primary, pricing primary and contact CTA say **“Liga starten”**.
-- CTA opens a prefilled `mailto:leaguesphere@bumbleflies.de`; no form in v1.
+- CTA opens the `/[lang]/start/` form; a prefilled `mailto:` fallback exists.
 - Hero proof is **DFFL · Live · EU-Hosting**; AGPL is not in the hero.
 - Pricing shows the model, no numbers; self-host is a text link, not a card.
 - Open-source section follows the CTA on the home page.

@@ -1,11 +1,11 @@
 ---
-import { formatAccentHeading, legalPath, locales, mailto, pathFor, type Locale } from '../i18n';
+import { formatAccentHeading, legalPath, locales, pathFor, startPath, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = locales[locale];
 const home = copy.home;
-const action = mailto(locale);
+const action = startPath(locale);
 
 const headings = {
   hero: locale === 'de'
@@ -147,6 +147,19 @@ const standingsRows = locale === 'de'
               {item}
             </span>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="status-strip" aria-label={locale === 'de' ? 'Produktstatus' : locale === 'nl' ? 'Productstatus' : 'Product status'}>
+      <div class="container status-grid">
+        <div>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{home.status.liveTitle}</p>
+          <ul>{home.status.live.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+        </div>
+        <div>
+          <p class="eyebrow">{home.status.soonTitle}</p>
+          <ul>{home.status.soon.map((item) => <li><span aria-hidden="true">↗</span>{item}</li>)}</ul>
         </div>
       </div>
     </section>
