@@ -49,6 +49,8 @@ services:
     restart: unless-stopped
     env_file:
       - form.env
+    networks:
+      - proxy
     labels:
       - com.centurylinklabs.watchtower.scope=${WATCHTOWER_SCOPE}
     healthcheck:
