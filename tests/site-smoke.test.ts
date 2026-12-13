@@ -44,4 +44,10 @@ describe('LeagueSphere site requirements', () => {
     expect(site).not.toMatch(/<form\b/i);
     expect(JSON.parse(read('src/i18n/de.json')).home.proof.join(' · ')).toBe('DFFL · Live · EU-Hosting');
   });
+
+  it('fills the header logo label', () => {
+    const header = read('src/components/SiteHeader.astro');
+    expect(header).not.toContain('"LeagueSphere — {copy.common.home}"');
+    expect(header).toContain('aria-label={`LeagueSphere — ${copy.common.home}`}');
+  });
 });

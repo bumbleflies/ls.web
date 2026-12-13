@@ -9,7 +9,7 @@ const copy = locales[locale];
 <a class="skip-link" href="#main">{copy.common.skip}</a>
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href={pathFor(locale)} aria-label="LeagueSphere — {copy.common.home}">
+    <a class="brand" href={pathFor(locale)} aria-label={`LeagueSphere — ${copy.common.home}`}>
       <BrandMark />
       <img class="brand-wordmark" src="/logo-wordmark-dark.svg" alt="" width="215" height="27" decoding="async" />
     </a>
