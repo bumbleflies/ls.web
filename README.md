@@ -31,6 +31,13 @@ npx astro check    # type/diagnostic check
 CI builds and publishes `bumblecode/ls.web` on `master`; the site is deployed by
 `servyy-container`. See `AGENTS.md` and `docs/website-plan.md`.
 
+## Releases
+
+Conventional commits on `master` drive **release-please**. It opens a release PR
+(`chore(master): release X.Y.Z`), auto-merges it when checks are green, and tags
+`ls.web-vX.Y.Z`. The tag triggers the same build/publish workflow and pushes
+`bumblecode/ls.web:ls.web-vX.Y.Z`; `latest` continues to follow `master`.
+
 ## Licence
 
 The **source code** is MIT (see `LICENSE`). Site copy, images and marks are not
