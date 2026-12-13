@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LeagueSphere mark">
   <title>LeagueSphere — football and swoosh mark</title>
-  <g stroke="#0A2118" stroke-linecap="round" opacity=".4">
+  <g stroke="#A9DDF2" stroke-linecap="round" opacity=".65">
     <path d="M52 148 C104 104 160 82 220 78" stroke-width="20"/>
     <path d="M72 208 C120 170 164 148 214 138" stroke-width="9" opacity=".75"/>
   </g>
