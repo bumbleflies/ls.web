@@ -2900,3 +2900,24 @@ h2 em {
 .status-grid li span{font-size:12px;color:var(--orange-dark)}
 @media(max-width:700px){.status-grid{grid-template-columns:1fr;gap:24px}.status-grid ul{grid-template-columns:1fr}}
 .form-note{margin:0 0 20px;padding:14px 16px;border-left:4px solid var(--orange);background:rgba(228,87,46,.08);color:var(--orange-dark);font:13px/1.5 var(--mono)}
+
+/* Language picker (single icon + dropdown) */
+.language-menu{position:relative}
+.language-menu summary{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.35);color:var(--ink-soft);cursor:pointer;list-style:none;transition:color .18s,border-color .18s,background .18s}
+.language-menu summary::-webkit-details-marker{display:none}
+.language-menu summary::marker{content:''}
+.language-menu summary:hover{color:var(--ink);border-color:var(--ink)}
+.language-menu[open] summary{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+.language-menu summary svg{width:19px;height:19px}
+.language-popover{position:absolute;z-index:120;right:0;top:calc(100% + 10px);min-width:190px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--paper-light);box-shadow:var(--shadow)}
+.language-title{margin:6px 10px 8px;color:var(--ink-soft);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.language-popover a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink)}
+.language-popover a b{font:9px var(--mono);color:var(--ink-soft);letter-spacing:.08em}
+.language-popover a:hover{background:rgba(16,26,20,.06)}
+.language-popover a[aria-current=page]{background:var(--ink);color:var(--lime)}
+.language-popover a[aria-current=page] b{color:var(--lime)}
+.language-menu-footer{margin-top:14px}
+.language-menu-footer summary{border-color:rgba(243,238,226,.25);background:transparent;color:rgba(243,238,226,.7)}
+.language-menu-footer summary:hover{color:var(--lime);border-color:var(--lime)}
+.language-menu-footer[open] summary{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.language-menu-footer .language-popover{left:0;right:auto;top:auto;bottom:calc(100% + 10px)}

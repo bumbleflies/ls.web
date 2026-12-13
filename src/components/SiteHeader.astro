@@ -1,9 +1,9 @@
 ---
-import { locales, localizedPath, pathFor, startPath, type Locale } from '../i18n';
+import LanguagePicker from './LanguagePicker.astro';
+import { locales, pathFor, startPath, type Locale } from '../i18n';
 interface Props { locale: Locale; pathname: string }
 const { locale, pathname } = Astro.props;
 const copy = locales[locale];
-const alternate = (code: Locale) => localizedPath(pathname, code);
 ---
 <a class="skip-link" href="#main">{copy.common.skip}</a>
 <header class="site-header">
@@ -24,11 +24,7 @@ const alternate = (code: Locale) => localizedPath(pathname, code);
       <a href={pathFor(locale, 'hosting')}>{copy.nav.hosting}</a>
     </nav>
     <div class="nav-actions">
-      <nav class="language-switch" aria-label={copy.common.language}>
-        <a href={alternate('de')} lang="de" aria-current={locale === 'de' ? 'page' : undefined}>DE</a>
-        <a href={alternate('en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-        <a href={alternate('nl')} lang="nl" aria-current={locale === 'nl' ? 'page' : undefined}>NL</a>
-      </nav>
+      <LanguagePicker locale={locale} pathname={pathname} />
       <a class="button button-small header-cta" href={startPath(locale)}>{copy.nav.cta}<span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
         <summary aria-label={copy.common.menu}><span></span><span></span></summary>

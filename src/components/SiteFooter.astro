@@ -1,5 +1,6 @@
 ---
-import { legalPath, locales, localizedPath, pageSlugs, pathFor, startPath, type Locale } from '../i18n';
+import LanguagePicker from './LanguagePicker.astro';
+import { legalPath, locales, pageSlugs, pathFor, startPath, type Locale } from '../i18n';
 interface Props { locale: Locale; pathname: string }
 const { locale, pathname } = Astro.props;
 const copy = locales[locale];
@@ -23,11 +24,7 @@ const links = [pageSlugs[0], pageSlugs[1], pageSlugs[3], pageSlugs[6], pageSlugs
         <span>LeagueSphere</span>
       </a>
       <p>{copy.footer.tagline}</p>
-      <nav class="language-switch footer-languages" aria-label={copy.common.language}>
-        <a href={localizedPath(pathname, 'de')} lang="de" aria-current={locale === 'de' ? 'page' : undefined}>DE</a>
-        <a href={localizedPath(pathname, 'en')} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-        <a href={localizedPath(pathname, 'nl')} lang="nl" aria-current={locale === 'nl' ? 'page' : undefined}>NL</a>
-      </nav>
+      <LanguagePicker locale={locale} pathname={pathname} variant="footer" />
     </div>
     <div><h2>{copy.footer.product}</h2><ul>{links.slice(0,4).map((slug, index) => <li><a href={pathFor(locale, slug)}>{labels[index]}</a></li>)}</ul></div>
     <div><h2>{copy.footer.company}</h2><ul><li><a href={pathFor(locale, 'security')}>{labels[4]}</a></li><li><a href={pathFor(locale, 'open-source')}>{labels[5]}</a></li><li><a href={startPath(locale)}>{copy.nav.cta}</a></li></ul></div>

@@ -1,0 +1,51 @@
+---
+import { localeCodes, localizedPath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+  variant?: 'header' | 'footer';
+}
+
+const { locale, pathname, variant = 'header' } = Astro.props;
+const labels: Record<Locale, string> = { de: 'Deutsch', en: 'English', nl: 'Nederlands' };
+const aria = locale === 'de' ? 'Sprache wählen' : locale === 'nl' ? 'Taal kiezen' : 'Choose language';
+const title = locale === 'de' ? 'Sprache' : locale === 'nl' ? 'Taal' : 'Language';
+---
+<details class={`language-menu language-menu-${variant}`}>
+  <summary aria-label={aria} title={aria}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" />
+    </svg>
+  </summary>
+  <div class="language-popover" role="menu" aria-label={title}>
+    <p class="language-title">{title}</p>
+    {localeCodes.map((code) => (
+      <a
+        role="menuitem"
+        href={localizedPath(pathname, code)}
+        hreflang={code}
+        lang={code}
+        aria-current={code === locale ? 'page' : undefined}
+      >
+        <span>{labels[code]}</span>
+        <b>{code.toUpperCase()}</b>
+      </a>
+    ))}
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details.language-menu').forEach((menu) => {
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>
