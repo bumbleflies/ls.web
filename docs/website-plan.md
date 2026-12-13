@@ -80,11 +80,13 @@ privacy line and a honeypot; no third-party script or captcha.
 ## 3. Home page order
 
 > Hero → proof → moments → roles → live → before/after → **managed hosting /
-> trust** → pricing → FAQ → **CTA “Startet eure Liga.”** → **open source** →
-> footer.
+> trust** → league reference → pricing → FAQ → **CTA “Startet eure Liga.”** →
+> **open source** → footer.
 
-The managed-hosting block sits **before** pricing. The open-source block sits
-**after** the CTA.
+The managed-hosting block sits **before** pricing. The league reference (“Mit
+Liga-Admins gebaut.”, DFFL · DFFL2 · Jugend U13 & U15) follows it. The
+open-source block sits **after** the CTA, with three cards: AGPL-3.0,
+EU-Hosting & AVV, Offene API.
 
 ### Hero
 
