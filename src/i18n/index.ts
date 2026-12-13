@@ -57,3 +57,32 @@ export function mailto(locale: Locale): string {
       : 'League/federation:\nCountry:\nNumber of teams:\nCurrent tools:\nEmail:\n';
   return `mailto:${copy.common.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+export function formatAccentHeading(
+  source: string,
+  accent: string,
+  options?: { mark?: boolean; breakAfter?: string },
+): string {
+  let html = escapeHtml(source);
+  if (options?.breakAfter) {
+    const marker = escapeHtml(options.breakAfter);
+    const idx = html.indexOf(`${marker} `);
+    if (idx !== -1) {
+      html = `${html.slice(0, idx + marker.length)} <br />${html.slice(idx + marker.length + 1)}`;
+    }
+  }
+  const safeAccent = escapeHtml(accent);
+  const emClass = options?.mark ? ' class="mark"' : '';
+  const accentIdx = html.lastIndexOf(safeAccent);
+  if (accentIdx === -1) return html;
+  return `${html.slice(0, accentIdx)}<em${emClass}>${safeAccent}</em>${html.slice(accentIdx + safeAccent.length)}`;
+}
