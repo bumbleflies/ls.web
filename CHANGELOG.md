@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.2.1...ls.web-v1.3.0) (2026-12-13)
+
+
+### Features
+
+* replace the language switch with an icon picker ([#12](https://github.com/bumbleflies/ls.web/issues/12)) ([fb46fe7](https://github.com/bumbleflies/ls.web/commit/fb46fe776d9370997db351501b4763365c65a0fd))
+
 ## [1.2.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.2.0...ls.web-v1.2.1) (2026-12-13)
 
 
