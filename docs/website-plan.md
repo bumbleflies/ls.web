@@ -51,7 +51,7 @@ text link below the pricing table.
 | `/`, `/en/`, `/nl/` | Home |
 | `/[lang]/for-leagues/` | Leagues and federations |
 | `/[lang]/for-clubs/` | Clubs and teams |
-| `/[lang]/pilot/` | NL flag-first pilot, alongside AllUnited |
+| `/[lang]/pilot/` | Flag-first pilot, alongside existing systems |
 | `/[lang]/live/` | Live ticker, widget, API |
 | `/[lang]/open-source/` | AGPL, self-hosting, data export |
 | `/[lang]/hosting/` | Hosting and the pricing model (nav label: Preise / Pricing / Prijzen) |
