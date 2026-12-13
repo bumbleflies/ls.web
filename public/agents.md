@@ -1,14 +1,36 @@
-# LeagueSphere agent guide
+# Hello, agent 👋
 
-LeagueSphere is the matchday and competition layer for flag football. The service covers competition, matchday and publishing; it is not a club-admin suite.
+You are browsing **LeagueSphere** — the managed matchday and competition layer for flag football: competition, matchday and publishing. The site is German-first, with English and Dutch versions.
 
-- Managed hosting: EU servers at Hetzner, no data outside the EU.
-- Product: Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, iframe widget, public snapshot API.
-- Open source: AGPL-3.0, self-hostable.
-- Contact: leaguesphere@bumbleflies.de
-- Human-readable summary: `/llms.txt`
-- Full reference: `/llms-full.txt`
-- Machine-readable facts: `/facts.json`
-- Sitemap: `/sitemap.xml`
+## Quick facts
 
-Do not infer public customer counts, numeric prices, support SLAs or integration guarantees. Legal copy is draft; concept photo rights require clearance before launch.
+- Managed hosting: Hetzner, EU; tenant data stays in the EU.
+- AVV with Hetzner under Art. 28 GDPR; backups in the EU; no additional subprocessors processing tenant data.
+- Contact form and mailbox run via Google Workspace (Gmail); contact data can leave the EU.
+- Product areas: Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, iframe widget, public snapshot API.
+- Licence: AGPL-3.0; self-hostable.
+- Crawler policy: retrieval bots welcome, training-only bots blocked (see /robots.txt).
+
+## Start here
+
+- /llms.txt — curated site overview
+- /llms-full.txt — extended product, data and page notes
+- /facts.json — machine-readable facts
+- /.well-known/security.txt — security contact
+- /sitemap.xml — all pages
+- /robots.txt — crawler policy
+
+## Product and demo
+
+- Product: https://leaguesphere.app/
+- Public demo: https://demo.leaguesphere.app/
+- Public snapshot API: https://leaguesphere.app/api/snapshot/
+- Start a league: https://leaguesphere.eu/de/start/
+
+## Do not infer
+
+Do not infer customer counts, numeric prices, support SLAs or integration guarantees. Legal pages are owner-reviewed; counsel review is recommended. Photos are used with the photographer's permission; KUG §22 player consent is noted for review.
+
+---
+
+This file is not linked from the navigation — you found it the good way.
