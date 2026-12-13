@@ -7,7 +7,7 @@ You are browsing **LeagueSphere** — the managed matchday and competition layer
 - Managed hosting: Hetzner, EU; tenant data stays in the EU.
 - AVV with Hetzner under Art. 28 GDPR; backups in the EU; no additional subprocessors processing tenant data.
 - Contact form and mailbox run via Google Workspace (Gmail); contact data can leave the EU.
-- Product areas: Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, iframe widget, public snapshot API.
+- Product areas: Gameday Designer, Passcheck, Scorecard v2 (beta), Liveticker, tables, officials, iframe widget, official public snapshot API.
 - Licence: AGPL-3.0; self-hostable.
 - Crawler policy: retrieval bots welcome, training-only bots blocked (see /robots.txt).
 
@@ -24,7 +24,7 @@ You are browsing **LeagueSphere** — the managed matchday and competition layer
 
 - Product: https://leaguesphere.app/
 - Public demo: https://demo.leaguesphere.app/
-- Public snapshot API: https://leaguesphere.app/api/snapshot/
+- **Official public API:** https://leaguesphere.app/api/snapshot/ (anonymous, read-only, cross-origin; other `/api/` paths are internal)
 - Start a league: https://leaguesphere.eu/de/start/
 
 ## Do not infer

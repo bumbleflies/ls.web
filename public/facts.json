@@ -17,7 +17,8 @@
     "avv": "Hetzner, Art. 28 GDPR",
     "backups": "Hetzner, EU"
   },
-  "capabilities": ["Gameday Designer", "Passcheck", "Scorecard v2 (beta)", "Liveticker", "tables", "officials", "iframe widget", "public snapshot API", "roles per league"],
+  "capabilities": ["Gameday Designer", "Passcheck", "Scorecard v2 (beta)", "Liveticker", "tables", "officials", "iframe widget", "official public snapshot API", "roles per league"],
+  "publicApi": {"url": "https://leaguesphere.app/api/snapshot/", "official": true, "description": "The official public API; anonymous, read-only, cross-origin. Other /api/ paths are internal."},
   "status": {
     "live": ["competition and schedule", "Passcheck", "Liveticker and widget", "snapshot API"],
     "inProgress": ["Scorecard v2 (beta)", "roles per league", "Dutch app"]

@@ -14,7 +14,7 @@ Contact requests are sent through the website form or email and are processed vi
 
 - Competition: seasons, leagues, gamedays, Gameday Designer, schedules, cup and Swiss formats, configurable tables and tie-breakers.
 - Matchday: Passcheck, rosters, transfers, Scorecard v2 (beta), officials self-service, licence checks and live status.
-- Publishing: Liveticker, iframe widget, public snapshot API and share links.
+- Publishing: Liveticker, iframe widget, official public snapshot API and share links.
 - Roles can be defined per league. A pilot can run alongside existing systems; integration details are agreed per pilot.
 - In progress: Scorecard v2 (beta), roles per league, Dutch app localisation.
 
@@ -46,7 +46,7 @@ Email: leaguesphere@bumbleflies.de. The website also has a start form at https:/
 
 ## Public API
 
-The product exposes one public API, `/api/snapshot/`: anonymous, read-only JSON, cross-origin, ETag supported. It serves gamedays filtered by team, league, season, year or date, with opt-in `include=games,logs,teams,standings,live`. Schema version 1 changes additively only. Other `/api/` paths are internal.
+The product exposes one **official public API**, `/api/snapshot/`: anonymous, read-only JSON, usable cross-origin from any website, ETag supported. It serves gamedays filtered by team, league, season, year or date, with opt-in `include=games,logs,teams,standings,live`. Schema version 1 changes additively only. Other `/api/` paths are internal.
 
 - https://leaguesphere.app/api/snapshot/
 - Dynamic data guide: https://leaguesphere.app/llms-dynamic.txt
