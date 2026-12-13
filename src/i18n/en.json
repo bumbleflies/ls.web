@@ -66,37 +66,60 @@
     "moments": {
       "eyebrow": "THE MATCHDAY",
       "title": "From season planning to the final whistle.",
-      "intro": "Competition, matchday and publishing work together for the people who make league play happen.",
+      "intro": "Not a feature list — a day every league knows, from season planning to the Monday after.",
       "items": [
         {
-          "tag": "BEFORE THE SEASON",
-          "title": "Plan the competition.",
-          "body": "Gameday Designer supports creating and publishing schedules and tournament formats.",
+          "time": "BEFORE THE SEASON",
+          "who": "League admin",
+          "title": "The season is set.",
+          "body": "Create leagues, teams and matchdays in the Gameday Designer and save them as templates. Publish schedules and tournament formats — without Excel.",
+          "outcome": "Less setup. More season.",
           "artifact": "GAMEDAY DESIGNER",
           "type": "bracket"
         },
         {
-          "tag": "BEFORE KICKOFF",
-          "title": "Keep passes in view.",
-          "body": "Passcheck shows matchday-relevant information about rosters, passes and transfers.",
+          "time": "08:00",
+          "who": "Team manager",
+          "title": "The roster is ready.",
+          "body": "Passcheck shows who is eligible: rosters, passes and open transfers are where you need them before kickoff.",
+          "outcome": "No debate at the field.",
           "artifact": "PASSCHECK",
           "type": "checks"
         },
         {
-          "tag": "AT THE FIELD",
-          "title": "Record the result.",
-          "body": "Scorecard v2 supports officials as they record a result. It is in beta.",
+          "time": "10:00",
+          "who": "Officials",
+          "title": "One tap. The play is recorded.",
+          "body": "Scorecard v2 guides you through pass, run and sack on your phone — with undo. It is in beta.",
+          "outcome": "Go live without paper.",
           "artifact": "SCORECARD V2 · BETA",
           "type": "score"
         },
         {
-          "tag": "AFTER THE GAME",
-          "title": "Make the score visible.",
-          "body": "Live ticker, standings and officials bring competition and matchday information to the public.",
+          "time": "13:30",
+          "who": "Staff",
+          "title": "The table does the math.",
+          "body": "Every result flows into the standings and the officials' information.",
+          "outcome": "What happens on the field is in the table.",
           "artifact": "LIVE TICKER · SAMPLE",
           "type": "table"
+        },
+        {
+          "time": "16:00",
+          "who": "Fans & media",
+          "title": "The matchday is already online.",
+          "body": "Live ticker, schedule, results and standings as a widget on your club site or through the open API. No login, no reload.",
+          "outcome": "Visible before the bus leaves.",
+          "artifact": "WIDGET",
+          "type": "widget"
         }
-      ]
+      ],
+      "widget": {
+        "ticker": "Live ticker",
+        "table": "Standings",
+        "schedule": "Schedule",
+        "foot": "An iframe on your site"
+      }
     },
     "roles": {
       "eyebrow": "WHO IT'S FOR",

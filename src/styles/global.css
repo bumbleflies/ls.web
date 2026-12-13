@@ -968,7 +968,8 @@ h2 em {
   box-shadow: 5px 6px 0 rgba(16, 26, 20, .06);
 }
 
-.moment-artifact.artifact-score {
+.moment-artifact.artifact-score,
+.moment-artifact.artifact-widget {
   background: var(--forest-deep);
   border-color: var(--forest-deep);
   color: var(--paper);
@@ -1097,6 +1098,64 @@ h2 em {
   background: var(--lime);
   color: var(--forest-deep);
   font-size: 7.5px;
+}
+
+/* Widget artifact */
+.artifact-widget .artifact-title,
+.artifact-widget .artifact-foot {
+  color: rgba(243, 238, 226, .55);
+  border-top-color: rgba(243, 238, 226, .14);
+}
+
+.widget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(243, 238, 226, .14);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .05em;
+}
+
+.widget-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widget-rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(243, 238, 226, .09);
+  font-size: 11px;
+}
+
+.widget-rows li span:last-child {
+  color: var(--lime);
+  font-family: var(--mono);
+}
+
+.moment-copy .moment-outcome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.moment-copy .moment-outcome::before {
+  content: "→";
+  color: var(--orange);
+  font-size: 13px;
 }
 
 /* Scorecard artifact */

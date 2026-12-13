@@ -59,4 +59,15 @@ describe('LeagueSphere site requirements', () => {
     expect(JSON.parse(read('src/i18n/de.json')).home.hero.accent).toBe('aufs Feld.');
     expect(read('src/components/HomePage.astro')).toContain('home.hero.accent');
   });
+
+  it('tells the matchday as five timed steps', () => {
+    const { items } = JSON.parse(read('src/i18n/de.json')).home.moments;
+    expect(items.map((item: { time: string }) => item.time)).toEqual(['VOR DER SAISON', '08:00', '10:00', '13:30', '16:00']);
+    expect(items.map((item: { type: string }) => item.type)).toEqual(['bracket', 'checks', 'score', 'table', 'widget']);
+    for (const item of items) {
+      expect(item.who).toBeTruthy();
+      expect(item.outcome).toBeTruthy();
+    }
+    expect(items[2].body).toContain('Beta');
+  });
 });
