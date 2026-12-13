@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.5.0...ls.web-v1.5.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* restore the two-tone wordmark and light trail ([#20](https://github.com/bumbleflies/ls.web/issues/20)) ([059d441](https://github.com/bumbleflies/ls.web/commit/059d441f70cc3ba5d089b09864394e40a7d23827))
+
 ## [1.5.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.4.1...ls.web-v1.5.0) (2026-12-13)
 
 
