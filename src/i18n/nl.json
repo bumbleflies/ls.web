@@ -164,6 +164,11 @@
       "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
       "codeNote": "Voorbeeld van iframe-code uit de widget-generator."
     },
+    "band": {
+      "eyebrow": "ONS PRINCIPE",
+      "quote": "Uiteindelijk maakt het niet uit hoeveel tools je hebt. Het maakt uit of iemand zondag de stand kan vinden.",
+      "accent": "iemand zondag de stand kan vinden."
+    },
     "beforeAfter": {
       "eyebrow": "VOORAF · MET LEAGUESPHERE",
       "title": "Minder bijwerken. Meer wedstrijddag.",

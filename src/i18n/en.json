@@ -164,6 +164,11 @@
       "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
       "codeNote": "Example iframe code produced by the widget generator."
     },
+    "band": {
+      "eyebrow": "OUR PRINCIPLE",
+      "quote": "In the end it doesn't matter how many tools you have. It matters whether someone can find the score on Sunday.",
+      "accent": "someone can find the score on Sunday."
+    },
     "beforeAfter": {
       "eyebrow": "BEFORE · WITH LEAGUESPHERE",
       "title": "Less catch-up. More matchday.",

@@ -164,6 +164,11 @@
       "code": "<iframe src=\"https://leaguesphere.app/share/widget/?t=…\" width=\"100%\" height=\"400\" title=\"LeagueSphere\"></iframe>",
       "codeNote": "Beispiel für den iframe-Code aus dem Widget-Generator."
     },
+    "band": {
+      "eyebrow": "UNSER LEITSATZ",
+      "quote": "Am Ende zählt nicht, wie viele Tools ihr habt. Sondern ob am Sonntag jemand den Spielstand findet.",
+      "accent": "jemand den Spielstand findet."
+    },
     "beforeAfter": {
       "eyebrow": "VORHER · MIT LEAGUESPHERE",
       "title": "Weniger Nachtragen. Mehr Spieltag.",

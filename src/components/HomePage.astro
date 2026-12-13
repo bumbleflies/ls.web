@@ -27,11 +27,7 @@ const headings = {
     : locale === 'nl'
       ? formatAccentHeading(home.live.title, 'wordt zichtbaar.')
       : formatAccentHeading(home.live.title, 'can be seen.'),
-  band: locale === 'de'
-    ? formatAccentHeading(copy.pages.live.title, 'nach draußen.')
-    : locale === 'nl'
-      ? formatAccentHeading(copy.pages.live.title, 'naar buiten.')
-      : formatAccentHeading(copy.pages.live.title, 'out in the open.'),
+  band: formatAccentHeading(home.band.quote, home.band.accent),
   beforeAfter: locale === 'de'
     ? formatAccentHeading(home.beforeAfter.title, 'Mehr Spieltag.')
     : locale === 'nl'
@@ -390,7 +386,7 @@ const standingsRows = locale === 'de'
           <img src="/images/quote-band.webp" alt={locale === 'de' ? 'Flag-Football-Spielszene mit sichtbaren Flaggen am Gürtel' : locale === 'nl' ? 'Flag football-wedstrijd met zichtbare vlaggen aan de riem' : 'Flag football game with visible flag belts'} loading="lazy" width="1600" height="960" />
         </picture>
         <div class="container band-copy reveal">
-          <p class="eyebrow">{home.moments.eyebrow}</p>
+          <p class="eyebrow">{home.band.eyebrow}</p>
           <blockquote set:html={headings.band} />
         </div>
         <span class="band-credit">{locale === 'de' ? 'Foto: Chris Kämpfe · mit freundlicher Genehmigung' : locale === 'nl' ? 'Foto: Chris Kämpfe · met toestemming' : 'Photo: Chris Kämpfe · used with permission'}</span>

@@ -70,4 +70,15 @@ describe('LeagueSphere site requirements', () => {
     }
     expect(items[2].body).toContain('Beta');
   });
+
+  it('quotes the principle over the live photo', () => {
+    for (const locale of ['de', 'en', 'nl']) {
+      const { band } = JSON.parse(read(`src/i18n/${locale}.json`)).home;
+      expect(band.quote.endsWith(band.accent), locale).toBe(true);
+    }
+    const home = read('src/components/HomePage.astro');
+    expect(home).toContain('quote-band.webp');
+    expect(home).toContain('home.band.quote');
+    expect(home).not.toContain('copy.pages.live.title');
+  });
 });
