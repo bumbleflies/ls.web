@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.1.0...ls.web-v1.2.0) (2026-12-13)
+
+
+### Features
+
+* add the start form, Gmail sidecar and trust copy ([#8](https://github.com/bumbleflies/ls.web/issues/8)) ([19b1e15](https://github.com/bumbleflies/ls.web/commit/19b1e156e00e7f5dadf74dc3d782f0303a6d692c))
+
 ## [1.1.0](https://github.com/bumbleflies/ls.web/compare/ls.web-v1.0.0...ls.web-v1.1.0) (2026-12-13)
 
 
